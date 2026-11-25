@@ -864,7 +864,7 @@
                     {{ $tahunAjaranAktif->kepala_sekolah ?? '-' }}
                 </div>
                 <div>
-                        NUPTK. {{ $tahunAjaranAktif->nuptk ?? '-' }}
+                        NRKS. {{ $tahunAjaranAktif->nuptk ?? '-' }}
                 </div>
                 </td>
             </tr>

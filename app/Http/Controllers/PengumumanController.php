@@ -27,8 +27,8 @@ class PengumumanController extends Controller
     {
         Pengumuman::firstOrCreate([
             'user_id' => auth()->id(),
-            'judul' => $request->judul,
-            'isi' => $request->isi,
+            'judul'   => $request->judul,
+            'isi'     => $request->isi,
         ]);
 
         return redirect()
