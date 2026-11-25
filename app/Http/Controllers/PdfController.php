@@ -13,6 +13,7 @@ use App\Models\AnggotaKelas;
 use App\Models\TahunAjaran;
 use App\Models\CapaianPerkembangan;
 use App\Models\Hafalan;
+use App\Services\NarasiRaportService;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Contracts\Encryption\DecryptException;
 
@@ -104,7 +105,15 @@ class PdfController extends Controller
         }])->get();
 
         $daftarCapaian = [];
+        $narasiCapaian = [];
+        $narasiService = new NarasiRaportService();
         $abjad = range('A', 'Z');
+
+        $grupElemen = [
+            'Nilai Agama dan Budi Pekerti'   => collect(),
+            'Jati Diri'                      => collect(),
+            'Dasar-dasar Literasi dan STEAM' => collect(),
+        ];
 
         foreach ($capaianPerkembangan as $index => $kategori) {
             $prefix = isset($abjad[$index]) ? $abjad[$index] . '. ' : '';
@@ -112,6 +121,38 @@ class PdfController extends Controller
             $keyJudul = $prefix . strtoupper($namaJudul);
 
             $daftarCapaian[$keyJudul] = $kategori->indikators;
+
+            $judulLower = mb_strtolower(trim($namaJudul));
+
+            if (
+                str_contains($judulLower, 'aqidah') ||
+                str_contains($judulLower, 'ibadah') ||
+                str_contains($judulLower, 'akhlaq') ||
+                str_contains($judulLower, 'akhlak') ||
+                str_contains($judulLower, 'quran') ||
+                str_contains($judulLower, 'keagamaan') ||
+                str_contains($judulLower, 'agama')
+            ) {
+                $grupElemen['Nilai Agama dan Budi Pekerti'] = $grupElemen['Nilai Agama dan Budi Pekerti']->merge($kategori->indikators);
+            } elseif (
+                str_contains($judulLower, 'disiplin') ||
+                str_contains($judulLower, 'kendali diri') ||
+                str_contains($judulLower, 'kesehatan') ||
+                str_contains($judulLower, 'kebugaran') ||
+                str_contains($judulLower, 'jati diri')
+            ) {
+                $grupElemen['Jati Diri'] = $grupElemen['Jati Diri']->merge($kategori->indikators);
+            } else {
+                $grupElemen['Dasar-dasar Literasi dan STEAM'] = $grupElemen['Dasar-dasar Literasi dan STEAM']->merge($kategori->indikators);
+            }
+        }
+
+        foreach ($grupElemen as $judulElemen => $kumpulanIndikator) {
+            $narasiCapaian[$judulElemen] = $narasiService->buatNarasiPerKategori(
+                $judulElemen,
+                $kumpulanIndikator,
+                $anggotaKelas->hasilCapaian
+            );
         }
 
         $hafalans = Hafalan::with(['materis' => function ($query) use ($jenjangTujuan, $tahunAjaranId) {
@@ -144,6 +185,7 @@ class PdfController extends Controller
             'jenjangTujuan',
             'usia', 
             'daftarCapaian',
+            'narasiCapaian',
             'daftarHafalan', 
             'tahunAjaranAktif'
         ))->setPaper('A4', 'portrait')

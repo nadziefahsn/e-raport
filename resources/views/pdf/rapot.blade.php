@@ -265,10 +265,100 @@
     <div class="page-break"></div>
 
     <div class="title" style="margin-bottom: 15px;">
-        <h3>LAPORAN PENCAPAIAN PERKEMBANGAN ANAK DIDIK</h3>
+        <h3>LAPORAN PENCAPAIAN PERKEMBANGAN SISWA</h3>
     </div>
 
     <table class="table-biodata" style="margin-bottom: 15px;" align="center ">
+        <tr>
+            <td width="15%"><strong>Nama Siswa</td>
+            <td width="2%">:</td>
+            <td width="38%">{{ $anggotaKelas->siswa->nama_siswa ?? $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
+            <td width="20%"><strong> Kelompok Usia</td>
+            <td width="2%">:</td>
+            <td width="28%">{{ $usia }} Tahun</td>
+        </tr>
+        <tr>
+            <td><strong>NIS</td>
+            <td>:</td>
+            <td>{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
+            <td><strong> Tahun Ajaran</td>
+            <td>:</td>
+            <td>{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
+        </tr>
+        <tr>
+            <td><strong>NISN</td>
+            <td>:</td>
+            <td>{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
+            <td><strong>Semester</td>
+            <td>:</td>
+            <td>{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
+        </tr>
+    </table>
+
+    @foreach($narasiCapaian as $judulElemen => $isiNarasi)
+    <div style="margin-top: 24px; margin-bottom: 18px; page-break-inside: avoid;">
+        <div style="font-weight: bold; font-size: 12pt; margin-bottom: 10px;">
+            {{ $judulElemen }}
+        </div>
+
+        <div style="font-size: 11pt;">
+            {!! $isiNarasi !!}
+        </div>
+    </div>
+    @endforeach
+
+            <div class="invoice-box">
+            <table style="width: 100%; border-collapse: collapse; border: 1px solid black;">
+                <tr>
+                    <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                        <div style="text-align: center; font-weight: bold; margin-bottom: 8px;">
+                            Refleksi Orang Tua
+                        </div>
+                        <div style="border-bottom: 1px solid #aaa; margin-bottom: 12px; height: 12px;"></div>
+                        <div style="border-bottom: 1px solid #aaa; margin-bottom: 12px; height: 12px;"></div>
+                        <div style="border-bottom: 1px solid #aaa; margin-bottom: 12px; height: 12px;"></div>
+                        <div style="border-bottom: 1px solid #aaa; margin-bottom: 12px; height: 12px;"></div>
+                        <div style="border-bottom: 1px solid #aaa; margin-bottom: 5px; height: 12px;"></div>
+                    </td>
+                    <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: top;">
+                        <div style="font-weight: bold; margin-bottom: 90px;">
+                            Tanda tangan Orang Tua
+                        </div>
+                        <div>
+                            ...................................................
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <table style="width: 100%; margin-top: 25px; border-collapse: collapse;">
+            <tr>
+                <td style="width: 55%;"></td>
+                <td style="width: 45%; text-align: center; vertical-align: top;">
+                    Garut, {{ isset($tahunAjaranAktif->titimangsa) ? 
+                    \Carbon\Carbon::parse($tahunAjaranAktif->titimangsa)->locale('id')->translatedFormat('d F Y') : '-' }}
+                <div>Mengetahui,</div>
+                <div>Kepala Taman Kanak-Kanak Islam Plus</div>
+                <div style="font-weight: bold; margin-bottom: 60px;">PRIMA INSANI</div>
+
+                <div style="font-weight: bold; text-decoration: underline;">
+                    {{ $tahunAjaranAktif->kepala_sekolah ?? '-' }}
+                </div>
+                <div>
+                        NUPTK. {{ $tahunAjaranAktif->nuptk ?? '-' }}
+                </div>
+                </td>
+            </tr>
+        </table>
+
+        <div class="page-break"></div>
+
+        <div class="title" style="margin-bottom: 15px;">
+        <h3>LAPORAN PENCAPAIAN PERKEMBANGAN SISWA</h3>
+        </div>
+
+        <table class="table-biodata" style="margin-bottom: 15px;" align="center ">
         <tr>
             <td width="15%"><strong>Nama Siswa</td>
             <td width="2%">:</td>
