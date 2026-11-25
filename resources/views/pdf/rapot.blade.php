@@ -15,6 +15,9 @@
         .page-break {
             page-break-after: always;
         }
+        thead {
+            display: table-row-group;
+        }
     </style>
 </head>
 <body>
@@ -359,81 +362,82 @@
         </div>
 
         <table class="table-biodata" style="margin-bottom: 15px;" align="center ">
-        <tr>
-            <td width="15%"><strong>Nama Siswa</td>
-            <td width="2%">:</td>
-            <td width="38%">{{ $anggotaKelas->siswa->nama_siswa ?? $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
-            <td width="20%"><strong> Kelompok Usia</td>
-            <td width="2%">:</td>
-            <td width="28%">{{ $usia }} Tahun</td>
-        </tr>
-        <tr>
-            <td><strong>NIS</td>
-            <td>:</td>
-            <td>{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
-            <td><strong> Tahun Ajaran</td>
-            <td>:</td>
-            <td>{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
-        </tr>
-        <tr>
-            <td><strong>NISN</td>
-            <td>:</td>
-            <td>{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
-            <td><strong>Semester</td>
-            <td>:</td>
-            <td>{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
-        </tr>
-    </table>
-
-    <br>
-    @foreach($daftarCapaian as $judulKategori => $indikators)
-    <div class="kategori-title" style="font-weight: bold; margin-top: 10px; margin-bottom: 5px;">
-        {{ $judulKategori }}
-    </div>
-
-    <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center;">
-        <thead>
-            <tr style="font-weight: bold;">
-                <th style="width: 8%;">NO</th>
-                <th style="width: 64%;">INDIKATOR</th>
-                <th style="width: 14%;">TAMPAK</th>
-                <th style="width: 14%;">TIDAK TAMPAK</th>
-            </tr>
-        </thead>
-        <tbody>
-        @forelse($indikators as $indikator)
-            @php
-                $item = $anggotaKelas?->hasilCapaian?->first(function($h) use ($indikator) {
-                    return $h->indikator_id == $indikator->id;
-                });
-                 $nilai = $item ? strtoupper(trim($item->nilai)) : null;
-            @endphp
             <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td style="text-align: left; padding-left: 8px;">{{ $indikator->nama_indikator }}</td>                    
-                <td>
-                    @if($nilai == 'T')
-                        <span style="font-family: 'DejaVu Sans', sans-serif;">&#10003;</span>
-                    @endif
-                </td>
-                <td>
-                    @if($nilai == 'TT')
-                        <span style="font-family: 'DejaVu Sans', sans-serif;">&#10003;</span>
-                    @endif
-                </td>
+                <td width="15%"><strong>Nama Siswa</td>
+                <td width="2%">:</td>
+                <td width="38%">{{ $anggotaKelas->siswa->nama_siswa ?? $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
+                <td width="20%"><strong> Kelompok Usia</td>
+                <td width="2%">:</td>
+                <td width="28%">{{ $usia }} Tahun</td>
             </tr>
-        @empty
             <tr>
-                <td colspan="4" style="text-align: center; color: #777; font-style: italic;">
-                    Belum ada indikator
-                </td>
+                <td><strong>NIS</td>
+                <td>:</td>
+                <td>{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
+                <td><strong> Tahun Ajaran</td>
+                <td>:</td>
+                <td>{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
             </tr>
-        @endforelse
-        </tbody>
-    </table>
-    @endforeach
+            <tr>
+                <td><strong>NISN</td>
+                <td>:</td>
+                <td>{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
+                <td><strong>Semester</td>
+                <td>:</td>
+                <td>{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
+            </tr>
+        </table>
+
+        <br>
+        @foreach($daftarCapaian as $judulKategori => $indikators)
+        <div class="kategori-title" style="font-weight: bold; margin-top: 10px; margin-bottom: 5px;">
+            {{ $judulKategori }}
+        </div>
+
+        <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center;">
+            <thead>
+                <tr style="font-weight: bold;">
+                    <th style="width: 8%;">NO</th>
+                    <th style="width: 64%;">INDIKATOR</th>
+                    <th style="width: 14%;">TAMPAK</th>
+                    <th style="width: 14%;">TIDAK TAMPAK</th>
+                </tr>
+            </thead>
+            <tbody>
+            @forelse($indikators as $indikator)
+                @php
+                    $item = $anggotaKelas?->hasilCapaian?->first(function($h) use ($indikator) {
+                        return $h->indikator_id == $indikator->id;
+                    });
+                    $nilai = $item ? strtoupper(trim($item->nilai)) : null;
+                @endphp
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td style="text-align: left; padding-left: 8px;">{{ $indikator->nama_indikator }}</td>                    
+                    <td>
+                        @if($nilai == 'T')
+                            <span style="font-family: 'DejaVu Sans', sans-serif;">&#10003;</span>
+                        @endif
+                    </td>
+                    <td>
+                        @if($nilai == 'TT')
+                            <span style="font-family: 'DejaVu Sans', sans-serif;">&#10003;</span>
+                        @endif
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="4" style="text-align: center; color: #777; font-style: italic;">
+                        Belum ada indikator
+                    </td>
+                </tr>
+            @endforelse
+            </tbody>
+        </table>
+        @endforeach
 
     <div class="page-break"></div>
+
     <div class="title" style="margin-bottom: 15px;">
         <h3>LAPORAN PERKEMBANGAN HAFALAN</h3>
     </div>
@@ -489,7 +493,9 @@
                 <td></td>
                 <td></td>
             </tr>
-
+            @php
+                $isHadits = stripos($judulHafalan, 'hadits') !== false;
+            @endphp
             @forelse($materis as $subIndex => $materi)
                 @php
                     $itemHafalan = $anggotaKelas?->nilaiHafalan?->first(function($nh) use ($materi) {
@@ -506,7 +512,18 @@
                                     {{ $subIndex + 1 }}.
                                 </td>
                                 <td style="border: none; vertical-align: top; padding: 0; text-align: left;">
-                                    {!! nl2br(e($materi->nama_materi ?? '-')) !!}
+                                    @if($isHadits)
+                                        @php $lines = explode("\n", $materi->nama_materi); @endphp
+                                        @foreach($lines as $lineIndex => $line)
+                                            @if($lineIndex == 1)
+                                                <div style="font-style: italic;">{!! e($line) !!}</div>
+                                            @else
+                                                <div>{!! e($line) !!}</div>
+                                            @endif
+                                        @endforeach
+                                    @else
+                                        {!! nl2br(e($materi->nama_materi ?? '-')) !!}
+                                    @endif
                                 </td>
                             </tr>
                         </table>
