@@ -11,11 +11,7 @@ class NarasiRaportService
         $namaKategoriLower = mb_strtolower($namaKategoriBersih);
 
         $kelompok = [
-            'BSB' => [],
-            'BSH' => [],
             'T'   => [],
-            'MB'  => [],
-            'BB'  => [],
             'TT'  => [],
         ];
 
@@ -29,8 +25,8 @@ class NarasiRaportService
             }
         }
 
-        $sudahMampu = array_merge($kelompok['BSB'], $kelompok['BSH'], $kelompok['T']);
-        $mulaiBerkembang = array_merge($kelompok['MB'], $kelompok['BB'], $kelompok['TT']);
+        $sudahMampu = array_merge($kelompok['T']);
+        $mulaiBerkembang = array_merge($kelompok['TT']);
 
         if (empty($sudahMampu) && empty($mulaiBerkembang)) {
             return '<p style="text-align: justify; text-indent: 25px; margin: 0; line-height: 1.5;">Ananda mengikuti kegiatan pembelajaran pada aspek ' . $namaKategoriLower . ' sesuai dengan tahapan perkembangannya.</p>';
@@ -45,12 +41,7 @@ class NarasiRaportService
             $paragraf1[] = "Ananda menunjukkan perkembangan yang mulai berkembang dalam {$namaKategoriLower}.";
         }
 
-        if (!empty($kelompok['BSB'])) {
-            $list = $this->gabungKalimat($kelompok['BSB']);
-            $paragraf1[] = "Ananda sangat mahir dan konsisten dalam {$list} secara mandiri.";
-        }
-
-        $listBaik = array_merge($kelompok['BSH'], $kelompok['T']);
+        $listBaik = array_merge($kelompok['T']);
         if (!empty($listBaik)) {
             $chunks = array_chunk($listBaik, 4);
             foreach ($chunks as $idx => $chunk) {
