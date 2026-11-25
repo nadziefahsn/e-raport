@@ -14,39 +14,34 @@ use Illuminate\Support\Facades\DB;
 class IndikatorCapaianController extends Controller
 {
     
-    private function getCategoryDetails()
-    {
-        $segment = request()->segment(2); 
+    private function getCategoryDetails($segment = null)
+    { 
         if (!$segment) {
-            $segment = 'indikator-capaian';
+            $segment = request()->segment(3) ?? 'beriman';
         }
-        
+
         $kategoriSlug = str_replace('indikator-', '', $segment);
 
         $keywordMapping = [
-            'aqidah'              => 'aqidah',
-            'ibadah'              => 'ibadah',
-            'akhlaq'              => 'akhlaq',
-            'disiplin'            => 'disiplin dan kendali diri',
-            'al-quran'            => 'al-quran',
-            'keagamaan'           => 'wawasan keagamaan',
-            'kesehatan-kebugaran' => 'kesehatan dan kebugaran',
-            'life-skill'          => 'life skill dan jiwa wirausaha',
-            'doa-harian'          => 'Doa Harian',
+            'beriman'     => 'Beriman dan Bertaqwa kepada Tuhan YME dan Berakhlak Mulia',
+            'inklusif'    => 'Inklusif, Berbudaya dan Nasionalis',
+            'berukhuwah'  => 'Berukhuwah dan Peduli',
+            'kepribadian' => 'Berkepribadian yang Matang',
+            'cerdas'      => 'Cerdas, Bernalar Kritis dan Digital',
+            'kreatif'     => 'Kreatif dan Terampil',
         ];
 
-        $keyword = $keywordMapping[$kategoriSlug] ?? 'aqidah';
-
+        $keyword = $keywordMapping[$kategoriSlug] ?? 'Beriman dan Bertaqwa kepada Tuhan YME dan Berakhlak Mulia';
         $capaianIds = DB::table('capaians')
             ->where('capaian_perkembangan', 'like', '%'. $keyword . '%')
             ->pluck('id')
             ->toArray();
 
-        return [
-            'slug' => $kategoriSlug,
-            'ids' => $capaianIds,
-            'name' => ucwords(str_replace('-', ' ', $kategoriSlug))
-        ];
+            return [
+                'slug' => $kategoriSlug,
+                'ids' => $capaianIds,
+                'name' => ucwords(str_replace('-',' ', $kategoriSlug))
+            ];
     }
 
     public function index(Request $request, $slug = null)

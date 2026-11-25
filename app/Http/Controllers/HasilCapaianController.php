@@ -20,23 +20,21 @@ class HasilCapaianController extends Controller
     private function getCategoryDetails($segment = null)
     { 
         if (!$segment) {
-            $segment = request()->segment(3) ?? 'aqidah';
+            $segment = request()->segment(3) ?? 'beriman';
         }
 
         $kategoriSlug = str_replace('indikator-', '', $segment);
 
         $keywordMapping = [
-            'aqidah'              => 'aqidah',
-            'ibadah'              => 'ibadah',
-            'akhlaq'              => 'akhlaq',
-            'disiplin'            => 'disiplin dan kendali diri',
-            'al-quran'            => 'al-quran',
-            'keagamaan'           => 'wawasan keagamaan',
-            'kesehatan-kebugaran' => 'kesehatan dan kebugaran',
-            'life-skill'          => 'life skill dan jiwa wirausaha',
+            'beriman'     => 'Beriman dan Bertaqwa kepada Tuhan YME dan Berakhlak Mulia',
+            'inklusif'    => 'Inklusif, Berbudaya dan Nasionalis',
+            'berukhuwah'  => 'Berukhuwah dan Peduli',
+            'kepribadian' => 'Berkepribadian yang Matang',
+            'cerdas'      => 'Cerdas, Bernalar Kritis dan Digital',
+            'kreatif'     => 'Kreatif dan Terampil',
         ];
 
-        $keyword = $keywordMapping[$kategoriSlug]?? 'aqidah';
+        $keyword = $keywordMapping[$kategoriSlug] ?? 'Beriman dan Bertaqwa kepada Tuhan YME dan Berakhlak Mulia';
         $capaianIds = DB::table('capaians')
             ->where('capaian_perkembangan', 'like', '%'. $keyword . '%')
             ->pluck('id')
@@ -45,7 +43,7 @@ class HasilCapaianController extends Controller
             return [
                 'slug' => $kategoriSlug,
                 'ids' => $capaianIds,
-                'name' => ucwords(str_replace('-','', $kategoriSlug))
+                'name' => ucwords(str_replace('-',' ', $kategoriSlug))
             ];
     }
 

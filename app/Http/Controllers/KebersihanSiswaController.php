@@ -76,16 +76,26 @@ class KebersihanSiswaController extends Controller
         $guruId = $request->input('guru_id');
 
         foreach ($validated['anggota_kelas_id'] as $index => $anggotaId) {
+            $pakaian    = $validated['hasil_pakaian'][$index] ?? null;
+            $kuku       = $validated['hasil_kuku'][$index] ?? null;
+            $rambut     = $validated['hasil_rambut'][$index] ?? null;
+            $kulit      = $validated['hasil_kulit'][$index] ?? null;
+            $keterangan = $validated['keterangan'][$index] ?? null;
+
+            if (!$pakaian && !$kuku && !$rambut && !$kulit && !$keterangan) {
+                continue;
+            }
+
             KebersihanSiswa::updateOrCreate(
                 [
                     'anggota_kelas_id' => $anggotaId,
                 ],
                 [
-                    'hasil_pakaian'       => $validated['hasil_pakaian'][$index],
-                    'hasil_kuku'          => $validated['hasil_kuku'][$index],
-                    'hasil_rambut'        => $validated['hasil_rambut'][$index],
-                    'hasil_kulit'         => $validated['hasil_kulit'][$index],
-                    'keterangan'          => $validated['keterangan'][$index] ?? null,
+                    'hasil_pakaian'       => $pakaian,
+                    'hasil_kuku'          => $kuku,
+                    'hasil_rambut'        => $rambut,
+                    'hasil_kulit'         => $kulit,
+                    'keterangan'          => $keterangan,
                 ]
             );
         }

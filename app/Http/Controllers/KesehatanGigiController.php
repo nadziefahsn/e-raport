@@ -69,17 +69,24 @@ class KesehatanGigiController extends Controller
     }
 
    
-    public function update(KesehatanGigiUpdateRequest $request, KesehatanGigi $kesehatanGigi)
+    public function update(KesehatanGigiUpdateRequest $request)
     {
         $validated = $request->validated();
         $guruId = $request->input('guru_id');
 
         foreach ($validated['anggota_kelas_id'] as $index => $anggotaId) {
+            $kondisiGigi = $validated['kesehatan_gigi'][$index] ?? null;
+            $keterangan  = $validated['keterangan'][$index] ?? null;
+
+            if (!$kondisiGigi && !$keterangan) {
+                continue;
+            }
+
             KesehatanGigi::updateOrCreate(
                 ['anggota_kelas_id' => $anggotaId],
                 [
-                    'kesehatan_gigi' => $validated['kesehatan_gigi'][$index],
-                    'keterangan' => $validated['keterangan'][$index] ?? null,
+                    'kesehatan_gigi' => $kondisiGigi,
+                    'keterangan' => $keterangan,
                 ]
             );
         }

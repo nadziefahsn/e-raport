@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('catatan_gurus', function (Blueprint $table) {
             $table->id();
             $table->foreignId('anggota_kelas_id')->constrained('anggota_kelas')->cascadeOnDelete();
-            $table->string('catatan');
+            $table->text('catatan');
             $table->timestamps();
         });
     }

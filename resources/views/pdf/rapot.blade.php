@@ -385,6 +385,7 @@
         </tr>
     </table>
 
+    <br>
     @foreach($daftarCapaian as $judulKategori => $indikators)
     <div class="kategori-title" style="font-weight: bold; margin-top: 10px; margin-bottom: 5px;">
         {{ $judulKategori }}
@@ -904,20 +905,20 @@
                             {{ $anggotaKelas->catatan->catatan ?? '-' }}
                         </div>
                     </td>
-                    <td style="width: 40%; border: 1px solid black; padding: 8px; text-align: center; vertical-align: top;">
-                        <div style="font-weight: bold; margin-bottom: 90px;">
+                    <td style="width: 40%; border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">
+                        <div style="font-weight: bold; margin-bottom: 70px;">
                             Tanda tangan Guru
                         </div>
-                        <div style="font-weight: bold; text-decoration: underline;">
-                            {{ $anggotaKelas->kelas->waliKelas->nama_guru ?? '-' }}
-                        </div>
-                        <div>
-                            NUPTK. {{ $anggotaKelas->kelas->waliKelas->nip ?? '-' }}
+                        <div style="display: inline-block; text-align: center;">
+                            <div style="font-weight: bold; border-bottom: 1px solid black; padding-bottom: 1px; display: inline-block;">
+                                {{ $anggotaKelas->kelas->waliKelas->nama_guru ?? '-' }}
+                            </div>
+                            <div style="margin-top: 2px;">
+                                NUPTK. {{ $anggotaKelas->kelas->waliKelas->nip ?? '-' }}
+                            </div>
                         </div>
                     </td>
                 </tr>
-
-                <tr>
                     <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
                         <div style="text-align: center; font-weight: bold; margin-bottom: 8px;">
                             Komentar Orang Tua

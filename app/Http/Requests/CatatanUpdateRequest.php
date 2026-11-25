@@ -15,7 +15,7 @@ class CatatanUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'catatan' => 'required'
+            'catatan' => 'nullable'
         ];
     }
 }
