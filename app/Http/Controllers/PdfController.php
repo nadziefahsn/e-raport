@@ -37,7 +37,7 @@ class PdfController extends Controller
         return $this->show($request, $anggotaKelasId);
     }
 
-    public function show(Request $request, string $id)
+public function show(Request $request, string $id)
     {
         try {
             $decryptedId = Crypt::decrypt($id);
@@ -125,24 +125,24 @@ class PdfController extends Controller
             $judulLower = mb_strtolower(trim($namaJudul));
 
             if (
-                str_contains($judulLower, 'aqidah') ||
-                str_contains($judulLower, 'ibadah') ||
-                str_contains($judulLower, 'akhlaq') ||
-                str_contains($judulLower, 'akhlak') ||
-                str_contains($judulLower, 'quran') ||
-                str_contains($judulLower, 'keagamaan') ||
-                str_contains($judulLower, 'agama')
+                str_contains($judulLower, 'beriman') ||
+                str_contains($judulLower, 'bertaqwa') ||
+                str_contains($judulLower, 'berakhlak')
             ) {
                 $grupElemen['Nilai Agama dan Budi Pekerti'] = $grupElemen['Nilai Agama dan Budi Pekerti']->merge($kategori->indikators);
-            } elseif (
-                str_contains($judulLower, 'disiplin') ||
-                str_contains($judulLower, 'kendali diri') ||
-                str_contains($judulLower, 'kesehatan') ||
-                str_contains($judulLower, 'kebugaran') ||
-                str_contains($judulLower, 'jati diri')
+            }
+            elseif (
+                str_contains($judulLower, 'inklusif') ||
+                str_contains($judulLower, 'berbudaya') ||
+                str_contains($judulLower, 'nasionalis') ||
+                str_contains($judulLower, 'berukhuwah') ||
+                str_contains($judulLower, 'peduli') ||
+                str_contains($judulLower, 'kepribadian') ||
+                str_contains($judulLower, 'matang')
             ) {
                 $grupElemen['Jati Diri'] = $grupElemen['Jati Diri']->merge($kategori->indikators);
-            } else {
+            }
+            else {
                 $grupElemen['Dasar-dasar Literasi dan STEAM'] = $grupElemen['Dasar-dasar Literasi dan STEAM']->merge($kategori->indikators);
             }
         }
