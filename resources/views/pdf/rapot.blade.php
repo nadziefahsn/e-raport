@@ -848,16 +848,23 @@
 
 <div class="page-break"></div>
 
-    <div class="content">
-        <h3 style="line-height: 1.6">
-            <strong>Catatan 20 Sikap Mulia</strong>
-        </h3>
+                {{-- ===================== NARASI CATATAN 20 SIKAP MULIA ===================== --}}
+            <div style="text-align: center; margin-bottom: 18px;">
+                <h3 style="font-size: 14pt; font-weight: bold; margin: 0; color: #000;">
+                    Catatan 20 Sikap Mulia
+                </h3>
+            </div>
+
+            <div style="font-size: 11.5pt; color: #000; margin-bottom: 22px;">
+                {!! $narasiSikapMulia !!}
+            </div>
+
 
             <div class="invoice-box">
                     <table style="width: 100%; border-collapse: collapse; border: 1px solid black;">
                         <tr>
                             <td style="width: 60%; border: 1px solid black; padding: 8px; vertical-align: top;">
-                                <div style="text-align: center; font-weight: bold; margin-bottom: 8px;">Komentar Guru</div>
+                                <div style="text-align: center; font-weight: bold; margin-bottom: 8px;">Catatan Guru</div>
                                 <div style="text-align: justify; line-height: 1.4; font-size: 11pt;">
                                     {{ $anggotaKelas->catatan->catatan ?? '-' }}
                                 </div>
@@ -906,9 +913,65 @@
                         </td>
                     </tr>
                 </table>
+
+                <div class="page-break"></div>
+
+                                    {{-- ===================== CATATAN 20 SIKAP MULIA ===================== --}}
+                    <div style="text-align: center; margin-bottom: 12px;">
+                        <h3 style="font-size: 14pt; font-weight: bold; margin: 0; color: #000;">
+                            Catatan 20 Sikap Mulia
+                        </h3>
+                    </div>
+
+                    <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; font-size: 11pt; color: #000;">
+                        <thead>
+                            <tr style="font-weight: bold; text-align: center;">
+                                <th style="width: 6%; padding: 6px;">No</th>
+                                <th style="width: 21%; padding: 6px;">Sikap Mulia</th>
+                                <th style="width: 63%; padding: 6px;">Indikator Perilaku yang Diamati</th>
+                                <th style="width: 10%; padding: 6px;">Ceklis</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($sikapMulias as $sikapMulia)
+                                @php
+                                    $itemSikap = $anggotaKelas?->nilaiSikapMulia?->first(function($ns) use ($sikapMulia) {
+                                        return $ns->sikap_mulia_id == $sikapMulia->id;
+                                    });
+                                    $isChecked = $itemSikap && (bool) $itemSikap->nilai;
+
+                                    $namaSikap = $sikapMulia->sikap->nama_sikap
+                                        ?? $sikapMulia->sikap->sikap
+                                        ?? $sikapMulia->sikap_id
+                                        ?? '-';
+                                @endphp
+                                <tr>
+                                    <td style="text-align: center; vertical-align: top; padding: 5px 6px;">
+                                        {{ $loop->iteration }}
+                                    </td>
+                                    <td style="text-align: left; vertical-align: top; padding: 5px 8px;">
+                                        {{ $namaSikap }}
+                                    </td>
+                                    <td style="text-align: left; vertical-align: top; padding: 5px 8px; line-height: 1.35;">
+                                        {{ $sikapMulia->indikator_sikap }}
+                                    </td>
+                                    <td style="text-align: center; vertical-align: top; padding: 4px 6px;">
+                                        <span style="font-family: 'DejaVu Sans', sans-serif; font-size: 13pt; line-height: 1;">
+                                            {!! $isChecked ? '&#9745;' : '&#9744;' !!}
+                                        </span>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: #777; font-style: italic; padding: 8px;">
+                                        Belum ada data sikap mulia
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
             </div>
         </div>
-
 
 </body>
 </html>
