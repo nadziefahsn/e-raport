@@ -62,7 +62,8 @@ public function show(Request $request, string $id)
             'kelas.tahunAjaran',
             'nilaiKarakter',
             'hasilCapaian',
-            'nilaiHafalan', 
+            'nilaiHafalan',
+            'nilaiSikapMulia', 
             'kehadiran',
             'kebersihanSiswa',
             'kesehatanMata',
@@ -178,6 +179,21 @@ public function show(Request $request, string $id)
 
         $tahunAjaranAktif = TahunAjaran::latest()->first();
 
+        $sikapMulias = \App\Models\SikapMulia::with('sikap')
+            ->when($jenjangTujuan, function ($q) use ($jenjangTujuan) {
+                $q->where('jenjang', $jenjangTujuan);
+            })
+            ->when($tahunAjaranId, function ($q) use ($tahunAjaranId) {
+                $q->where('tahun_ajaran_id', $tahunAjaranId);
+            })
+            ->orderBy('id', 'asc')
+            ->get();
+        
+        $narasiSikapMulia = $narasiService->buatNarasiSikapMulia(
+            $sikapMulias,
+            $anggotaKelas->nilaiSikapMulia
+        );
+
         $pdf = Pdf::loadView('pdf.rapot', compact(
             'sekolah',
             'karakters',
@@ -190,6 +206,8 @@ public function show(Request $request, string $id)
             'daftarCapaian',
             'narasiCapaian',
             'daftarHafalan', 
+            'sikapMulias',
+            'narasiSikapMulia',
             'tahunAjaranAktif'
         ))->setPaper('A4', 'portrait')
         ->setOption($pdfOptions);

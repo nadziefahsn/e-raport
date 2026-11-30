@@ -119,4 +119,73 @@ class NarasiRaportService
 
         return $teks;
     }
+
+    public function buatNarasiSikapMulia($sikapMulias, $nilaiSikapMulia): string
+    {
+        $tercentang = [];
+
+        foreach ($sikapMulias as $sikapMulia) {
+            $item = $nilaiSikapMulia?->first(function ($ns) use ($sikapMulia) {
+                return $ns->sikap_mulia_id == $sikapMulia->id;
+            });
+
+            if ($item && (bool) $item->nilai) {
+                $namaSikap = $sikapMulia->sikap->nama_sikap
+                    ?? $sikapMulia->sikap->sikap
+                    ?? $sikapMulia->sikap_id
+                    ?? '';
+
+                $namaSikapLower = mb_strtolower(trim($namaSikap));
+                $indikator = $this->rapikanTeksIndikator($sikapMulia->indikator_sikap ?? '');
+
+                if ($indikator !== '') {
+                    $tercentang[] = [
+                        'nama'      => $namaSikapLower,
+                        'indikator' => $indikator,
+                    ];
+                }
+            }
+        }
+
+        if (empty($tercentang)) {
+            return '<p style="text-align: justify; text-indent: 25px; margin: 0; line-height: 1.55;">Alhamdulillah, dalam kegiatan sehari-hari di sekolah Ananda terus dibimbing dan dibiasakan untuk menerapkan 20 sikap mulia dalam beribadah, belajar, maupun berinteraksi dengan guru dan teman-teman.</p>';
+        }
+
+        $kalimat = [];
+
+        foreach ($tercentang as $index => $data) {
+            $nama = $data['nama'];
+            $indikator = $data['indikator'];
+
+            if ($index === 0) {
+                $kalimat[] = "Alhamdulillah, Ananda menunjukkan sikap {$nama} dengan {$indikator}.";
+            } elseif ($index === 1) {
+                $kalimat[] = "Sikap {$nama} juga terlihat saat Ananda {$indikator}.";
+            } elseif ($index === 2) {
+                $kalimat[] = "Selain itu, sikap {$nama} Ananda tampak ketika {$indikator}.";
+            } else {
+                $pola = [
+                    "Dalam kegiatan sehari-hari, Ananda juga membiasakan sikap {$nama} dengan {$indikator}.",
+                    "Ananda pun menunjukkan sikap {$nama} saat {$indikator}.",
+                    "Sikap {$nama} turut tercermin ketika Ananda {$indikator}.",
+                ];
+                $kalimat[] = $pola[$index % count($pola)];
+            }
+        }
+
+        $total = count($kalimat);
+        $chunks = ($total <= 2)
+            ? [$kalimat]
+            : array_chunk($kalimat, (int) ceil($total / 2));
+
+        $html = [];
+        $jumlahChunk = count($chunks);
+
+        foreach ($chunks as $idx => $bagian) {
+            $marginBottom = ($idx < $jumlahChunk - 1) ? '8px' : '0';
+            $html[] = '<p style="text-align: justify; text-indent: 25px; margin: 0 0 ' . $marginBottom . ' 0; line-height: 1.55;">' . implode(' ', $bagian) . '</p>';
+        }
+
+        return implode('', $html);
+    }
 }
