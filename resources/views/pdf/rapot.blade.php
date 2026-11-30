@@ -531,55 +531,6 @@
 
 <div class="page-break"></div>
 
-{{-- ===================== PENILAIAN KARAKTER ===================== --}}
-<div class="content">
-    <h3 style="line-height: 1.6">
-        <strong>PENILAIAN KARAKTER</strong>
-    </h3>
-    <div class="invoice-box">
-        <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center; table-layout: fixed;">
-            <thead>
-                <tr class="heading" style="font-weight: bold;">
-                    <th rowspan="2" style="width: 6%; vertical-align: middle;">NO</th>
-                    <th rowspan="2" style="width: 50%; vertical-align: middle;">KARAKTER</th>
-                    <th colspan="4">HASIL PENILAIAN</th>
-                </tr>
-                <tr class="heading" style="font-weight: bold;">
-                    <th style="width: 11%;">BB</th>
-                    <th style="width: 11%;">MB</th>
-                    <th style="width: 11%;">BSH</th>
-                    <th style="width: 11%;">BSB</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($karakters as $karakter)
-                    @php
-                        $nilaiItem = $anggotaKelas->nilaiKarakter
-                            ->where('karakter_id', $karakter->id)
-                            ->first();
-                        $nilaiKarakter = $nilaiItem ? strtoupper(trim($nilaiItem->nilai)) : null;
-                    @endphp
-                    <tr class="sikap">
-                        <td style="text-align: center;">{{ $loop->iteration }}</td>
-                        <td class="description" style="text-align: left; line-height: 1.4;">
-                            {{ $karakter->karakter }}
-                        </td>
-                        @foreach($opsiNilai as $opsi)
-                            <td style="text-align: center;">
-                                @if($nilaiKarakter == $opsi)
-                                    <span style="font-family: 'DejaVu Sans', sans-serif; font-size: 16px; font-weight: bold;">&#10004;</span>
-                                @endif
-                            </td>
-                        @endforeach
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
-</div>
-
-<div class="page-break"></div>
-
 {{-- ===================== LAPORAN KESEHATAN ===================== --}}
 <div class="content">
     <h3 style="text-align: center; line-height: 1.6; font-weight: bold; font-size: 18px;">
