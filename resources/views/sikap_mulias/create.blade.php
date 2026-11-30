@@ -1,44 +1,78 @@
-<div class="modal fade" id="modalTambahSikapMulia" tabindex="-1" role="dialog" aria-labelledby="modalTambahSikapMuliaLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <form action="{{ route('sikap-mulia.store') }}" method="POST">
-            @csrf
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modalTambahSikapMuliaLabel"><i class="fas fa-plus-circle mr-1"></i> Tambah Sikap Mulia</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+<div class="modal fade" id="modalTambahSikapMulia" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 24px;">
+            <div class="modal-header border-0 pt-4 px-4">
+                <h5 class="modal-title fw-bold">Tambah Sikap Mulia</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            
+            @if ($errors->any() && old('_method') != 'PUT')
+                <div class="alert alert-danger mx-4">
+                    <ul class="mb-0">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
                 </div>
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label for="kode">Kode <span class="text-danger">*</span></label>
-                        <input type="text" name="kode" id="kode" class="form-control @error('kode') is-invalid @enderror" value="{{ old('kode') }}" placeholder="Contoh: S01" required>
-                        @error('kode')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+            @endif
+
+            <form action="{{ route('sikap-mulia.store') }}" method="POST">
+                @csrf
+
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nama Sikap</label>
+                        <select name="sikap_id" class="form-control rounded-3" required>
+                            <option value="" disabled selected>-- Pilih Sikap --</option>
+                            @foreach($sikaps as $s)
+                                <option value="{{ $s->id }}" {{ old('sikap_id') == $s->id ? 'selected' : '' }}>
+                                    {{ $s->nama_sikap }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
 
-                    <div class="form-group">
-                        <label for="nama_sikap">Nama Sikap <span class="text-danger">*</span></label>
-                        <input type="text" name="nama_sikap" id="nama_sikap" class="form-control @error('nama_sikap') is-invalid @enderror" value="{{ old('nama_sikap') }}" placeholder="Contoh: Taqwa, Ibadah, Kejujuran" required>
-                        @error('nama_sikap')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Kode</label>
+                        <input type="text" name="kode" class="form-control rounded-3" value="{{ old('kode') }}" placeholder="Contoh: S1" required>
                     </div>
 
-                    <div class="form-group">
-                        <label for="indikator_sikap">Indikator Perilaku <span class="text-danger">*</span></label>
-                        <textarea name="indikator_sikap" id="indikator_sikap" rows="4" class="form-control @error('indikator_sikap') is-invalid @enderror" placeholder="Tuliskan indikator perilaku..." required>{{ old('indikator_sikap') }}</textarea>
-                        @error('indikator_sikap')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Indikator Perilaku</label>
+                        <textarea name="indikator_sikap" class="form-control rounded-3" rows="3" placeholder="Masukkan indikator perilaku" required>{{ old('indikator_sikap') }}</textarea>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label fw-bold">Jenjang</label>
+                        <select name="jenjang" class="form-control rounded-3" required>
+                            <option value="" disabled selected>-- Pilih Jenjang --</option>
+                            <option value="TK A" {{ old('jenjang') == 'TK A' ? 'selected' : '' }}>TK A</option>
+                            <option value="TK B" {{ old('jenjang') == 'TK B' ? 'selected' : '' }}>TK B</option>
+                            <option value="PG" {{ old('jenjang') == 'PG' ? 'selected' : '' }}>PG</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tahun Ajaran</label>
+                        <select name="tahun_ajaran_id" class="form-control rounded-3" required>
+                            @if($tahunAjaranAktif)
+                                <option value="{{ $tahunAjaranAktif->id }}" selected>
+                                    {{ $tahunAjaranAktif->tahun_ajaran }} - {{ $tahunAjaranAktif->semester }}
+                                </option>
+                            @else
+                                <option value="" selected disabled>-- Belum Ada Data Tahun Ajaran --</option>
+                            @endif
+                        </select>
                     </div>
                 </div>
-                <div class="modal-footer">
+
+                <div class="modal-footer border-0 pb-4 px-4">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
                     <button type="submit" class="btn btn-primary">Simpan</button>
                 </div>
-            </div>
-        </form>
+            </form>
+        </div>
     </div>
 </div>

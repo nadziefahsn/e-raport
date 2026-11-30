@@ -13,8 +13,9 @@ class SikapMulia extends Model
 
     protected $fillable = [
         'kode',
-        'nama_sikap',
+        'sikap_id',
         'indikator_sikap',
+        'jenjang',
         'tahun_ajaran_id',
     ];
 
@@ -23,8 +24,8 @@ class SikapMulia extends Model
         return $this->belongsTo(TahunAjaran::class, 'tahun_ajaran_id');
     }
 
-    public function nilaiSikapMulias()
+    public function sikap()
     {
-        return $this->hasMany(NilaiSikapMulia::class, 'sikap_mulia_id');
+        return $this->belongsTo(Sikap::class, 'sikap_id');
     }
 }

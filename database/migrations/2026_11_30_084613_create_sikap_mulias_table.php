@@ -11,9 +11,10 @@ return new class extends Migration
         Schema::create('sikap_mulias', function (Blueprint $table) {
             $table->id();
             $table->string('kode');
-            $table->string('nama_sikap');
+            $table->string('sikap_id');
             $table->text('indikator_sikap');
-            $table->foreignId('tahun_ajaran_id')->constrained('tahun_ajaran')->cascadeOnDelete();
+            $table->string('jenjang');
+            $table->foreignId('tahun_ajaran_id')->constrained('tahun_ajarans')->cascadeOnDelete();
             $table->timestamps();
         });
     }

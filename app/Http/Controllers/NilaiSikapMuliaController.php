@@ -3,60 +3,64 @@
 namespace App\Http\Controllers;
 
 use App\Models\NilaiSikapMulia;
-use Illuminate\Http\Request;
-use App\Models\AnggotaKelas;
 use App\Models\Kelas;
+use App\Models\AnggotaKelas;
 use App\Models\SikapMulia;
 use App\Models\TahunAjaran;
+use Illuminate\Http\Request;
 
 class NilaiSikapMuliaController extends Controller
 {
     public function index(Request $request)
     {
-        $user = auth()->user();
-        $kelas = null;
-        $anggotaKelas = collect();
         $tahunAjaranAktif = TahunAjaran::latest()->first();
-        
         if (!$tahunAjaranAktif) {
             return redirect()->route('dashboard');
         }
-
-        $sikapMulias = SikapMulia::where('tahun_ajaran_id', $tahunAjaranAktif?->id)->get(); 
+        
+        $user = auth()->user();
+        $kelas = null;
+        $anggotaKelas = collect();
+        $sikapMulias = collect();
+        $guruId = null;
 
         if ($user->hasRole('guru')) {
             $guruId = $user->guru?->id;
 
-            $kelas = Kelas::where('tahun_ajaran_id', $tahunAjaranAktif->id)
+            $kelas = Kelas::whereTahunAjaranId($tahunAjaranAktif->id)
                     ->where(function ($query) use ($guruId) {
                         $query->where('wali_kelas_id', $guruId)
-                            ->orWhere('pendamping_id', $guruId);    
+                              ->orWhere('pendamping_id', $guruId);    
                     })
-                    ->get();
+                    ->first();
+        } else {
+            $kelas = Kelas::whereTahunAjaranId($tahunAjaranAktif->id)
+                ->orderBy('rombel', 'asc')
+                ->first();
+        }
 
-            $kelasIds = $kelas->pluck('id');
+        if ($kelas) {
+            $rombelUpper = strtoupper($kelas->rombel);
+            $jenjangTujuan = str_contains($rombelUpper, 'B') ? 'TK B' : 
+                            (str_contains($rombelUpper, 'A') ? 'TK A' : 'PG');
 
-            $anggotaKelas = AnggotaKelas::whereIn('kelas_id', $kelasIds)
+            $sikapMulias = SikapMulia::where('jenjang', $jenjangTujuan)
+                ->where('tahun_ajaran_id', $tahunAjaranAktif->id)
+                ->get();
+                
+            $anggotaKelas = AnggotaKelas::where('kelas_id', $kelas->id)
                 ->with(['siswa', 'kelas', 'nilaiSikapMulia'])
                 ->get();
-        } else {
-            // Jika diakses oleh admin
-            $kelas = Kelas::orderBy('rombel', 'asc')->get();
-            $anggotaKelas = AnggotaKelas::with(['siswa', 'kelas', 'nilaiSikapMulia'])->get();
         }
-        
-        return view('nilai_sikap_mulias.index', compact('anggotaKelas', 'kelas', 'sikapMulias'));
-    }
 
-    public function create()
-    {
-        //
+        return view('nilai_sikaps.index', compact('anggotaKelas', 'kelas', 'guruId', 'sikapMulias'));
     }
 
     public function store(Request $request)
     {
+        $guruId = $request->input('guru_id');
         $nilaiData = $request->input('nilai');
-
+        
         if ($nilaiData) {
             foreach ($nilaiData as $anggotaKelasId => $sikapArray) {
                 foreach ($sikapArray as $sikapMuliaId => $nilaiValue) {
@@ -66,7 +70,7 @@ class NilaiSikapMuliaController extends Controller
                             'sikap_mulia_id'   => $sikapMuliaId,
                         ],
                         [
-                            'nilai'  => $nilaiValue, 
+                            'nilai'            => $nilaiValue ? 1 : 0,
                         ]
                     );
                 }
@@ -74,25 +78,34 @@ class NilaiSikapMuliaController extends Controller
         }
 
         return redirect()
-            ->route('nilai-sikap-mulia.index')
-            ->with('success', 'Data nilai sikap mulia berhasil disimpan');
+            ->route('nilai-sikap.index', ['guru_id' => $guruId])
+            ->with('success', 'Data nilai sikap berhasil disimpan.');
     }
 
+    /**
+     * Display the specified resource.
+     */
     public function show(NilaiSikapMulia $nilaiSikapMulia)
     {
         //
     }
 
+    /**
+     * Show the form for editing the specified resource.
+     */
     public function edit(NilaiSikapMulia $nilaiSikapMulia)
     {
         //
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, $id = null)
     {
-        //
+        return $this->store($request);
     }
 
+    /**
+     * Remove the specified resource from storage.
+     */
     public function destroy(NilaiSikapMulia $nilaiSikapMulia)
     {
         //

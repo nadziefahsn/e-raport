@@ -11,11 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('nilai_hafalans', function (Blueprint $table) {
+        Schema::create('sikaps', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('anggota_kelas_id')->constrained('anggota_kelas')->cascadeOnDelete();
-            $table->foreignId('materi_id')->constrained('materi')->cascadeOnDelete();
-            $table->enum('nilai', ['BB','MB', 'BSH', 'BSB'])->nullable();
+            $table->string('nama_sikap');
             $table->timestamps();
         });
     }
@@ -25,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('nilai_hafalans');
+        Schema::dropIfExists('sikaps');
     }
 };

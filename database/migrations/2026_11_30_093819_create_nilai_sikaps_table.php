@@ -11,11 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('nilai_sikap_mulias', function (Blueprint $table) {
+        Schema::create('nilai_sikaps', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('anggota_kelas_id')->constrained('anggota_kelas')->onDelete('cascade');
-            $table->foreignId('sikap_mulia_id')->constrained('sikap_mulias')->onDelete('cascade');
-            $table->string('nilai')->nullable(); 
+            $table->foreignId('anggota_kelas_id')->constrained('anggota_kelas')->cascadeOnDelete();
+            $table->foreignId('sikap_mulia_id')->constrained('sikap_mulias')->cascadeOnDelete();
+            $table->boolean('nilai')->default(false);
             $table->timestamps();
         });
     }
@@ -25,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('nilai_sikap_mulias');
+        Schema::dropIfExists('nilai_sikaps');
     }
 };

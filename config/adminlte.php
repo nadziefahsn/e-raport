@@ -406,10 +406,23 @@ return [
             'can'  => 'admin',
         ],
         [
-            'text' => 'Sikap Mulia',
-            'icon' => 'fas fa-award',
-            'url'  => 'admin/sikap-mulia',
-            'can'  => 'admin',
+            'text'    => 'Sikap Mulia',
+            'icon'    => 'fas fa-award',
+            'can'     => 'admin',
+            'submenu' => [
+                [
+                    'text' => 'Sikap',
+                    'icon' => 'fas fa-clipboard-list',
+                    'url'  => 'admin/sikap',
+                    'can'  => 'admin',
+                ],                
+                [
+                    'text' => 'Indikator',
+                    'icon' => 'fas fa-chart-line',
+                    'url'  => 'admin/sikap-mulia',
+                    'can'  => 'admin',
+                ],
+            ],
         ],
         [
             'text'    => 'Capaian Perkembangan',
@@ -673,6 +686,12 @@ return [
         'text' => 'Nilai Karakter', 
         'url'  => 'guru/nilai-karakter',
         'icon' => 'fas fa-star',
+        'can'  => 'guru',
+    ],
+    [
+        'text' => 'Nilai Sikap', 
+        'url'  => 'guru/nilai-sikap',
+        'icon' => 'fas fa-award',
         'can'  => 'guru',
     ],
     [

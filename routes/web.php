@@ -33,6 +33,8 @@ use App\Http\Controllers\MateriController;
 use App\Http\Controllers\NilaiHafalanController;
 use App\Http\Controllers\MateriHafalanController;
 use App\Http\Controllers\SikapMuliaController;
+use App\Http\Controllers\SikapController;
+use App\Http\Controllers\NilaiSikapMuliaController;
 use Sabberworm\CSS\Property\Import;
 
 
@@ -85,6 +87,7 @@ Route::prefix('admin')->middleware(['auth'])->group(function () {
             'sikap-mulia' => 'sikap_mulia'
         ]);
 
+        Route::resource('sikap', SikapController::class);
 
     });
 
@@ -130,6 +133,9 @@ Route::prefix('guru')->middleware(['auth', 'role:guru'])->group(function () {
             
     Route::get('/sikap-mulia/{slug}', [SikapMuliaController::class, 'index'])->name('sikap-mulia.kategori');
     Route::resource('sikap-mulia', SikapMuliaController::class)->except(['create','show','edit','destroy'])->whereNumber('sikap-mulia');
+    
+    Route::get('/nilai-sikap/{slug}', [NilaiSikapMuliaController::class, 'index'])->name('nilai-sikap.kategori');
+    Route::resource('nilai-sikap', NilaiSikapMuliaController::class)->except(['create', 'show', 'edit', 'destroy'])->whereNumber('nilai-sikap');
 
     Route::resource('catatan', CatatanController::class);
 

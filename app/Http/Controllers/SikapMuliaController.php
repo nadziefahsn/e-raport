@@ -3,9 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\SikapMulia;
+use App\Models\Sikap;
 use App\Models\TahunAjaran;
 use App\Http\Requests\SikapMuliaRequest;
-use Illuminate\Support\Str;
+use Illuminate\Http\Request;
 
 class SikapMuliaController extends Controller
 {
@@ -16,9 +17,13 @@ class SikapMuliaController extends Controller
             return redirect()->route('dashboard')->with('error', 'Tahun ajaran belum diatur.');
         }  
 
-        $sikapMulias = SikapMulia::where('tahun_ajaran_id', $tahunAjaranAktif->id)->get();
+        $sikaps = Sikap::all();
 
-        return view('sikap_mulias.index', compact('sikapMulias', 'tahunAjaranAktif'));
+        $sikapMulias = $tahunAjaranAktif 
+            ? SikapMulia::where('tahun_ajaran_id', $tahunAjaranAktif->id)->get() 
+            : SikapMulia::all();
+
+        return view('sikap_mulias.index', compact('sikaps', 'sikapMulias', 'tahunAjaranAktif'));
     }
 
     public function create()
@@ -28,14 +33,7 @@ class SikapMuliaController extends Controller
 
     public function store(SikapMuliaRequest $request)
     {
-        $data = $request->validated();
-
-        $tahunAjaranAktif = TahunAjaran::latest()->first();
-        if ($tahunAjaranAktif) {
-            $data['tahun_ajaran_id'] = $tahunAjaranAktif->id;
-        }
-
-        SikapMulia::create($data);
+        SikapMulia::create($request->validated());
 
         return redirect()
             ->route('sikap-mulia.index')
@@ -55,9 +53,7 @@ class SikapMuliaController extends Controller
 
     public function update(SikapMuliaRequest $request, SikapMulia $sikapMulia)
     {
-        $data = $request->validated();
-
-        $sikapMulia->update($data);
+        $sikapMulia->update($request->validated());
 
         return redirect()
             ->route('sikap-mulia.index')
@@ -70,6 +66,6 @@ class SikapMuliaController extends Controller
 
         return redirect()
             ->route('sikap-mulia.index')
-            ->with('success', 'Data sikap mulia berhasil dihapus.');
+            ->with('success', 'Data sikap mulia berhasil dihapus!');
     }
 }
