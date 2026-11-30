@@ -18,7 +18,6 @@
 <body>
 
 @php
-    // Kolom nilai yang dipakai di semua tabel penilaian
     $opsiNilai = ['BB', 'MB', 'BSH', 'BSB'];
     $centang   = "<span style=\"font-family: 'DejaVu Sans', sans-serif;\">&#10003;</span>";
     $tglTtd    = isset($tahunAjaranAktif->titimangsa)
@@ -26,7 +25,6 @@
         : '-';
 @endphp
 
-{{-- ===================== COVER 1 ===================== --}}
 <div style="font-family: Tahoma; text-align: center; padding: 0;">
     <div style="margin-top: 35px; margin-bottom: 45px;">
         <img src="{{ public_path('asset/logo_tk.png') }}" alt="Logo Sekolah" style="width: 210px; height: auto;">
@@ -62,7 +60,6 @@
 
 <div class="page-break"></div>
 
-{{-- ===================== COVER 2 (DATA SEKOLAH) ===================== --}}
 <div style="font-family: 'Times New Roman', Times, serif; text-align: center; padding: 10px 0;">
     <div style="width: 100%; margin: 0 auto;">
         <h3 style="line-height: 1.5; font-size: 20px; font-weight: bold; margin: 0; letter-spacing: 0.5px; text-transform: uppercase;">
@@ -121,7 +118,6 @@
 
 <div class="page-break"></div>
 
-{{-- ===================== KETERANGAN DIRI SISWA ===================== --}}
 <div class="title">
     <h3>KETERANGAN DIRI SISWA</h3>
 </div>
@@ -230,14 +226,13 @@
 
 <div class="page-break"></div>
 
-{{-- ===================== KRITERIA PENILAIAN ===================== --}}
 <div style="text-align: center; margin-bottom: 40px;">
     <h3 style="font-size: 14px; font-weight: bold; margin: 0; letter-spacing: 0.3px; color: #000;">
         KRITERIA PENILAIAN PENCAPAIAN PERKEMBANGAN SISWA
     </h3>
 </div>
 
-<div style="width: 88%; margin: 0 auto;">
+<div style="width: 75%; margin: 0 auto;">
     <table style="width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; color: #000;">
         @forelse ($kriterias as $kriteria)
             <tr>
@@ -264,16 +259,14 @@
 
 <div class="page-break"></div>
 
-{{-- ===================== LAPORAN PENCAPAIAN (NARASI) ===================== --}}
 <div class="title" style="margin-bottom: 15px;">
     <h3>LAPORAN PENCAPAIAN PERKEMBANGAN SISWA</h3>
 </div>
 
-<table class="table-biodata" style="margin-bottom: 15px;" align="center">
-    <tr>
+<table class="table-biodata" style="margin-bottom: 15px; margin-left: 50px; width: 95%;">    <tr>
         <td width="15%"><strong>Nama Siswa</strong></td>
         <td width="2%">:</td>
-        <td width="38%">{{ $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
+        <td width="40%">{{ $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
         <td width="20%"><strong>Kelompok Usia</strong></td>
         <td width="2%">:</td>
         <td width="28%">{{ $usia }} Tahun</td>
@@ -344,16 +337,14 @@
 
 <div class="page-break"></div>
 
-{{-- ===================== LAPORAN PENCAPAIAN (INDIKATOR) ===================== --}}
 <div class="title" style="margin-bottom: 15px;">
     <h3>LAPORAN PENCAPAIAN PERKEMBANGAN SISWA</h3>
 </div>
 
-<table class="table-biodata" style="margin-bottom: 15px;" align="center">
-    <tr>
+<table class="table-biodata" style="margin-bottom: 15px; margin-left: 50px; width: 95%;">    <tr>
         <td width="15%"><strong>Nama Siswa</strong></td>
         <td width="2%">:</td>
-        <td width="38%">{{ $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
+        <td width="40%">{{ $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
         <td width="20%"><strong>Kelompok Usia</strong></td>
         <td width="2%">:</td>
         <td width="28%">{{ $usia }} Tahun</td>
@@ -376,7 +367,6 @@
     </tr>
 </table>
 
-<br>
 @foreach($daftarCapaian as $judulKategori => $indikators)
     <div class="kategori-title" style="font-weight: bold; margin-top: 10px; margin-bottom: 5px;">
         {{ $judulKategori }}
@@ -424,16 +414,14 @@
 
 <div class="page-break"></div>
 
-{{-- ===================== LAPORAN PERKEMBANGAN HAFALAN ===================== --}}
 <div class="title" style="margin-bottom: 15px;">
     <h3>LAPORAN PERKEMBANGAN HAFALAN</h3>
 </div>
 
-<table class="table-biodata" style="margin-bottom: 15px;" align="center">
-    <tr>
+<table class="table-biodata" style="margin-bottom: 15px; margin-left: 50px; width: 100%;">    <tr>
         <td width="15%"><strong>Nama Siswa</strong></td>
         <td width="2%">:</td>
-        <td width="38%">{{ $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
+        <td width="40%">{{ $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
         <td width="20%"><strong>Kelompok Usia</strong></td>
         <td width="2%">:</td>
         <td width="28%">{{ $usia }} Tahun</td>
