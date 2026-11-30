@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('anggota_kelas_id')->constrained('anggota_kelas')->cascadeOnDelete();
             $table->foreignId('materi_id')->constrained('materi')->cascadeOnDelete();
-            $table->enum('nilai', ['T','TT'])->nullable();
+            $table->enum('nilai', ['BB','MB', 'BSH', 'BSB'])->nullable();
             $table->timestamps();
         });
     }

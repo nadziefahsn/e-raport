@@ -89,4 +89,9 @@ class AnggotaKelas extends Model
     {
         return $this->hasMany(NilaiHafalan::class, 'anggota_kelas_id');
     }
+
+    public function nilaiSikapMulia()
+    {
+        return $this->hasMany(NilaiSikapMulia::class, 'anggota_kelas_id');
+    }
 }

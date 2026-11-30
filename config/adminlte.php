@@ -406,6 +406,12 @@ return [
             'can'  => 'admin',
         ],
         [
+            'text' => 'Sikap Mulia',
+            'icon' => 'fas fa-award',
+            'url'  => 'admin/sikap-mulia',
+            'can'  => 'admin',
+        ],
+        [
             'text'    => 'Capaian Perkembangan',
             'icon'    => 'fas fa-chart-line',
             'can'     => 'admin',

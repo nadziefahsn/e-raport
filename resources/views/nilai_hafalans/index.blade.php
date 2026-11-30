@@ -69,8 +69,10 @@
                                     <td class="text-center">
                                         <select name="nilai[{{ $item->id }}][{{ $materi->materi_id }}]" class="form-control text-center form-control-sm">
                                             <option value="" {{ $selectedValue == '' ? 'selected' : '' }}></option>
-                                            <option value="T" {{ $selectedValue == 'T' ? 'selected' : '' }}>Tampak</option>
-                                            <option value="TT" {{ $selectedValue == 'TT' ? 'selected' : '' }}>Tidak Tampak</option>
+                                            <option value="BB" {{ $selectedValue == 'BB' ? 'selected' : '' }}>BB</option>
+                                            <option value="MB" {{ $selectedValue == 'MB' ? 'selected' : '' }}>MB</option>
+                                            <option value="BSH" {{ $selectedValue == 'BSH' ? 'selected' : '' }}>BSH</option>
+                                            <option value="BSB" {{ $selectedValue == 'BSB' ? 'selected' : '' }}>BSB</option>
                                         </select>
                                     </td>
                                 @endforeach

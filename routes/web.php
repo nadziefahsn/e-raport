@@ -32,6 +32,7 @@ use App\Http\Controllers\HafalanController;
 use App\Http\Controllers\MateriController;
 use App\Http\Controllers\NilaiHafalanController;
 use App\Http\Controllers\MateriHafalanController;
+use App\Http\Controllers\SikapMuliaController;
 use Sabberworm\CSS\Property\Import;
 
 
@@ -80,6 +81,9 @@ Route::prefix('admin')->middleware(['auth'])->group(function () {
         Route::post('/materi/duplicate', [MateriController::class, 'duplicateFromPreviousSemester'])->name('materi.duplicate');
         Route::resource('materi', MateriController::class);
         Route::post('/materi/import', [MateriController::class, 'import'])->name('materi.import');
+        Route::resource('sikap-mulia', SikapMuliaController::class)->parameters([
+            'sikap-mulia' => 'sikap_mulia'
+        ]);
 
 
     });
