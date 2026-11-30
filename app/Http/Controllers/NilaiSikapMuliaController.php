@@ -22,7 +22,6 @@ class NilaiSikapMuliaController extends Controller
             return redirect()->route('dashboard');
         }
 
-        // Mengambil data master Sikap Mulia sesuai tahun ajaran aktif yang diinput admin
         $sikapMulias = SikapMulia::where('tahun_ajaran_id', $tahunAjaranAktif?->id)->get(); 
 
         if ($user->hasRole('guru')) {
@@ -46,7 +45,7 @@ class NilaiSikapMuliaController extends Controller
             $anggotaKelas = AnggotaKelas::with(['siswa', 'kelas', 'nilaiSikapMulia'])->get();
         }
         
-        return view('guru.nilai_sikap_mulias.index', compact('anggotaKelas', 'kelas', 'sikapMulias'));
+        return view('nilai_sikap_mulias.index', compact('anggotaKelas', 'kelas', 'sikapMulias'));
     }
 
     public function create()
@@ -61,14 +60,13 @@ class NilaiSikapMuliaController extends Controller
         if ($nilaiData) {
             foreach ($nilaiData as $anggotaKelasId => $sikapArray) {
                 foreach ($sikapArray as $sikapMuliaId => $nilaiValue) {
-                    // Menyimpan atau memperbarui status berdasarkan input checkbox (1 atau 0)
                     NilaiSikapMulia::updateOrCreate(
                         [
                             'anggota_kelas_id' => $anggotaKelasId,
                             'sikap_mulia_id'   => $sikapMuliaId,
                         ],
                         [
-                            'status_tercapai'  => $nilaiValue, 
+                            'nilai'  => $nilaiValue, 
                         ]
                     );
                 }

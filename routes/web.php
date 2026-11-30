@@ -128,6 +128,9 @@ Route::prefix('guru')->middleware(['auth', 'role:guru'])->group(function () {
     Route::get('/nilai-hafalan/{slug}', [NilaiHafalanController::class, 'index'])->name('nilai-hafalan.kategori');
     Route::resource('nilai-hafalan', NilaiHafalanController::class)->except(['create', 'show', 'edit', 'destroy'])->whereNumber('nilai-hafalan');
             
+    Route::get('/sikap-mulia/{slug}', [SikapMuliaController::class, 'index'])->name('sikap-mulia.kategori');
+    Route::resource('sikap-mulia', SikapMuliaController::class)->except(['create','show','edit','destroy'])->whereNumber('sikap-mulia');
+
     Route::resource('catatan', CatatanController::class);
 
 });
