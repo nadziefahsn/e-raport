@@ -4,80 +4,119 @@ namespace App\Services;
 
 class NarasiRaportService
 {
-
-    public function buatNarasiPerKategori(string $judulKategori, $indikators, $hasilCapaian): string
+    public function buatNarasiPerKategori(string $judulKategori, $indikators, $hasilCapaian, string $semester = '1'): string
     {
-        $namaKategoriBersih = preg_replace('/^[A-Z]\.\s*/i', '', $judulKategori);
-        $namaKategoriLower = mb_strtolower($namaKategoriBersih);
-
-        $kelompok = [
-            'T'   => [],
-            'TT'  => [],
-        ];
+        $bsb = [];
+        $bsh = [];
+        $mb  = [];
+        $bb  = [];
 
         foreach ($indikators as $indikator) {
-            $item = $hasilCapaian?->firstWhere('indikator_id', $indikator->id);
+            $item = $hasilCapaian?->first(function ($h) use ($indikator) {
+                return $h->indikator_id == $indikator->id;
+            });
+
             $nilai = $item ? strtoupper(trim($item->nilai)) : null;
+            $teks = $this->rapikanTeksIndikator($indikator->nama_indikator);
 
-            if ($nilai && isset($kelompok[$nilai])) {
-                $teks = lcfirst(trim($indikator->nama_indikator));
-                $kelompok[$nilai][] = $teks;
+            if ($nilai === 'BSB') {
+                $bsb[] = $teks;
+            } elseif ($nilai === 'BSH') {
+                $bsh[] = $teks;
+            } elseif ($nilai === 'MB') {
+                $mb[] = $teks;
+            } elseif ($nilai === 'BB') {
+                $bb[] = $teks;
             }
         }
 
-        $sudahMampu = array_merge($kelompok['T']);
-        $mulaiBerkembang = array_merge($kelompok['TT']);
+        $namaKategoriLower = mb_strtolower(trim($judulKategori));
 
-        if (empty($sudahMampu) && empty($mulaiBerkembang)) {
-            return '<p style="text-align: justify; text-indent: 25px; margin: 0; line-height: 1.5;">Ananda mengikuti kegiatan pembelajaran pada aspek ' . $namaKategoriLower . ' sesuai dengan tahapan perkembangannya.</p>';
+        if (empty($bsb) && empty($bsh) && empty($mb) && empty($bb)) {
+            return '<p style="text-align: justify; text-indent: 25px; margin: 0; line-height: 1.55;">Alhamdulillah, pada semester ' . $semester . ' ini Ananda mengikuti kegiatan pembelajaran pada aspek ' . $namaKategoriLower . ' dengan baik sesuai tahapan perkembangannya.</p>';
         }
 
-        $paragraf1 = [];
-        $paragraf2 = [];
+        $kalimat = [];
 
-        if (count($sudahMampu) >= count($mulaiBerkembang)) {
-            $paragraf1[] = "Ananda menunjukkan perkembangan yang baik dalam {$namaKategoriLower}.";
+        if (!empty($bsb)) {
+            $itemPertama = array_shift($bsb);
+            $kalimat[] = "Alhamdulillah, pada semester {$semester} ini Ananda menunjukkan capaian yang sangat baik dan konsisten dalam {$itemPertama}.";
+        } elseif (!empty($bsh)) {
+            $itemPertama = array_shift($bsh);
+            $kalimat[] = "Alhamdulillah, pada semester {$semester} ini Ananda sudah dapat {$itemPertama} dengan baik.";
+        } elseif (!empty($mb)) {
+            $itemPertama = array_shift($mb);
+            $kalimat[] = "Alhamdulillah, pada semester {$semester} ini Ananda mulai {$itemPertama} dengan arahan dan bimbingan guru.";
         } else {
-            $paragraf1[] = "Ananda menunjukkan perkembangan yang mulai berkembang dalam {$namaKategoriLower}.";
+            $itemPertama = array_shift($bb);
+            $kalimat[] = "Alhamdulillah, pada semester {$semester} ini Ananda mulai dikenalkan dan dibimbing untuk {$itemPertama}.";
         }
 
-        $listBaik = array_merge($kelompok['T']);
-        if (!empty($listBaik)) {
-            $chunks = array_chunk($listBaik, 4);
-            foreach ($chunks as $idx => $chunk) {
-                $list = $this->gabungKalimat($chunk);
-                if ($idx === 0) {
-                    $paragraf1[] = "Ananda mampu {$list} dengan baik.";
-                } elseif ($idx === 1) {
-                    $paragraf1[] = "Dalam kegiatan sehari-hari, Ananda juga sudah terbiasa {$list}.";
-                } else {
-                    $paragraf2[] = "Selain itu, Ananda mampu {$list} bersama guru maupun teman-temannya.";
-                }
-            }
+        foreach ($bsb as $i => $item) {
+            $kalimat[] = ($i % 2 === 0)
+                ? "Ananda juga mampu {$item} secara mandiri dan penuh percaya diri."
+                : "Dalam kegiatan sehari-hari di sekolah, Ananda menunjukkan antusiasme yang sangat baik dalam {$item}.";
         }
 
-        if (!empty($mulaiBerkembang)) {
-            $list = $this->gabungKalimat($mulaiBerkembang);
-            $paragraf2[] = "Pada beberapa kegiatan, Ananda mulai belajar {$list} dengan bimbingan, pengingat, dan motivasi dari guru.";
+        foreach ($bsh as $i => $item) {
+            $polaBsh = [
+                "Selain itu, Ananda sudah dapat {$item} sesuai harapan.",
+                "Dalam keseharian di kelas, Ananda mampu {$item} dengan tertib.",
+                "Ananda juga dapat {$item} saat mengikuti kegiatan bersama teman-teman.",
+            ];
+            $kalimat[] = $polaBsh[$i % count($polaBsh)];
         }
 
-        $paragraf2[] = "Perkembangan ini diharapkan terus meningkat sehingga Ananda tumbuh menjadi pribadi yang percaya diri, mandiri, dan berakhlak mulia sesuai tahap perkembangannya.";
-
-        $hasil = '<p style="text-align: justify; text-indent: 25px; margin: 0 0 8px 0; line-height: 1.5;">' . implode(' ', $paragraf1) . '</p>';
-        
-        if (!empty($paragraf2)) {
-            $hasil .= '<p style="text-align: justify; text-indent: 25px; margin: 0; line-height: 1.5;">' . implode(' ', $paragraf2) . '</p>';
+        foreach ($mb as $i => $item) {
+            $polaMb = [
+                "Pada beberapa kegiatan, Ananda mulai {$item} ketika guru memberi contoh atau arahan.",
+                "Dengan bimbingan guru, Ananda mulai berlatih {$item} secara bertahap.",
+                "Ananda juga mulai menunjukkan ketertarikan untuk {$item} saat diingatkan.",
+            ];
+            $kalimat[] = $polaMb[$i % count($polaMb)];
         }
 
-        return $hasil;
+        foreach ($bb as $i => $item) {
+            $polaBb = [
+                "Sementara itu, Ananda masih memerlukan bantuan dan stimulasi untuk {$item}.",
+                "Melalui pendampingan rutin, Ananda terus berlatih {$item} secara perlahan.",
+            ];
+            $kalimat[] = $polaBb[$i % count($polaBb)];
+        }
+
+        $totalKalimat = count($kalimat);
+        if ($totalKalimat <= 4) {
+            $chunks = [$kalimat];
+        } elseif ($totalKalimat <= 8) {
+            $chunks = array_chunk($kalimat, (int) ceil($totalKalimat / 2));
+        } else {
+            $chunks = array_chunk($kalimat, (int) ceil($totalKalimat / 3));
+        }
+
+        $htmlParagraf = [];
+        $jumlahChunk = count($chunks);
+
+        foreach ($chunks as $idx => $bagian) {
+            $marginBottom = ($idx < $jumlahChunk - 1) ? '8px' : '0';
+            $teksParagraf = implode(' ', $bagian);
+            $htmlParagraf[] = '<p style="text-align: justify; text-indent: 25px; margin: 0 0 ' . $marginBottom . ' 0; line-height: 1.55;">' . $teksParagraf . '</p>';
+        }
+
+        return implode('', $htmlParagraf);
     }
 
-    private function gabungKalimat(array $items): string
+    private function rapikanTeksIndikator(string $teks): string
     {
-        if (count($items) === 1) {
-            return $items[0];
+        $teks = trim($teks, " \t\n\r\0\x0B.");
+        if ($teks === '') {
+            return '';
         }
-        $terakhir = array_pop($items);
-        return implode(', ', $items) . ', serta ' . $terakhir;
+
+        $kataPertama = explode(' ', $teks)[0];
+        if (mb_strtoupper($kataPertama) !== $kataPertama && !in_array($kataPertama, ['Allah', 'Asmaul', 'Islam', 'Indonesia', 'Hari'])) {
+            $teks = mb_strtolower(mb_substr($teks, 0, 1)) . mb_substr($teks, 1);
+        }
+
+        return $teks;
     }
 }

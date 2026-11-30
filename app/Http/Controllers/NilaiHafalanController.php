@@ -25,10 +25,13 @@ class NilaiHafalanController extends Controller
 
         $keywordMapping = [
             'tahsin'          => 'tahsin',
-            'doa-harian'      => 'doa harian',
-            'tahfidz-alquran' => 'tahfidz',
-            'hadits'          => 'hadits',
+            'doa-harian'      => 'doa harian',      
+            'tahfidz-alquran' => 'tahfidz al-quran',  
+            'hadits'          => 'hadits',          
+            'nama-nabi'       => 'nama-nama nabi',
+            'rukun-iman'      => 'rukun iman',
             'wudhu'           => 'wudhu',
+            'shalat'          => 'shalat',
         ];
 
         $keyword = $keywordMapping[$kategoriSlug] ?? 'hafalan';

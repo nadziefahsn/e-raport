@@ -147,11 +147,15 @@ public function show(Request $request, string $id)
             }
         }
 
+        $rawSemester = mb_strtolower(trim((string) ($anggotaKelas->kelas->tahunAjaran->semester ?? '1')));
+        $semesterAktif = str_contains($rawSemester, 'genap') ? '2' : '1';
+
         foreach ($grupElemen as $judulElemen => $kumpulanIndikator) {
             $narasiCapaian[$judulElemen] = $narasiService->buatNarasiPerKategori(
                 $judulElemen,
                 $kumpulanIndikator,
-                $anggotaKelas->hasilCapaian
+                $anggotaKelas->hasilCapaian,
+                (string) $semesterAktif
             );
         }
 
@@ -168,8 +172,7 @@ public function show(Request $request, string $id)
         foreach ($hafalans as $index => $hafalan) {
             $prefix = isset($abjad[$index]) ? $abjad[$index] . '. ' : '';
             $namaJudul = $hafalan->capaian_hafalan ?? 'KATEGORI HAFALAN';
-            $keyJudul = $prefix . strtoupper($namaJudul);
-
+            $keyJudul = $prefix . ucwords(mb_strtolower($namaJudul), " \t\r\n\f\v-");
             $daftarHafalan[$keyJudul] = $hafalan->materis;
         }
 

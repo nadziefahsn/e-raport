@@ -21,11 +21,14 @@ class MateriHafalanController extends Controller
         $kategoriSlug = str_replace(['materi-', 'hafalan-'], '', $segment);
 
         $keywordMapping = [
-            'tahsin'              => 'tahsin',
-            'doa-harian'          => 'doa harian',
-            'tahfidz-alquran'     => 'tahfidz',
-            'hadits'              => 'hadits',
-            'wudhu'               => 'wudhu',
+            'tahsin'          => 'tahsin',
+            'doa-harian'      => 'doa harian',      
+            'tahfidz-alquran' => 'tahfidz al-quran',  
+            'hadits'          => 'hadits',          
+            'nama-nabi'       => 'nama-nama nabi',
+            'rukun-iman'      => 'rukun iman',
+            'wudhu'           => 'wudhu',
+            'shalat'          => 'shalat',
         ];
 
         $keyword = $keywordMapping[$kategoriSlug] ?? 'hafalan';

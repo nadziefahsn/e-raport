@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('kode');
             $table->string('nama_sikap');
             $table->text('indikator_sikap');
-            $table->foreignId('tahun_ajaran_id')->constrained('tahun_ajaran')->cascadeOnDelete();
+            $table->foreignId('tahun_ajaran_id')->constrained('tahun_ajarans')->cascadeOnDelete();
             $table->timestamps();
         });
     }
