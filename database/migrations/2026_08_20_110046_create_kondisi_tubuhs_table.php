@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('anggota_kelas_id')->constrained('anggota_kelas')->onDelete('cascade');
             $table->foreignId('tahun_ajaran_id')->constrained('tahun_ajarans')->onDelete('cascade');
-            $table->decimal('berat_badan', 5, 2);
-            $table->integer('tinggi_badan');
+            $table->decimal('berat_badan', 5, 2)->nullable();
+            $table->integer('tinggi_badan')->nullable();
             $table->timestamps();
         });
     }

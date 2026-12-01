@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('muluts', function (Blueprint $table) {
             $table->id();
             $table->foreignId('anggota_kelas_id')->constrained('anggota_kelas')->cascadeOnDelete();
-            $table->enum('kesehatan_mulut', ['Baik', 'Kurang baik']);
+            $table->enum('kesehatan_mulut', ['Baik', 'Kurang baik'])->nullable();
             $table->string('keterangan')->nullable();
 
             $table->timestamps();
