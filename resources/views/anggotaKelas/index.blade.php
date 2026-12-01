@@ -3,6 +3,7 @@
 @section('title', 'Anggota Kelas')
 
 @section('content_header')
+
 <div class="d-flex justify-content-between align-items-center">
     <h1 class="m-0">Anggota Kelas</h1>
     <ol class="breadcrumb float-sm-right">
@@ -13,13 +14,21 @@
 @stop
 
 @section('content')
-@if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="icon fas fa-check mr-1"></i> {{ session('success') }}
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
-        </div>
+<style>
+        .alert-soft-success {
+        color: #155724;
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+    }
+    .alert-soft-success .close {
+        color: #155724;
+    }
+</style>
+
+    @if(session('success'))
+                <div class="alert alert-soft-success alert-dismissible fade show" role="alert">
+                    <i class="icon fas fa-check mr-1 me-1"></i> {{ session('success') }}
+                </div>
     @endif
 <div class="card">
     <div class="card-header d-flex align-items-center">
@@ -85,7 +94,12 @@
                                 class="btn btn-xs btn-default text-success mx-1 shadow" 
                                 title="Cetak Rapot">
                                     <i class="fa fa-lg fa-fw fa-print"></i>
-                                </a>
+                            </a>
+                            @hasrole('guru')
+                            <a href="{{ route('narasi.edit', $item->id) }}" class="btn btn-xs btn-default text-success mx-1 shadow">
+                                Edit Narasi
+                            </a>
+                            @endhasrole
                         </nobr>
                     </td>
                 </tr>
