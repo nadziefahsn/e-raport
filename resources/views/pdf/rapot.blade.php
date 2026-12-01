@@ -4,16 +4,42 @@
     <meta charset="UTF-8">
     <link href="./asset/invoice_raport.css" rel="stylesheet">
     <style>
-        body {
-            margin-top: 8mm;
-            font-family: 'Times New Roman', Times, serif;
-            color: #000;
-        }
-        table { page-break-inside: auto; }
-        tr    { page-break-inside: avoid; }
-        thead { display: table-row-group; }
-        .page-break { page-break-after: always; }
-    </style>
+    body {
+        margin-top: 8mm;
+        font-family: 'Times New Roman', Times, serif;
+        color: #000;
+    }
+
+    /* 1. Agar Judul Kategori (misal: C. BERUKHUWAH DAN PEDULI) nempel ke tabel di bawahnya (Keep with next) */
+    .judul-kategori {
+        page-break-after: avoid;
+        break-after: avoid;
+        margin-bottom: 4px;
+        font-weight: bold;
+    }
+
+    /* 2. Agar tabel boleh lanjut ke halaman berikutnya tapi header tetap ikut */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        page-break-inside: auto;
+    }
+
+    /* 3. Repeat Header Rows di halaman baru */
+    thead {
+        display: table-header-group;
+    }
+
+    /* 4. Mencegah satu baris terbelah dua (Allow row to break across pages = OFF) */
+    tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .page-break {
+        page-break-after: always;
+    }
+</style>
 </head>
 <body>
 

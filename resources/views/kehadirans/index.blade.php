@@ -13,14 +13,23 @@
 @stop
 
 @section('content')
+<style>
+        .alert-soft-success {
+        color: #155724;
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+    }
+    .alert-soft-success .close {
+        color: #155724;
+    }
+</style>
+
 <div class="container-fluid">
+
     @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="icon fas fa-check mr-1"></i> {{ session('success') }}
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
-        </div>
+                <div class="alert alert-soft-success alert-dismissible fade show" role="alert">
+                    <i class="icon fas fa-check mr-1 me-1"></i> {{ session('success') }}
+                </div>
     @endif
 
         <form action="{{ route('kehadiran.update', 1) }}" method="POST">

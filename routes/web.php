@@ -35,6 +35,7 @@ use App\Http\Controllers\MateriHafalanController;
 use App\Http\Controllers\SikapMuliaController;
 use App\Http\Controllers\SikapController;
 use App\Http\Controllers\NilaiSikapMuliaController;
+use App\Http\Controllers\NarasiController;
 use Sabberworm\CSS\Property\Import;
 
 
@@ -138,5 +139,9 @@ Route::prefix('guru')->middleware(['auth', 'role:guru'])->group(function () {
     Route::resource('nilai-sikap', NilaiSikapMuliaController::class)->except(['create', 'show', 'edit', 'destroy'])->whereNumber('nilai-sikap');
 
     Route::resource('catatan', CatatanController::class);
+
+    Route::resource('narasi', NarasiController::class)
+        ->parameters(['narasi' => 'anggotaKelas'])
+        ->only(['edit', 'update', 'destroy']);
 
 });

@@ -13,6 +13,17 @@
 @stop
 
 @section('content')
+<style>
+        .alert-soft-success {
+        color: #155724;
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+    }
+    .alert-soft-success .close {
+        color: #155724;
+    }
+</style>
+
 @if ($errors->any())
     <div class="alert alert-danger">
         <ul class="mb-0">
@@ -23,9 +34,11 @@
     </div>
 @endif
 
-@if (session('success'))
-    <div class="alert alert-success">{{ session('success') }}</div>
-@endif
+    @if(session('success'))
+                <div class="alert alert-soft-success alert-dismissible fade show" role="alert">
+                    <i class="icon fas fa-check mr-1 me-1"></i> {{ session('success') }}
+                </div>
+    @endif
 <div class="card">
     <div class="card-header d-flex align-items-center">
         <h3 class="card-title mb-0"><i class="fas fa-calendar-alt mr-2"></i>Data Tahun Pelajaran</h3>
