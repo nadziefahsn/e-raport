@@ -377,49 +377,96 @@
 </table>
 
 <br>
-@foreach($daftarCapaian as $judulKategori => $indikators)
-    <div class="kategori-title" style="font-weight: bold; margin-top: 10px; margin-bottom: 5px;">
-        {{ $judulKategori }}
+@foreach($daftarCapaian as $capaian)
+    <div class="kategori-title" style="font-weight: bold; margin-top: 12px; margin-bottom: 5px; page-break-after: avoid;">
+        {{ $capaian['judul_utama'] }}
     </div>
 
-    <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center; table-layout: fixed;">
-        <thead>
-            <tr style="font-weight: bold;">
-                <th rowspan="2" style="width: 8%; vertical-align: middle;">NO</th>
-                <th rowspan="2" style="width: 44%; vertical-align: middle;">INDIKATOR</th>
-                <th colspan="4">CAPAIAN PERKEMBANGAN</th>
-            </tr>
-            <tr style="font-weight: bold;">
-                <th style="width: 12%;">BB</th>
-                <th style="width: 12%;">MB</th>
-                <th style="width: 12%;">BSH</th>
-                <th style="width: 12%;">BSB</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($indikators as $indikator)
-                @php
-                    $item = $anggotaKelas?->hasilCapaian?->first(function($h) use ($indikator) {
-                        return $h->indikator_id == $indikator->id;
-                    });
-                    $nilai = $item ? strtoupper(trim($item->nilai)) : null;
-                @endphp
-                <tr>
-                    <td>{{ $loop->iteration }}</td>
-                    <td style="text-align: left; padding-left: 8px;">{{ $indikator->nama_indikator }}</td>
-                    @foreach($opsiNilai as $opsi)
-                        <td>@if($nilai == $opsi){!! $centang !!}@endif</td>
-                    @endforeach
+    @if(!empty($capaian['is_split']))
+        @foreach($capaian['sub_grup'] as $namaSub => $indikators)
+            <div style="font-weight: bold; margin-top: 8px; margin-bottom: 5px; padding-left: 14px; page-break-after: avoid;">
+                {{ $loop->iteration }}. &nbsp; {{ $namaSub }}
+            </div>
+
+            <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center; table-layout: fixed; margin-bottom: 10px;">
+                <thead>
+                    <tr style="font-weight: bold;">
+                        <th rowspan="2" style="width: 8%; vertical-align: middle;">NO.</th>
+                        <th rowspan="2" style="width: 44%; vertical-align: middle;">INDIKATOR</th>
+                        <th colspan="4">CAPAIAN PERKEMBANGAN</th>
+                    </tr>
+                    <tr style="font-weight: bold;">
+                        <th style="width: 12%;">BB</th>
+                        <th style="width: 12%;">MB</th>
+                        <th style="width: 12%;">BSH</th>
+                        <th style="width: 12%;">BSB</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($indikators as $indikator)
+                        @php
+                            $item = $anggotaKelas?->hasilCapaian?->first(function($h) use ($indikator) {
+                                return $h->indikator_id == $indikator->id;
+                            });
+                            $nilai = $item ? strtoupper(trim($item->nilai)) : null;
+                        @endphp
+                        <tr>
+                            <td>{{ $loop->iteration }}.</td>
+                            <td style="text-align: left; padding-left: 8px;">{{ $indikator->nama_indikator }}</td>
+                            @foreach($opsiNilai as $opsi)
+                                <td>@if($nilai == $opsi){!! $centang !!}@endif</td>
+                            @endforeach
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: #777; font-style: italic;">
+                                Belum ada indikator
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        @endforeach
+    @else
+        <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center; table-layout: fixed;">
+            <thead>
+                <tr style="font-weight: bold;">
+                    <th rowspan="2" style="width: 8%; vertical-align: middle;">NO</th>
+                    <th rowspan="2" style="width: 44%; vertical-align: middle;">INDIKATOR</th>
+                    <th colspan="4">CAPAIAN PERKEMBANGAN</th>
                 </tr>
-            @empty
-                <tr>
-                    <td colspan="6" style="text-align: center; color: #777; font-style: italic;">
-                        Belum ada indikator
-                    </td>
+                <tr style="font-weight: bold;">
+                    <th style="width: 12%;">BB</th>
+                    <th style="width: 12%;">MB</th>
+                    <th style="width: 12%;">BSH</th>
+                    <th style="width: 12%;">BSB</th>
                 </tr>
-            @endforelse
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @forelse($capaian['indikators'] as $indikator)
+                    @php
+                        $item = $anggotaKelas?->hasilCapaian?->first(function($h) use ($indikator) {
+                            return $h->indikator_id == $indikator->id;
+                        });
+                        $nilai = $item ? strtoupper(trim($item->nilai)) : null;
+                    @endphp
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+                        <td style="text-align: left; padding-left: 8px;">{{ $indikator->nama_indikator }}</td>
+                        @foreach($opsiNilai as $opsi)
+                            <td>@if($nilai == $opsi){!! $centang !!}@endif</td>
+                        @endforeach
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: #777; font-style: italic;">
+                            Belum ada indikator
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    @endif
 @endforeach
 
 <div class="page-break"></div>
