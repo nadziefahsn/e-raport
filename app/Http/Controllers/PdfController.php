@@ -119,11 +119,40 @@ public function show(Request $request, string $id)
         foreach ($capaianPerkembangan as $index => $kategori) {
             $prefix = isset($abjad[$index]) ? $abjad[$index] . '. ' : '';
             $namaJudul = $kategori->capaian_perkembangan ?? 'KATEGORI';
-            $keyJudul = $prefix . strtoupper($namaJudul);
-
-            $daftarCapaian[$keyJudul] = $kategori->indikators;
-
             $judulLower = mb_strtolower(trim($namaJudul));
+
+            $isCerdasBernalar = str_contains($judulLower, 'cerdas') || str_contains($judulLower, 'bernalar');
+
+            if ($isCerdasBernalar) {
+                $judulUtama = $prefix . ucwords(mb_strtolower($namaJudul), " \t\r\n\f\v-");
+
+                $subGrup = [
+                    'Cerdas'                      => collect(),
+                    'Bernalar Kritis dan Digital' => collect(),
+                ];
+
+                foreach ($kategori->indikators as $indikator) {
+                    $kodeUpper = strtoupper(trim((string) ($indikator->kode ?? '')));
+
+                    if (str_starts_with($kodeUpper, 'BK')) {
+                        $subGrup['Bernalar Kritis dan Digital']->push($indikator);
+                    } elseif (str_starts_with($kodeUpper, 'C')) {
+                        $subGrup['Cerdas']->push($indikator);
+                    }
+                }
+
+                $daftarCapaian[] = [
+                    'is_split'    => true,
+                    'judul_utama' => $judulUtama,
+                    'sub_grup'    => $subGrup,
+                ];
+            } else {
+                $daftarCapaian[] = [
+                    'is_split'    => false,
+                    'judul_utama' => $prefix . strtoupper($namaJudul),
+                    'indikators'  => $kategori->indikators,
+                ];
+            }
 
             if (
                 str_contains($judulLower, 'beriman') ||
