@@ -36,8 +36,8 @@
         <div class="card-tools ml-auto d-flex align-items-center gap-2">
             <form action="{{ route('karakter.duplicate') }}" method="POST" class="m-2" onsubmit="return confirm('Apakah Anda yakin ingin menyalin kelas dari semester sebelumnya?')">
                 @csrf
-                <button type="submit" class="btn btn-outline-secondary rounded-pill">
-                    <i class="fas fa-copy"></i> Salin Kelas Semester Lalu
+                <button type="submit" class="btn">
+                    <i class="fas fa-copy"></i> 
                 </button>
             </form>
             <button type="button" class="btn rounded-4 fw-bold" data-toggle="modal" data-target="#modalTambahKarakter">
