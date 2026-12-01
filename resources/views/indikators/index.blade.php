@@ -28,8 +28,8 @@
         <div class="card-tools ml-auto d-flex align-items-center gap-2">
             <form action="{{ route('indikator.duplicate') }}" method="POST" class="m-2" onsubmit="return confirm('Apakah Anda yakin ingin menyalin indikator dari semester sebelumnya?')">
                 @csrf
-                <button type="submit" class="btn btn-outline-secondary rounded-pill">
-                    <i class="fas fa-copy"></i> Salin Indikator Semester Lalu
+                <button type="submit" class="btn">
+                    <i class="fas fa-copy"></i>
                 </button>
             </form>
             <button type="button" class="btn btn-sm mr-1" data-toggle="modal" data-target="#modalImportIndikator">

@@ -372,7 +372,7 @@
         {{ $judulKategori }}
     </div>
 
-    <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center; table-layout: fixed;">
+    <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center;">
         <thead>
             <tr style="font-weight: bold;">
                 <th rowspan="2" style="width: 8%; vertical-align: middle;">NO</th>
@@ -380,10 +380,10 @@
                 <th colspan="4">CAPAIAN PERKEMBANGAN</th>
             </tr>
             <tr style="font-weight: bold;">
-                <th style="width: 12%;">BB</th>
-                <th style="width: 12%;">MB</th>
-                <th style="width: 12%;">BSH</th>
-                <th style="width: 12%;">BSB</th>
+                <th style="width: 5%;">BB</th>
+                <th style="width: 5%;">MB</th>
+                <th style="width: 5%;">BSH</th>
+                <th style="width: 5%;">BSB</th>
             </tr>
         </thead>
         <tbody>
@@ -444,7 +444,7 @@
     </tr>
 </table>
 
-<table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center; margin-bottom: 10px; table-layout: fixed;">
+<table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center; margin-bottom: 10px;">
     <thead>
         <tr style="font-weight: bold;">
             <th rowspan="2" style="width: 8%; vertical-align: middle;">NO.</th>
@@ -452,10 +452,10 @@
             <th colspan="4">CAPAIAN PERKEMBANGAN</th>
         </tr>
         <tr style="font-weight: bold;">
-            <th style="width: 12%;">BB</th>
-            <th style="width: 12%;">MB</th>
-            <th style="width: 12%;">BSH</th>
-            <th style="width: 12%;">BSB</th>
+            <th style="width: 5%;">BB</th>
+            <th style="width: 5%;">MB</th>
+            <th style="width: 5%;">BSH</th>
+            <th style="width: 5%;">BSB</th>
         </tr>
     </thead>
     <tbody>
