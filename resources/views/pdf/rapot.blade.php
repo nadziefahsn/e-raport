@@ -379,7 +379,7 @@
                 {{ $loop->iteration }}. &nbsp; {{ $namaSub }}
             </div>
 
-            <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center; table-layout: fixed; margin-bottom: 10px;">
+            <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center; margin-bottom: 10px;">
                 <thead>
                     <tr style="font-weight: bold;">
                         <th rowspan="2" style="width: 8%; vertical-align: middle;">NO.</th>
@@ -419,7 +419,7 @@
             </table>
         @endforeach
     @else
-        <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center; table-layout: fixed;">
+        <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center;">
             <thead>
                 <tr style="font-weight: bold;">
                     <th rowspan="2" style="width: 8%; vertical-align: middle;">NO</th>
@@ -492,7 +492,7 @@
     </tr>
 </table>
 
-<table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center; margin-bottom: 10px; table-layout: fixed;">
+<table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center; margin-bottom: 10px;">
     <thead>
         <tr style="font-weight: bold;">
             <th rowspan="2" style="width: 8%; vertical-align: middle;">NO.</th>
