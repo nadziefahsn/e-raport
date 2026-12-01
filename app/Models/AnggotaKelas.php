@@ -94,4 +94,10 @@ class AnggotaKelas extends Model
     {
         return $this->hasMany(NilaiSikapMulia::class, 'anggota_kelas_id');
     }
+
+    public function narasiRaport()
+    {
+        return $this->hasOne(NarasiRaport::class, 'anggota_kelas_id');
+    }
+
 }
