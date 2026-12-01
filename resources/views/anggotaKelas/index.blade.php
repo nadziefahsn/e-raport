@@ -72,6 +72,7 @@
                     <td>{{ $item->kelas->rombel ?? '-' }}</td>
                     <td class="text-center">
                         <nobr>
+                            @hasrole('admin')
                             <button type="button" 
                                     class="btn btn-xs btn-default text-primary mx-1 shadow" 
                                     title="Edit"
@@ -88,6 +89,8 @@
                                         onclick="return confirm('Hapus siswa ini dari anggota kelas?')">
                                     <i class="fa fa-lg fa-fw fa-trash"></i>
                                 </button>
+                            @endhasrole
+                            @hasrole('guru')
                             </form>
                             <a href="{{ route('pdf.show', $item->id) }}" 
                                 target="_blank" 
@@ -95,7 +98,6 @@
                                 title="Cetak Rapot">
                                     <i class="fa fa-lg fa-fw fa-print"></i>
                             </a>
-                            @hasrole('guru')
                             <a href="{{ route('narasi.edit', $item->id) }}" class="btn btn-xs btn-default text-success mx-1 shadow">
                                 Edit Narasi
                             </a>
