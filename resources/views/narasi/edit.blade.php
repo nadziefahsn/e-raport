@@ -186,9 +186,6 @@
                         <a href="{{ route('pdf.show', $anggotaKelas->id) }}" target="_blank" class="btn btn-success btn-sm">
                             <i class="fas fa-print mr-1"></i> Cetak PDF
                         </a>
-                        <a href="{{ url()->previous() }}" class="btn btn-default btn-sm ml-1">
-                            <i class="fas fa-arrow-left mr-1"></i> Kembali
-                        </a>
                     </div>
                 </div>
             </div>
