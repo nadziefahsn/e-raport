@@ -27,7 +27,7 @@ class NilaiHafalanUpdateRequest extends FormRequest
             'kategori'  => 'required|string',
             'nilai'     => 'nullable|array',
             'nilai.*'   => 'nullable|array',
-            'nilai.*.*' => 'nullable|in:T,TT',
+            'nilai.*.*' => 'nullable|in:BB,MB,BSH,BSB',
         ];
     }
 }
