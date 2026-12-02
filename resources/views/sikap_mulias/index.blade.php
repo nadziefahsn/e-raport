@@ -42,8 +42,14 @@
 <div class="card">
     <div class="card-header d-flex align-items-center">
         <h3 class="card-title mb-0"><i class="fas fa-award mr-2"></i>Data Sikap Mulia</h3>
-        <div class="card-tools ml-auto">
-            <button type="button" class="btn btn-sm rounded-4 fw-bold" data-toggle="modal" data-target="#modalTambahSikapMulia">
+        <div class="card-tools ml-auto d-flex align-items-center">
+            <form action="{{ route('sikap-mulia.duplicate') }}" method="POST" class="m-0" onsubmit="return confirm('Apakah Anda yakin ingin menyalin indikator dari semester sebelumnya?')">
+                @csrf
+                <button type="submit" class="btn">
+                    <i class="fas fa-copy"></i>
+                </button>
+            </form>
+            <button type="button" class="btn btn-sm rounded-4 fw-bold mr-2" data-toggle="modal" data-target="#modalTambahSikapMulia">
                 <i class="fas fa-plus mr-1"></i>
             </button>
         </div>

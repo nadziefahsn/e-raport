@@ -85,6 +85,7 @@ Route::prefix('admin')->middleware(['auth'])->group(function () {
         Route::post('/materi/duplicate', [MateriController::class, 'duplicateFromPreviousSemester'])->name('materi.duplicate');
         Route::resource('materi', MateriController::class);
         Route::post('/materi/import', [MateriController::class, 'import'])->name('materi.import');
+        Route::post('sikap-mulia/duplicate', [SikapMuliaController::class, 'duplicateFromPreviousSemester'])->name('sikap-mulia.duplicate');
         Route::resource('sikap-mulia', SikapMuliaController::class)->parameters([
             'sikap-mulia' => 'sikap_mulia'
         ]);
