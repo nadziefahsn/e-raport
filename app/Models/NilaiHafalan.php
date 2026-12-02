@@ -10,6 +10,8 @@ class NilaiHafalan extends Model
 
     protected $fillable = [
         'anggota_kelas_id',
+        'jilid',
+        'halaman',
         'materi_id',
         'nilai'
     ];
