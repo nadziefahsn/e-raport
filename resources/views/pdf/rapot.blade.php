@@ -944,7 +944,7 @@
                             <td style="width: 60%; border: 1px solid black; padding: 8px; vertical-align: top;">
                                 <div style="text-align: center; font-weight: bold; margin-bottom: 8px;">Catatan Guru</div>
                                 <div style="text-align: justify; line-height: 1.4; font-size: 11pt;">
-                                    {{ $anggotaKelas->catatan->catatan ?? '-' }}
+                                    {{ $anggotaKelas->catatanSikap->catatan_sikap ?? '-' }}
                                 </div>
                             </td>
                             <td style="width: 40%; border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">
