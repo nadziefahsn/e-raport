@@ -51,8 +51,7 @@
                                 <td class="text-center align-middle">{{ $loop->iteration }}</td>
                                 <td class="align-middle fw-bold">{{ $item->siswa->nama_siswa ?? '-' }}</td>
                                 <td>
-                                    <textarea name="catatan[{{ $item->id }}]" class="form-control" rows="3" placeholder=""
-                                    >{{ old('catatan.' . $item->id, $item->catatanSikap->catatanSikap ?? '') }}</textarea>
+                                    <textarea name="catatan[{{ $item->id }}]" class="form-control" rows="3" placeholder="">{{ old('catatan.' . $item->id, $item->catatanSikap->catatan_sikap ?? '') }}</textarea>
                                 </td>
                             </tr>
                         @empty

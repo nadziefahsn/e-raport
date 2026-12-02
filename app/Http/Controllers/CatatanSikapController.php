@@ -55,12 +55,12 @@ class CatatanSikapController extends Controller
         //
     }
 
-    public function show(Catatan $catatan)
+    public function show(CatatanSikap $catatanSikap)
     {
         //
     }
 
-    public function edit(Catatan $catatan)
+    public function edit(CatatanSikap $catatanSikap)
     {
         //
     }
@@ -70,7 +70,7 @@ class CatatanSikapController extends Controller
         $validated = $request->validated();
         $guruId = $request->input('guru_id');
 
-        foreach ($validated['catatanSikap'] as $anggotaKelasId => $isiCatatan) {
+        foreach ($validated['catatan'] as $anggotaKelasId => $isiCatatan) {
             CatatanSikap::updateOrCreate(
                 ['anggota_kelas_id' => $anggotaKelasId],
                 ['catatan_sikap' => $isiCatatan]

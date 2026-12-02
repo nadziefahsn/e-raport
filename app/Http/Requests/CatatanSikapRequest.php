@@ -23,7 +23,8 @@ class CatatanSikapRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'catatan_sikap' => 'nullable'
+            'catatan' => 'required|array',
+            'catatan.*' => 'nullable|string',
         ];
     }
 }

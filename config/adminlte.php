@@ -704,13 +704,13 @@ return [
         [
         'text' => 'Catatan Wali Kelas',
         'icon' => 'fas fa-fw fa-sticky-note',
-        'url'  => 'catatan', 
+        'url'  => 'guru/catatan', 
         'can'  => 'guru',
     ],  
     [
         'text' => 'Catatan sikap',
         'icon' => 'fas fa-fw fa-sticky-note',
-        'url'  => 'catatan-sikap', 
+        'url'  => 'guru/catatan-sikap', 
         'can'  => 'guru',
     ],  
 ],
