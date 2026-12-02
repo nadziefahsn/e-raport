@@ -23,11 +23,12 @@ class NilaiHafalanUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'guru_id'   => 'nullable|exists:gurus,id',
-            'kategori'  => 'required|string',
-            'nilai'     => 'nullable|array',
-            'nilai.*'   => 'nullable|array',
-            'nilai.*.*' => 'nullable|in:BB,MB,BSH,BSB',
+            'guru_id'       => 'nullable|exists:gurus,id',
+            'kategori'      => 'required|string',
+            'jilid'         => 'nullable|array',
+            'halaman'       => 'nullable|array',
+            'nilai.*'       => 'nullable|array',
+            'nilai.*.*'     => 'nullable|in:BB,MB,BSH,BSB',
         ];
     }
 }

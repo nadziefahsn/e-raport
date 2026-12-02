@@ -147,8 +147,12 @@ class NilaiHafalanController extends Controller
         $guruId = $data['guru_id'] ?? null;
         $kategori = $data['kategori'] ?? null;
         $nilaiData = $data['nilai'] ?? null;
+        
+        $tahsinJilid = $request->input('tahsin_jilid', []);
+        $tahsinHalaman = $request->input('tahsin_halaman', []);
+        $tahsinNilai = $request->input('tahsin_nilai', []);
 
-        if ($nilaiData) {
+        if ($kategori !== 'tahsin' && $nilaiData) {
             foreach ($nilaiData as $anggotaKelasId => $materiArray) {
                 foreach ($materiArray as $materiId => $nilaiValue) {
                     if (empty($nilaiValue)) {
@@ -161,6 +165,39 @@ class NilaiHafalanController extends Controller
                         ],
                         [
                             'nilai'            => $nilaiValue,
+                        ]
+                    );
+                }
+            }
+        }
+
+        if ($kategori === 'tahsin') {
+            // Ambil materi_id pertama yang tersedia untuk kategori tahsin agar lolos validasi NOT NULL database
+            $catInfo = $this->getCategoryDetails($kategori);
+            $firstMateri = Materi::whereIn('capaian_hafalan_id', $catInfo['ids'])->first();
+            $dummyMateriId = $firstMateri ? $firstMateri->id : 1;
+
+            $allSiswaIds = array_unique(array_merge(
+                array_keys($tahsinJilid), 
+                array_keys($tahsinHalaman), 
+                array_keys($tahsinNilai)
+            ));
+            
+            foreach ($allSiswaIds as $anggotaKelasId) {
+                $jilidVal = $tahsinJilid[$anggotaKelasId] ?? null;
+                $halamanVal = $tahsinHalaman[$anggotaKelasId] ?? null;
+                $nilaiVal = $tahsinNilai[$anggotaKelasId] ?? null;
+
+                if (!empty($jilidVal) || !empty($halamanVal) || !empty($nilaiVal)) {
+                    NilaiHafalan::updateOrCreate(
+                        [
+                            'anggota_kelas_id' => $anggotaKelasId,
+                            'materi_id'        => $dummyMateriId,
+                        ],
+                        [
+                            'jilid'            => $jilidVal,
+                            'halaman'          => $halamanVal,
+                            'nilai'            => $nilaiVal,
                         ]
                     );
                 }

@@ -48,10 +48,17 @@
                     <table class="table table-bordered table-hover align-middle mb-0">
                         <thead class="text-white text-center" style="background-color: #17a2b8;">
                             <tr>
-                                <th rowspan="2" class="align-middle" style="width: 5%;">No</th>
-                                <th rowspan="2" class="align-middle" style="min-width: 250px;">Nama Siswa</th>
-                                <th colspan="{{ max(1, $masterHafalan->count()) }}" class="align-middle">Materi</th>
+                                <th class="align-middle" style="width: 5%;">No</th>
+                                <th class="align-middle" style="min-width: 250px;">Nama Siswa</th>
+                                @if($kategori === 'tahsin')
+                                    <th class="align-middle" style="width: 180px;">Jilid</th>
+                                    <th class="align-middle" style="width: 200px;">Halaman / Surah</th>
+                                    <th class="align-middle" style="width: 150px;">Nilai</th>
+                                @else
+                                    <th colspan="{{ max(1, $masterHafalan->count()) }}" class="align-middle">Materi</th>
+                                @endif
                             </tr>
+                            @if($kategori !== 'tahsin')
                             <tr>
                                 @foreach($masterHafalan as $materi)
                                     <th class="text-center" data-toggle="tooltip" data-placement="bottom"
@@ -60,6 +67,7 @@
                                     </th>
                                 @endforeach
                             </tr>
+                            @endif
                         </thead>
                         <tbody>
                             @forelse ($anggotaKelas as $index => $item)
@@ -67,27 +75,58 @@
                                 <td class="text-center">{{ $loop->iteration }}</td>
                                 <td>{{ $item->siswa->nama_siswa ?? '-' }}</td>
 
-                                @foreach($masterHafalan as $materi)
+                                @if($kategori === 'tahsin')
                                     @php
-                                        $nilaiExist = $item->nilaiHafalan->first(function ($nh) use ($materi) {
-                                            return $nh->materi_id == $materi->materi_id;
+                                        $nilaiTahsinExist = $item->nilaiHafalan->first(function($nh) {
+                                            return !empty($nh->jilid) || !empty($nh->halaman) || !empty($nh->materi_id);
                                         });
-                                        $selectedValue = old('nilai.' . $item->id . '.' . $materi->materi_id, $nilaiExist ? $nilaiExist->nilai : '');
+                                        $selectedJilid = old('tahsin_jilid.' . $item->id, $nilaiTahsinExist->jilid ?? '');
+                                        $selectedHalaman = old('tahsin_halaman.' . $item->id, $nilaiTahsinExist->halaman ?? '');
+                                        $selectedNilaiTahsin = old('tahsin_nilai.' . $item->id, $nilaiTahsinExist->nilai ?? '');
                                     @endphp
-                                    <td class="text-center">
-                                        <select name="nilai[{{ $item->id }}][{{ $materi->materi_id }}]" class="form-control text-center form-control-sm">
-                                            <option value="" {{ $selectedValue == '' ? 'selected' : '' }}></option>
-                                            <option value="BB" {{ $selectedValue == 'BB' ? 'selected' : '' }}>BB</option>
-                                            <option value="MB" {{ $selectedValue == 'MB' ? 'selected' : '' }}>MB</option>
-                                            <option value="BSH" {{ $selectedValue == 'BSH' ? 'selected' : '' }}>BSH</option>
-                                            <option value="BSB" {{ $selectedValue == 'BSB' ? 'selected' : '' }}>BSB</option>
+                                    <td>
+                                        <select name="tahsin_jilid[{{ $item->id }}]" class="form-control form-control-sm">
+                                            <option value="" {{ $selectedJilid == '' ? 'selected' : '' }}></option>
+                                            <option value="Jilid 1A" {{ $selectedJilid == 'Jilid 1A' ? 'selected' : '' }}>Jilid 1A</option>
+                                            <option value="Jilid 1B" {{ $selectedJilid == 'Jilid 1B' ? 'selected' : '' }}>Jilid 1B</option>
+                                            <option value="Jilid Pra TK" {{ $selectedJilid == 'Jilid Pra TK' ? 'selected' : '' }}>Jilid Pra TK</option>
                                         </select>
                                     </td>
-                                @endforeach
+                                    <td>
+                                        <input type="text" name="tahsin_halaman[{{ $item->id }}]" value="{{ $selectedHalaman }}" class="form-control form-control-sm" placeholder="">
+                                    </td>
+                                    <td class="text-center">
+                                        <select name="tahsin_nilai[{{ $item->id }}]" class="form-control text-center form-control-sm">
+                                            <option value="" {{ $selectedNilaiTahsin == '' ? 'selected' : '' }}></option>
+                                            <option value="BB" {{ $selectedNilaiTahsin == 'BB' ? 'selected' : '' }}>BB</option>
+                                            <option value="MB" {{ $selectedNilaiTahsin == 'MB' ? 'selected' : '' }}>MB</option>
+                                            <option value="BSH" {{ $selectedNilaiTahsin == 'BSH' ? 'selected' : '' }}>BSH</option>
+                                            <option value="BSB" {{ $selectedNilaiTahsin == 'BSB' ? 'selected' : '' }}>BSB</option>
+                                        </select>
+                                    </td>
+                                @else
+                                    @foreach($masterHafalan as $materi)
+                                        @php
+                                            $nilaiExist = $item->nilaiHafalan->first(function ($nh) use ($materi) {
+                                                return $nh->materi_id == $materi->materi_id;
+                                            });
+                                            $selectedValue = old('nilai.' . $item->id . '.' . $materi->materi_id, $nilaiExist ? $nilaiExist->nilai : '');
+                                        @endphp
+                                        <td class="text-center">
+                                            <select name="nilai[{{ $item->id }}][{{ $materi->materi_id }}]" class="form-control text-center form-control-sm">
+                                                <option value="" {{ $selectedValue == '' ? 'selected' : '' }}></option>
+                                                <option value="BB" {{ $selectedValue == 'BB' ? 'selected' : '' }}>BB</option>
+                                                <option value="MB" {{ $selectedValue == 'MB' ? 'selected' : '' }}>MB</option>
+                                                <option value="BSH" {{ $selectedValue == 'BSH' ? 'selected' : '' }}>BSH</option>
+                                                <option value="BSB" {{ $selectedValue == 'BSB' ? 'selected' : '' }}>BSB</option>
+                                            </select>
+                                        </td>
+                                    @endforeach
+                                @endif
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="{{ 2 + max(1, $masterHafalan->count()) }}" class="text-center py-4 text-muted">
+                                <td colspan="{{ $kategori === 'tahsin' ? 5 : (2 + max(1, $masterHafalan->count())) }}" class="text-center py-4 text-muted">
                                     Data anggota kelas belum tersedia atau guru belum dipilih.
                                 </td>
                             </tr>

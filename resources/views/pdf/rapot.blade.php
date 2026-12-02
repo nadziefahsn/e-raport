@@ -544,38 +544,50 @@
             </tr>
             @php
                 $isHadits = stripos($judulHafalan, 'hadits') !== false;
+                $isTahsin = stripos($judulHafalan, 'tahsin') !== false;
             @endphp
             @forelse($materis as $subIndex => $materi)
                 @php
                     $itemHafalan = $anggotaKelas?->nilaiHafalan?->first(function($nh) use ($materi) {
                         return $nh->materi_id == $materi->id;
                     });
+                    
+                    if (!$itemHafalan && $isTahsin) {
+                        $itemHafalan = $anggotaKelas?->nilaiHafalan?->first(function($nh) {
+                            return !empty($nh->jilid) || !empty($nh->halaman);
+                        });
+                    }
+
                     $nilaiHafalan = $itemHafalan ? strtoupper(trim($itemHafalan->nilai)) : null;
                 @endphp
                 <tr>
                     <td></td>
                     <td style="text-align: left; padding-left: 15px;">
-                        <table style="width: 100%; border-collapse: collapse; border: none;">
-                            <tr>
-                                <td style="width: 25px; border: none; vertical-align: top; padding: 0; text-align: left;">
-                                    {{ $subIndex + 1 }}.
-                                </td>
-                                <td style="border: none; vertical-align: top; padding: 0; text-align: left;">
-                                    @if($isHadits)
-                                        @php $lines = explode("\n", $materi->nama_materi); @endphp
-                                        @foreach($lines as $lineIndex => $line)
-                                            @if($lineIndex == 1)
-                                                <div style="font-style: italic;">{!! e($line) !!}</div>
-                                            @else
-                                                <div>{!! e($line) !!}</div>
-                                            @endif
-                                        @endforeach
-                                    @else
-                                        {!! nl2br(e($materi->nama_materi ?? '-')) !!}
-                                    @endif
-                                </td>
-                            </tr>
-                        </table>
+                        @if($isTahsin)
+                            <div>{!! e($materi->nama_materi ?? '-') !!} {{ $itemHafalan->jilid ?? '' }} {{ $itemHafalan->halaman ?? '' }}</div>
+                        @else
+                            <table style="width: 100%; border-collapse: collapse; border: none;">
+                                <tr>
+                                    <td style="width: 25px; border: none; vertical-align: top; padding: 0; text-align: left;">
+                                        {{ $subIndex + 1 }}.
+                                    </td>
+                                    <td style="border: none; vertical-align: top; padding: 0; text-align: left;">
+                                        @if($isHadits)
+                                            @php $lines = explode("\n", $materi->nama_materi); @endphp
+                                            @foreach($lines as $lineIndex => $line)
+                                                @if($lineIndex == 1)
+                                                    <div style="font-style: italic;">{!! e($line) !!}</div>
+                                                @else
+                                                    <div>{!! e($line) !!}</div>
+                                                @endif
+                                            @endforeach
+                                        @else
+                                            {!! nl2br(e($materi->nama_materi ?? '-')) !!}
+                                        @endif
+                                    </td>
+                                </tr>
+                            </table>
+                        @endif
                     </td>
                     @foreach($opsiNilai as $opsi)
                         <td style="vertical-align: middle;">@if($nilaiHafalan == $opsi){!! $centang !!}@endif</td>
