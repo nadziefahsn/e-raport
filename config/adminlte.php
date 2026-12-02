@@ -477,7 +477,7 @@ return [
     [
         'text' => 'Data Sikap Mulia', 
         'url' => 'guru/data-sikap-mulia',
-        'icon' => 'fas fa-award',
+        'icon' => 'fas fa-check-circle',
         'can'  => 'guru',
     ],
     [
