@@ -100,4 +100,10 @@ class AnggotaKelas extends Model
         return $this->hasOne(NarasiRaport::class, 'anggota_kelas_id');
     }
 
+
+    public function catatanSikap()
+    {
+        return $this->hasOne(CatatanSikap::class, 'anggota_kelas_id');
+
+    }
 }

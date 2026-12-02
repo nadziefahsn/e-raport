@@ -713,6 +713,12 @@ return [
         'url'  => 'guru/catatan', 
         'can'  => 'guru',
     ],  
+    [
+        'text' => 'Catatan sikap',
+        'icon' => 'fas fa-fw fa-sticky-note',
+        'url'  => 'guru/catatan-sikap', 
+        'can'  => 'guru',
+    ],  
 ],
     
     
