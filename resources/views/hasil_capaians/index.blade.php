@@ -101,9 +101,6 @@
                 <h5 class="card-title fw-bold mb-0">
                     <i class="fas fa-chart-line mr-2"></i> Input Nilai {{ $namaKategori ?? '' }}
                 </h5>
-                <small class="text-muted">
-                    <i class="fas fa-arrows-alt-h mr-1"></i> Geser tabel ke kanan untuk melihat seluruh indikator
-                </small>
             </div>
 
             <div class="card-body p-4">
