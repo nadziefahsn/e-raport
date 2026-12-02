@@ -48,13 +48,15 @@
                     <table class="table table-bordered table-hover align-middle mb-0">
                         <thead class="text-white text-center" style="background-color: #17a2b8;">
                             <tr>
-                                <th class="align-middle" style="width: 5%;">No</th>
-                                <th class="align-middle" style="min-width: 250px;">Nama Siswa</th>
                                 @if($kategori === 'tahsin')
+                                    <th class="align-middle" style="width: 5%;">No</th>
+                                    <th class="align-middle" style="min-width: 250px;">Nama Siswa</th>
                                     <th class="align-middle" style="width: 180px;">Jilid</th>
                                     <th class="align-middle" style="width: 200px;">Halaman / Surah</th>
                                     <th class="align-middle" style="width: 150px;">Nilai</th>
                                 @else
+                                    <th rowspan="2" class="align-middle" style="width: 5%;">No</th>
+                                    <th rowspan="2" class="align-middle" style="min-width: 250px;">Nama Siswa</th>
                                     <th colspan="{{ max(1, $masterHafalan->count()) }}" class="align-middle">Materi</th>
                                 @endif
                             </tr>
