@@ -16,6 +16,7 @@ use App\Http\Controllers\IndikatorController;
 use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\AnggotaKelasController;
 use App\Http\Controllers\DataKarakterController;
+use App\Http\Controllers\DataSikapMuliaController;
 use App\Http\Controllers\HasilCapaianController;
 use App\Http\Controllers\IndikatorCapaianController;
 use App\Http\Controllers\KehadiranController;
@@ -106,6 +107,7 @@ Route::prefix('guru')->middleware(['auth', 'role:guru'])->group(function () {
             'anggota-kelas' => 'anggotaKelas'
         ]);
     Route::resource('data-karakter', DataKarakterController::class)->only(['index']);
+    Route::resource('data-sikap-mulia', DataSikapMuliaController::class)->only(['index']);
 
     Route::get('/indikator-{kategori}', [IndikatorCapaianController::class, 'index'])->name('indikator-capaian.index');
     Route::resource('indikator-capaian', IndikatorCapaianController::class)->except(['create','show','edit','update'])->whereNumber('indikator-capaian');

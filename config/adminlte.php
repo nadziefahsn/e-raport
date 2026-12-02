@@ -475,6 +475,12 @@ return [
         'can'  => 'guru',
     ],
     [
+        'text' => 'Data Sikap Mulia', 
+        'url' => 'guru/data-sikap-mulia',
+        'icon' => 'fas fa-award',
+        'can'  => 'guru',
+    ],
+    [
     'text' => 'Indikator Capaian',
     'icon' => 'fas fa-check-circle',
     'can'  => 'guru',
@@ -603,7 +609,7 @@ return [
         ],
     ],
     [
-    'text' => 'Input Nilai Capaian',
+    'text' => 'Nilai Capaian',
     'icon' => 'fas fa-chart-line',
     'can'    => 'guru',
     'submenu' => [
