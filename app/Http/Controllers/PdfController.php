@@ -114,7 +114,7 @@ class PdfController extends Controller
             $grupElemen = [
                 'Nilai Agama dan Budi Pekerti'   => collect(),
                 'Jati Diri'                      => collect(),
-                'Dasar-dasar Literasi dan STEAM' => collect(),
+                'Dasar-dasar Literasi dan STEM' => collect(),
             ];
 
             foreach ($capaianPerkembangan as $index => $kategori) {
@@ -174,7 +174,7 @@ class PdfController extends Controller
                     $grupElemen['Jati Diri'] = $grupElemen['Jati Diri']->merge($kategori->indikators);
                 }
                 else {
-                    $grupElemen['Dasar-dasar Literasi dan STEAM'] = $grupElemen['Dasar-dasar Literasi dan STEAM']->merge($kategori->indikators);
+                    $grupElemen['Dasar-dasar Literasi dan STEM'] = $grupElemen['Dasar-dasar Literasi dan STEM']->merge($kategori->indikators);
                 }
             }
 
@@ -185,7 +185,7 @@ class PdfController extends Controller
             $mapKolomDb = [
                 'Nilai Agama dan Budi Pekerti'   => 'nilai_agama',
                 'Jati Diri'                      => 'jati_diri',
-                'Dasar-dasar Literasi dan STEAM' => 'literasi_steam',
+                'Dasar-dasar Literasi dan STEM' => 'literasi_stem',
             ];
 
             foreach ($grupElemen as $judulElemen => $kumpulanIndikator) {

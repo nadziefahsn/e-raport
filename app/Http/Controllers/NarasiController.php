@@ -87,7 +87,7 @@ class NarasiController extends Controller
         $grupElemen = [
             'nilai_agama'    => collect(),
             'jati_diri'      => collect(),
-            'literasi_steam' => collect(),
+            'literasi_stem' => collect(),
         ];
 
         foreach ($capaianPerkembangan as $kategori) {
@@ -110,7 +110,7 @@ class NarasiController extends Controller
             ) {
                 $grupElemen['jati_diri'] = $grupElemen['jati_diri']->merge($kategori->indikators);
             } else {
-                $grupElemen['literasi_steam'] = $grupElemen['literasi_steam']->merge($kategori->indikators);
+                $grupElemen['literasi_stem'] = $grupElemen['literasi_stem']->merge($kategori->indikators);
             }
         }
 
@@ -129,9 +129,9 @@ class NarasiController extends Controller
                 ? $tersimpan->jati_diri
                 : $bersihkanHtml($narasiService->buatNarasiPerKategori('Jati Diri', $grupElemen['jati_diri'], $anggotaKelas->hasilCapaian, $semesterAktif)),
 
-            'literasi_steam' => !empty($tersimpan?->literasi_steam)
-                ? $tersimpan->literasi_steam
-                : $bersihkanHtml($narasiService->buatNarasiPerKategori('Dasar-dasar Literasi dan STEAM', $grupElemen['literasi_steam'], $anggotaKelas->hasilCapaian, $semesterAktif)),
+            'literasi_stem' => !empty($tersimpan?->literasi_stem)
+                ? $tersimpan->literasi_stem
+                : $bersihkanHtml($narasiService->buatNarasiPerKategori('Dasar-dasar Literasi dan STEM', $grupElemen['literasi_stem'], $anggotaKelas->hasilCapaian, $semesterAktif)),
 
             'sikap_mulia' => !empty($tersimpan?->sikap_mulia)
                 ? $tersimpan->sikap_mulia
@@ -149,7 +149,7 @@ class NarasiController extends Controller
         $validated = $request->validate([
             'nilai_agama'    => 'required|string',
             'jati_diri'      => 'required|string',
-            'literasi_steam' => 'required|string',
+            'literasi_stem' => 'required|string',
             'sikap_mulia'    => 'required|string',
         ]);
 

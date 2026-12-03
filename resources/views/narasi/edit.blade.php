@@ -117,9 +117,9 @@
             'icon'  => 'fas fa-child',
         ],
         [
-            'key'   => 'literasi_steam',
-            'tab'   => '3. Literasi & STEAM',
-            'title' => 'Dasar-dasar Literasi dan STEAM',
+            'key'   => 'literasi_stem',
+            'tab'   => '3. Literasi & STEM',
+            'title' => 'Dasar-dasar Literasi dan STEM',
             'icon'  => 'fas fa-book-reader',
         ],
         [
