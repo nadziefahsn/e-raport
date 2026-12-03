@@ -95,9 +95,9 @@
         <img src="{{ public_path('asset/bw_logo_tk.png') }}" alt="Logo Sekolah" style="width: 280px; height: auto;">
     </div>
 
-    <table style="margin: 0 auto; border-collapse: collapse; font-size: 13px; line-height: 1.6; text-align: left;">
+    <table class="table-cover" style="width: 270px !important; margin: 0 auto !important; border-collapse: collapse; font-size: 13px; line-height: 1.6; text-align: left; padding-left: 25px;">
         <tr>
-            <td style="width: 180px; padding-bottom: 3px; vertical-align: top;">Nama PAUD</td>
+            <td style="width: 115px; padding-bottom: 3px; vertical-align: top;">Nama PAUD</td>
             <td style="width: 10px; padding-bottom: 3px; vertical-align: top;">:</td>
             <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->nama_sekolah ?? '-' }}</td>
         </tr>
