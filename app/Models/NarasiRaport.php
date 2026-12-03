@@ -10,7 +10,7 @@ class NarasiRaport extends Model
         'anggota_kelas_id',
         'nilai_agama',
         'jati_diri',
-        'literasi_steam',
+        'literasi_stem',
         'sikap_mulia',
     ];
 
