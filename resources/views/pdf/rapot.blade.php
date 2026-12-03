@@ -4,6 +4,19 @@
     <meta charset="UTF-8">
     <link href="./asset/invoice_raport.css" rel="stylesheet">
     <style>
+    @font-face {
+        font-family: 'Amiri';
+        src: url("{{ str_replace('\\', '/', public_path('fonts/Amiri-Regular.ttf')) }}") format('truetype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'Amiri';
+        src: url("{{ str_replace('\\', '/', public_path('fonts/Amiri-Bold.ttf')) }}") format('truetype');
+        font-weight: bold;
+        font-style: normal;
+    }
+
     body {
         margin-top: 8mm;
         font-family: 'Times New Roman', Times, serif;
@@ -550,6 +563,7 @@
             @php
                 $isHadits = stripos($judulHafalan, 'hadits') !== false;
                 $isTahsin = stripos($judulHafalan, 'tahsin') !== false;
+                $arabic = new \ArPHP\I18N\Arabic();
             @endphp
             @forelse($materis as $subIndex => $materi)
                 @php
@@ -578,16 +592,27 @@
                                     </td>
                                     <td style="border: none; vertical-align: top; padding: 0; text-align: left;">
                                         @if($isHadits)
-                                            @php $lines = explode("\n", $materi->nama_materi); @endphp
+                                            @php $lines = explode("\n", trim($materi->nama_materi)); @endphp
                                             @foreach($lines as $lineIndex => $line)
                                                 @if($lineIndex == 1)
-                                                    <div style="font-style: italic;">{!! e($line) !!}</div>
+                                                    <div style="font-family: 'Amiri', 'DejaVu Sans', sans-serif; font-weight: bold; font-style: normal; font-size: 13pt; text-align: left; padding-left: 18px; margin: 2px 0;">
+                                                        {{ $arabic->utf8Glyphs(trim($line)) }}
+                                                    </div>
                                                 @else
-                                                    <div>{!! e($line) !!}</div>
+                                                    <div>{{ trim($line) }}</div>
                                                 @endif
                                             @endforeach
                                         @else
-                                            {!! nl2br(e($materi->nama_materi ?? '-')) !!}
+                                            @php
+                                                $teksMateri = preg_replace_callback(
+                                                    '/([\x{0600}-\x{06FF}\x{0750}-\x{077F}\x{08A0}-\x{08FF}\x{FB50}-\x{FDFF}\x{FE70}-\x{FEFF}]+(?:[ \t]+[\x{0600}-\x{06FF}\x{0750}-\x{077F}\x{08A0}-\x{08FF}\x{FB50}-\x{FDFF}\x{FE70}-\x{FEFF}]+)*)/u',
+                                                    function ($matches) use ($arabic) {
+                                                        return '<span style="font-family: \'Amiri\', \'DejaVu Sans\', sans-serif; font-weight: bold; font-style: normal; font-size: 13pt;">' . e($arabic->utf8Glyphs($matches[1])) . '</span>';
+                                                    },
+                                                    nl2br(e(trim($materi->nama_materi ?? '-')))
+                                                );
+                                            @endphp
+                                            {!! $teksMateri !!}
                                         @endif
                                     </td>
                                 </tr>
