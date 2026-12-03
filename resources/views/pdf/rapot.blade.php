@@ -46,38 +46,34 @@
         ? \Carbon\Carbon::parse($tahunAjaranAktif->titimangsa)->locale('id')->translatedFormat('d F Y')
         : '-';
 @endphp
+<div style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; right: 0; bottom: 0; margin: 0; padding: 0; font-family: 'Times New Roman', Times, serif; text-align: center;">
 
-<div style="font-family: Tahoma; text-align: center; padding: 0;">
-    <div style="margin-top: 35px; margin-bottom: 45px;">
-        <img src="{{ public_path('asset/logo_tk.png') }}" alt="Logo Sekolah" style="width: 210px; height: auto;">
-    </div>
+    <img src="{{ public_path('asset/cover_tk.png') }}" alt="Logo Sekolah" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; object-fit: cover;">
 
-    <div style="margin-bottom: 230px;">
-        <h2 style="font-size: 16pt; font-weight: bold; margin: 0; line-height: 1.3; text-transform: uppercase;">
-            LAPORAN PERKEMBANGAN SISWA
-        </h2>
-        <h2 style="font-size: 16pt; font-weight: bold; margin: 6px 0 0 0; line-height: 1.3; text-transform: uppercase;">
-            TAHUN AJARAN {{ str_replace('/', '-', $tahunAjaranAktif->tahun_ajaran ?? '2025-2026') }}
-        </h2>
-    </div>
-
-    <div style="margin-bottom: 15px;">
-        <p style="font-size: 12pt; margin: 0 0 3px 0; font-weight: normal;">Nama Peserta Didik</p>
-        <h3 style="font-size: 14pt; font-weight: bold; margin: 0; line-height: 1.2;">
-            {{ $anggotaKelas->siswa->nama_siswa ?? '-' }}
+    <div style="position: absolute; top: 12%; left: 10%; right: 10%; text-align: center; z-index: 1;">
+        <h3 style="line-height: 1.3; font-size: 15px; font-weight: bold; margin: 0; letter-spacing: 0.5px; text-transform: uppercase; color: #000;">
+            LAPORAN PERKEMBANGAN ANAK DIDIK<br>
+            USIA {{ $usia ?? '5-6' }} TAHUN<br>
+            TAHUN AJARAN {{ str_replace('/', '-', $tahunAjaranAktif->tahun_ajaran ?? '2026-2027') }}
         </h3>
     </div>
 
-    <div style="margin-bottom: 45px;">
-        <p style="font-size: 12pt; margin: 0 0 3px 0; font-weight: normal;">Nomor Induk</p>
-        <h3 style="font-size: 14pt; font-weight: bold; margin: 0; line-height: 1.2;">
-            {{ $anggotaKelas->siswa->nis ?? '-' }}
-        </h3>
+    <div style="position: absolute; top: 62%; left: 15%; right: 15%; text-align: center; z-index: 1;">
+    <div style="font-size: 11px; font-weight: bold; color: #000; margin-bottom: 2px; font-family: Tahoma, sans-serif;">
+        Nama Anak Didik
     </div>
+    <div style="font-size: 14px; font-weight: bold; color: #000; margin-bottom: 10px;">
+        {{ $anggotaKelas->siswa->nama_siswa ?? '-' }}
+    </div>
+    
+    <div style="font-size: 11px; font-weight: bold; color: #000; margin-bottom: 2px; font-family: Tahoma, sans-serif;">
+        Nomor Induk / NIS
+    </div>
+    <div style="font-size: 13px; font-weight: bold; color: #000;">
+        {{ $anggotaKelas->siswa->nis ?? '-' }}
+    </div>
+</div>
 
-    <div>
-        <img src="{{ public_path('asset/footer.png') }}" alt="Footer Sekolah" style="width: 320px; height: auto;">
-    </div>
 </div>
 
 <div class="page-break"></div>
