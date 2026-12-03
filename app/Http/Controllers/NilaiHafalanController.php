@@ -28,18 +28,25 @@ class NilaiHafalanController extends Controller
             'doa-harian'      => 'doa harian',      
             'tahfidz-alquran' => 'tahfidz al-quran',  
             'hadits'          => 'hadits',          
-            'nama-nabi'       => 'nama-nama nabi',
-            'rukun-iman'      => 'rukun iman',
-            'wudhu'           => 'wudhu',
-            'shalat'          => 'shalat',
+            'praktik-ibadah'  => ['nama-nama nabi', 'rukun iman', 'nama-nama malaikat', 'wudhu', 'shalat'], 
         ];
 
-        $keyword = $keywordMapping[$kategoriSlug] ?? 'hafalan';
+        $keywords = $keywordMapping[$kategoriSlug] ?? 'hafalan';
 
-        $capaianIds = DB::table('hafalans')
-            ->where('capaian_hafalan', 'like', '%' . $keyword . '%')
-            ->pluck('id')
-            ->toArray();
+        $query = DB::table('hafalans');
+        if (is_array($keywords)) {
+            foreach ($keywords as $index => $kw) {
+                if ($index === 0) {
+                    $query->where('capaian_hafalan', 'like', '%' . $kw . '%');
+                } else {
+                    $query->orWhere('capaian_hafalan', 'like', '%' . $kw . '%');
+                }
+            }
+        } else {
+            $query->where('capaian_hafalan', 'like', '%' . $keywords . '%');
+        }
+
+        $capaianIds = $query->pluck('id')->toArray();
 
         return [
             'slug' => $kategoriSlug,
@@ -95,7 +102,7 @@ class NilaiHafalanController extends Controller
             ->with(['siswa', 'nilaiHafalan'])
             ->get();
 
-        $rombelUpper = strtoupper($kelas->rombel);
+        $rombelUpper = strtoupper($kelas->rombel . ' ' . $kelas->nama_kelas);
         if (str_contains($rombelUpper, 'B')) {
             $jenjangTujuan = 'TK B';
         } elseif (str_contains($rombelUpper, 'A')) {
@@ -104,8 +111,51 @@ class NilaiHafalanController extends Controller
             $jenjangTujuan = 'PG';
         }
 
+        if ($kategori === 'praktik-ibadah') {
+            $queryHafalan = Hafalan::whereIn('id', $catInfo['ids']);
+
+            if ($jenjangTujuan === 'TK A') {
+                $queryHafalan->where(function($q) {
+                    $q->where('capaian_hafalan', 'like', '%nama-nama nabi%')
+                      ->orWhere('capaian_hafalan', 'like', '%rukun iman%')
+                      ->orWhere('capaian_hafalan', 'like', '%wudhu%')
+                      ->orWhere('capaian_hafalan', 'like', '%shalat%');
+                });
+            } elseif ($jenjangTujuan === 'TK B') {
+                $queryHafalan->where(function($q) {
+                    $q->where('capaian_hafalan', 'like', '%nama-nama malaikat%')
+                      ->orWhere('capaian_hafalan', 'like', '%wudhu%')
+                      ->orWhere('capaian_hafalan', 'like', '%shalat%');
+                });
+            } elseif ($jenjangTujuan === 'PG') {
+                $queryHafalan->where(function($q) {
+                    $q->where('capaian_hafalan', 'like', '%nama-nama nabi%')
+                      ->orWhere('capaian_hafalan', 'like', '%wudhu%')
+                      ->orWhere('capaian_hafalan', 'like', '%shalat%');
+                });
+            }
+
+            $hafalanIds = $queryHafalan->pluck('id')->toArray();
+
+            foreach ($hafalanIds as $hafHafalanId) {
+                $hafObj = Hafalan::find($hafHafalanId);
+                Materi::firstOrCreate([
+                    'jenjang'             => $jenjangTujuan,
+                    'capaian_hafalan_id'  => $hafHafalanId,
+                    'tahun_ajaran_id'     => $tahunAjaranAktif->id,
+                ], [
+                    'kode'                => 'PI-' . $hafHafalanId,
+                    'nama_materi'         => $hafObj->capaian_hafalan ?? 'Praktik Ibadah',
+                ]);
+            }
+
+            $activeCapaianIds = $hafalanIds;
+        } else {
+            $activeCapaianIds = $catInfo['ids'];
+        }
+
         $masterMateri = Materi::where('jenjang', $jenjangTujuan)
-            ->whereIn('capaian_hafalan_id', $catInfo['ids'])
+            ->whereIn('capaian_hafalan_id', $activeCapaianIds)
             ->whereTahunAjaranId($tahunAjaranAktif->id)
             ->get();
 
@@ -117,12 +167,12 @@ class NilaiHafalanController extends Controller
         }
 
         $masterHafalan = MateriHafalan::where('kelas_id', $kelas->id)
-            ->whereHas('materi', function($query) use ($catInfo, $tahunAjaranAktif, $jenjangTujuan) {
-                $query->whereIn('capaian_hafalan_id', $catInfo['ids'])
+            ->whereHas('materi', function($query) use ($activeCapaianIds, $tahunAjaranAktif, $jenjangTujuan) {
+                $query->whereIn('capaian_hafalan_id', $activeCapaianIds)
                     ->where('jenjang', $jenjangTujuan)
                     ->whereTahunAjaranId($tahunAjaranAktif->id);
             })
-            ->with('materi')
+            ->with('materi.capaianHafalan')
             ->get();
 
         return view('nilai_hafalans.index', [
@@ -172,10 +222,9 @@ class NilaiHafalanController extends Controller
         }
 
         if ($kategori === 'tahsin') {
-            // Ambil materi_id pertama yang tersedia untuk kategori tahsin agar lolos validasi NOT NULL database
             $catInfo = $this->getCategoryDetails($kategori);
             $firstMateri = Materi::whereIn('capaian_hafalan_id', $catInfo['ids'])->first();
-            $dummyMateriId = $firstMateri ? $firstMateri->id : 1;
+            $tahsinMateriId = $firstMateri ? $firstMateri->id : 1;
 
             $allSiswaIds = array_unique(array_merge(
                 array_keys($tahsinJilid), 
@@ -192,7 +241,7 @@ class NilaiHafalanController extends Controller
                     NilaiHafalan::updateOrCreate(
                         [
                             'anggota_kelas_id' => $anggotaKelasId,
-                            'materi_id'        => $dummyMateriId,
+                            'materi_id'        => $tahsinMateriId,
                         ],
                         [
                             'jilid'            => $jilidVal,

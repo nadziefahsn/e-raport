@@ -686,6 +686,12 @@ return [
             'url'  => 'guru/nilai-hafalan/wudhu', 
             'can'  => 'guru',
         ],
+        [
+            'text' => 'Praktik Ibadah',
+            'icon' => 'far fa-fw fa-circle',
+            'url'  => 'guru/nilai-hafalan/praktik-ibadah', 
+            'can'  => 'guru',
+        ],
     ],
 ],
     [

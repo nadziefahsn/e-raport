@@ -63,9 +63,17 @@
                             @if($kategori !== 'tahsin')
                             <tr>
                                 @foreach($masterHafalan as $materi)
-                                    <th class="text-center" data-toggle="tooltip" data-placement="bottom"
-                                        title="{{ $materi->materi->nama_materi ?? 'Tidak ada nama materi' }}">
-                                        {{ $materi->materi->kode ?? $materi->materi->nama_materi ?? '-' }}
+                                    @php
+                                        if ($kategori === 'praktik-ibadah') {
+                                            $labelHeader = $materi->materi->kode ?? '-';
+                                            $titleTooltip = $materi->materi->capaianHafalan->capaian_hafalan ?? $materi->materi->nama_materi ?? 'Tidak ada nama materi';
+                                        } else {
+                                            $labelHeader = $materi->materi->kode ?? '-';
+                                            $titleTooltip = $materi->materi->nama_materi ?? 'Tidak ada nama materi';
+                                        }
+                                    @endphp
+                                    <th class="text-center" @if($titleTooltip) data-toggle="tooltip" data-placement="bottom" title="{{ $titleTooltip }}" @endif>
+                                        {{ $labelHeader }}
                                     </th>
                                 @endforeach
                             </tr>
@@ -109,13 +117,14 @@
                                 @else
                                     @foreach($masterHafalan as $materi)
                                         @php
-                                            $nilaiExist = $item->nilaiHafalan->first(function ($nh) use ($materi) {
-                                                return $nh->materi_id == $materi->materi_id;
+                                            $materiId = $materi->materi_id;
+                                            $nilaiExist = $item->nilaiHafalan->first(function ($nh) use ($materiId) {
+                                                return $nh->materi_id == $materiId;
                                             });
-                                            $selectedValue = old('nilai.' . $item->id . '.' . $materi->materi_id, $nilaiExist ? $nilaiExist->nilai : '');
+                                            $selectedValue = old('nilai.' . $item->id . '.' . $materiId, $nilaiExist ? $nilaiExist->nilai : '');
                                         @endphp
                                         <td class="text-center">
-                                            <select name="nilai[{{ $item->id }}][{{ $materi->materi_id }}]" class="form-control text-center form-control-sm">
+                                            <select name="nilai[{{ $item->id }}][{{ $materiId }}]" class="form-control text-center form-control-sm">
                                                 <option value="" {{ $selectedValue == '' ? 'selected' : '' }}></option>
                                                 <option value="BB" {{ $selectedValue == 'BB' ? 'selected' : '' }}>BB</option>
                                                 <option value="MB" {{ $selectedValue == 'MB' ? 'selected' : '' }}>MB</option>
