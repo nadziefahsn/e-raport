@@ -89,9 +89,9 @@
                                         onclick="return confirm('Hapus siswa ini dari anggota kelas?')">
                                     <i class="fa fa-lg fa-fw fa-trash"></i>
                                 </button>
+                            </form>
                             @endhasrole
                             @hasrole('guru')
-                            </form>
                             <a href="{{ route('pdf.show', $item->id) }}" 
                                 target="_blank" 
                                 class="btn btn-xs btn-default text-success mx-1 shadow" 

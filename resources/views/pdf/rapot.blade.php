@@ -3,14 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <link href="./asset/invoice_raport.css" rel="stylesheet">
-<style>
-    @page {
-        margin: 15mm 20mm 15mm 20mm;
-    }
-
+    <style>
     body {
-        margin: 0;
-        padding: 0;
+        margin-top: 8mm;
         font-family: 'Times New Roman', Times, serif;
         color: #000;
     }
@@ -26,11 +21,6 @@
         width: 100%;
         border-collapse: collapse;
         page-break-inside: auto;
-    }
-
-    table.table-cover {
-        width: 310px !important;
-        margin: 0 auto !important;
     }
 
     thead {
@@ -65,58 +55,60 @@
 
 <div class="page-break"></div>
 
-<div style="font-family: 'Times New Roman', Times, serif; width: 100%; margin: 0; padding: 10px 0; text-align: center;">
-    <h3 style="line-height: 1.5; font-size: 20px; font-weight: bold; margin: 0 auto; letter-spacing: 0.5px; text-transform: uppercase; text-align: center;">
-        LAPORAN PERKEMBANGAN SISWA<br>
-        USIA {{ $usia }} TAHUN<br>
-        TAHUN AJARAN {{ str_replace('/', '-', $tahunAjaranAktif->tahun_ajaran ?? '2025-2026') }}
-    </h3>
-
-    <div style="margin: 60px 0 80px 0; text-align: center;">
-        <img src="{{ public_path('asset/bw_logo_tk.png') }}" alt="Logo Sekolah" style="width: 280px; height: auto; display: inline-block;">
+<div style="font-family: 'Times New Roman', Times, serif; text-align: center; padding: 10px 0;">
+    <div style="width: 100%; margin: 0 auto;">
+        <h3 style="line-height: 1.5; font-size: 20px; font-weight: bold; margin: 0; letter-spacing: 0.5px; text-transform: uppercase;">
+            LAPORAN PERKEMBANGAN SISWA<br>
+            USIA {{ $usia }} TAHUN <br>
+            TAHUN AJARAN {{ str_replace('/', '-', $tahunAjaranAktif->tahun_ajaran ?? '2025-2026') }}
+        </h3>
     </div>
 
-<table class="table-cover" style="width: 270px !important; margin: 0 auto !important; border-collapse: collapse; font-size: 13px; line-height: 1.6; text-align: left; padding-left: 25px;">
-    <tr>
-        <td style="width: 115px; padding-bottom: 3px; vertical-align: top;">Nama PAUD</td>
-        <td style="width: 10px; padding-bottom: 3px; vertical-align: top;">:</td>
-        <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->nama_sekolah ?? '-' }}</td>
-    </tr>
-    <tr>
-        <td style="padding-bottom: 3px; vertical-align: top;">NPSN</td>
-        <td style="padding-bottom: 3px; vertical-align: top;">:</td>
-        <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->npsn ?? '-' }}</td>
-    </tr>
-    <tr>
-        <td style="vertical-align: top; padding-bottom: 3px;">Alamat</td>
-        <td style="vertical-align: top; padding-bottom: 3px;">:</td>
-        <td style="padding-bottom: 3px; vertical-align: top;">
-            {{ $sekolah->alamat ?? '-' }}<br>
-            Kode Pos {{ $sekolah->kode_pos ?? '44112' }}<br>
-            Telp. {{ $sekolah->telepon ?? '-' }}
-        </td>
-    </tr>
-    <tr>
-        <td style="padding-bottom: 3px; vertical-align: top;">Desa / Kelurahan</td>
-        <td style="padding-bottom: 3px; vertical-align: top;">:</td>
-        <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->desa ?? '-' }}</td>
-    </tr>
-    <tr>
-        <td style="padding-bottom: 3px; vertical-align: top;">Kecamatan</td>
-        <td style="padding-bottom: 3px; vertical-align: top;">:</td>
-        <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->kecamatan ?? '-' }}</td>
-    </tr>
-    <tr>
-        <td style="padding-bottom: 3px; vertical-align: top;">Kabupaten</td>
-        <td style="padding-bottom: 3px; vertical-align: top;">:</td>
-        <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->kabupaten ?? '-' }}</td>
-    </tr>
-    <tr>
-        <td style="padding-bottom: 3px; vertical-align: top;">Provinsi</td>
-        <td style="padding-bottom: 3px; vertical-align: top;">:</td>
-        <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->provinsi ?? '-' }}</td>
-    </tr>
-</table>
+    <div style="margin: 60px 0 80px 0;">
+        <img src="{{ public_path('asset/bw_logo_tk.png') }}" alt="Logo Sekolah" style="width: 280px; height: auto;">
+    </div>
+
+    <table class="table-cover" style="width: 270px !important; margin: 0 auto !important; border-collapse: collapse; font-size: 13px; line-height: 1.6; text-align: left; padding-left: 25px;">
+        <tr>
+            <td style="width: 115px; padding-bottom: 3px; vertical-align: top;">Nama PAUD</td>
+            <td style="width: 10px; padding-bottom: 3px; vertical-align: top;">:</td>
+            <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->nama_sekolah ?? '-' }}</td>
+        </tr>
+        <tr>
+            <td style="padding-bottom: 3px; vertical-align: top;">NPSN</td>
+            <td style="padding-bottom: 3px; vertical-align: top;">:</td>
+            <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->npsn ?? '-' }}</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top; padding-bottom: 3px;">Alamat</td>
+            <td style="vertical-align: top; padding-bottom: 3px;">:</td>
+            <td style="padding-bottom: 3px; vertical-align: top;">
+                {{ $sekolah->alamat ?? '-' }}<br>
+                Kode Pos {{ $sekolah->kode_pos ?? '44112' }}<br>
+                Telp. {{ $sekolah->telepon ?? '-' }}
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-bottom: 3px; vertical-align: top;">Desa / Kelurahan</td>
+            <td style="padding-bottom: 3px; vertical-align: top;">:</td>
+            <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->desa ?? '-' }}</td>
+        </tr>
+        <tr>
+            <td style="padding-bottom: 3px; vertical-align: top;">Kecamatan</td>
+            <td style="padding-bottom: 3px; vertical-align: top;">:</td>
+            <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->kecamatan ?? '-' }}</td>
+        </tr>
+        <tr>
+            <td style="padding-bottom: 3px; vertical-align: top;">Kabupaten</td>
+            <td style="padding-bottom: 3px; vertical-align: top;">:</td>
+            <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->kabupaten ?? '-' }}</td>
+        </tr>
+        <tr>
+            <td style="padding-bottom: 3px; vertical-align: top;">Provinsi</td>
+            <td style="padding-bottom: 3px; vertical-align: top;">:</td>
+            <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->provinsi ?? '-' }}</td>
+        </tr>
+    </table>
 </div>
 
 <div class="page-break"></div>
@@ -266,29 +258,32 @@
     <h3>LAPORAN PENCAPAIAN PERKEMBANGAN SISWA</h3>
 </div>
 
-<table class="table-biodata" style="margin-bottom: 15px; margin-left: 50px; width: 95%;">    <tr>
-        <td width="15%"><strong>Nama Siswa</strong></td>
-        <td width="2%">:</td>
-        <td width="40%">{{ $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
-        <td width="20%"><strong>Kelompok Usia</strong></td>
-        <td width="2%">:</td>
-        <td width="28%">{{ $usia }} Tahun</td>
+<table class="table-biodata" style="margin-bottom: 15px; margin-left: 50px; width: 90%; table-layout: fixed; border-collapse: collapse;">
+    <tr>
+        <td style="width: 15%; vertical-align: top; white-space: nowrap;"><strong>Nama Siswa</strong></td>
+        <td style="width: 2%; vertical-align: top;">:</td>
+        <td style="width: 41%; vertical-align: top; padding-right: 15px; white-space: normal !important; word-wrap: break-word; overflow-wrap: break-word;">
+            {{ $anggotaKelas->siswa->nama_siswa ?? '-' }}
+        </td>
+        <td style="width: 18%; vertical-align: top; white-space: nowrap;"><strong>Kelompok Usia</strong></td>
+        <td style="width: 2%; vertical-align: top;">:</td>
+        <td style="width: 22%; vertical-align: top;">{{ $usia }} Tahun</td>
     </tr>
     <tr>
-        <td><strong>NIS</strong></td>
-        <td>:</td>
-        <td>{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
-        <td><strong>Tahun Ajaran</strong></td>
-        <td>:</td>
-        <td>{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
+        <td style="vertical-align: top;"><strong>NIS</strong></td>
+        <td style="vertical-align: top;">:</td>
+        <td style="vertical-align: top; padding-right: 15px;">{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
+        <td style="vertical-align: top;"><strong>Tahun Ajaran</strong></td>
+        <td style="vertical-align: top;">:</td>
+        <td style="vertical-align: top;">{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
     </tr>
     <tr>
-        <td><strong>NISN</strong></td>
-        <td>:</td>
-        <td>{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
-        <td><strong>Semester</strong></td>
-        <td>:</td>
-        <td>{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
+        <td style="vertical-align: top;"><strong>NISN</strong></td>
+        <td style="vertical-align: top;">:</td>
+        <td style="vertical-align: top; padding-right: 15px;">{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
+        <td style="vertical-align: top;"><strong>Semester</strong></td>
+        <td style="vertical-align: top;">:</td>
+        <td style="vertical-align: top;">{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
     </tr>
 </table>
 
@@ -344,29 +339,32 @@
     <h3>LAPORAN PENCAPAIAN PERKEMBANGAN SISWA</h3>
 </div>
 
-<table class="table-biodata" style="margin-bottom: 15px; margin-left: 50px; width: 95%;">    <tr>
-        <td width="15%"><strong>Nama Siswa</strong></td>
-        <td width="2%">:</td>
-        <td width="40%">{{ $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
-        <td width="20%"><strong>Kelompok Usia</strong></td>
-        <td width="2%">:</td>
-        <td width="28%">{{ $usia }} Tahun</td>
+<table class="table-biodata" style="margin-bottom: 15px; margin-left: 50px; width: 90%; table-layout: fixed; border-collapse: collapse;">
+    <tr>
+        <td style="width: 15%; vertical-align: top; white-space: nowrap;"><strong>Nama Siswa</strong></td>
+        <td style="width: 2%; vertical-align: top;">:</td>
+        <td style="width: 41%; vertical-align: top; padding-right: 15px; white-space: normal !important; word-wrap: break-word; overflow-wrap: break-word;">
+            {{ $anggotaKelas->siswa->nama_siswa ?? '-' }}
+        </td>
+        <td style="width: 18%; vertical-align: top; white-space: nowrap;"><strong>Kelompok Usia</strong></td>
+        <td style="width: 2%; vertical-align: top;">:</td>
+        <td style="width: 22%; vertical-align: top;">{{ $usia }} Tahun</td>
     </tr>
     <tr>
-        <td><strong>NIS</strong></td>
-        <td>:</td>
-        <td>{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
-        <td><strong>Tahun Ajaran</strong></td>
-        <td>:</td>
-        <td>{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
+        <td style="vertical-align: top;"><strong>NIS</strong></td>
+        <td style="vertical-align: top;">:</td>
+        <td style="vertical-align: top; padding-right: 15px;">{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
+        <td style="vertical-align: top;"><strong>Tahun Ajaran</strong></td>
+        <td style="vertical-align: top;">:</td>
+        <td style="vertical-align: top;">{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
     </tr>
     <tr>
-        <td><strong>NISN</strong></td>
-        <td>:</td>
-        <td>{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
-        <td><strong>Semester</strong></td>
-        <td>:</td>
-        <td>{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
+        <td style="vertical-align: top;"><strong>NISN</strong></td>
+        <td style="vertical-align: top;">:</td>
+        <td style="vertical-align: top; padding-right: 15px;">{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
+        <td style="vertical-align: top;"><strong>Semester</strong></td>
+        <td style="vertical-align: top;">:</td>
+        <td style="vertical-align: top;">{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
     </tr>
 </table>
 
@@ -469,29 +467,32 @@
     <h3>LAPORAN PERKEMBANGAN HAFALAN</h3>
 </div>
 
-<table class="table-biodata" style="margin-bottom: 15px; margin-left: 50px; width: 100%;">    <tr>
-        <td width="15%"><strong>Nama Siswa</strong></td>
-        <td width="2%">:</td>
-        <td width="40%">{{ $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
-        <td width="20%"><strong>Kelompok Usia</strong></td>
-        <td width="2%">:</td>
-        <td width="28%">{{ $usia }} Tahun</td>
+<table class="table-biodata" style="margin-bottom: 15px; margin-left: 50px; width: 90%; table-layout: fixed; border-collapse: collapse;">
+    <tr>
+        <td style="width: 15%; vertical-align: top; white-space: nowrap;"><strong>Nama Siswa</strong></td>
+        <td style="width: 2%; vertical-align: top;">:</td>
+        <td style="width: 41%; vertical-align: top; padding-right: 15px; white-space: normal !important; word-wrap: break-word; overflow-wrap: break-word;">
+            {{ $anggotaKelas->siswa->nama_siswa ?? '-' }}
+        </td>
+        <td style="width: 18%; vertical-align: top; white-space: nowrap;"><strong>Kelompok Usia</strong></td>
+        <td style="width: 2%; vertical-align: top;">:</td>
+        <td style="width: 22%; vertical-align: top;">{{ $usia }} Tahun</td>
     </tr>
     <tr>
-        <td><strong>NIS</strong></td>
-        <td>:</td>
-        <td>{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
-        <td><strong>Tahun Ajaran</strong></td>
-        <td>:</td>
-        <td>{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
+        <td style="vertical-align: top;"><strong>NIS</strong></td>
+        <td style="vertical-align: top;">:</td>
+        <td style="vertical-align: top; padding-right: 15px;">{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
+        <td style="vertical-align: top;"><strong>Tahun Ajaran</strong></td>
+        <td style="vertical-align: top;">:</td>
+        <td style="vertical-align: top;">{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
     </tr>
     <tr>
-        <td><strong>NISN</strong></td>
-        <td>:</td>
-        <td>{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
-        <td><strong>Semester</strong></td>
-        <td>:</td>
-        <td>{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
+        <td style="vertical-align: top;"><strong>NISN</strong></td>
+        <td style="vertical-align: top;">:</td>
+        <td style="vertical-align: top; padding-right: 15px;">{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
+        <td style="vertical-align: top;"><strong>Semester</strong></td>
+        <td style="vertical-align: top;">:</td>
+        <td style="vertical-align: top;">{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
     </tr>
 </table>
 

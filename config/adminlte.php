@@ -714,7 +714,7 @@ return [
         'can'  => 'guru',
     ],  
     [
-        'text' => 'Catatan sikap',
+        'text' => 'Catatan Sikap',
         'icon' => 'fas fa-fw fa-sticky-note',
         'url'  => 'guru/catatan-sikap', 
         'can'  => 'guru',
