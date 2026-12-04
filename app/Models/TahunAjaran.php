@@ -12,6 +12,7 @@ class TahunAjaran extends Model
         'tahun_ajaran',
         'semester',
         'kepala_sekolah',
+        'nipy',
         'nuptk',
         'titimangsa',
     ];
