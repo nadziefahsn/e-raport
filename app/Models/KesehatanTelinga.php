@@ -11,10 +11,7 @@ class KesehatanTelinga extends Model
 
     protected $fillable = [
         'anggota_kelas_id',
-        'pendengaran_kanan',
-        'pendengaran_kiri',
-        'radang_kanan',
-        'radang_kiri',
+        'kesehatan_telinga'
     ];
 
     public function anggotaKelas()

@@ -76,9 +76,8 @@ class KesehatanGigiController extends Controller
 
         foreach ($validated['anggota_kelas_id'] as $index => $anggotaId) {
             $kondisiGigi = $validated['kesehatan_gigi'][$index] ?? null;
-            $keterangan  = $validated['keterangan'][$index] ?? null;
 
-            if (!$kondisiGigi && !$keterangan) {
+            if (!$kondisiGigi) {
                 continue;
             }
 
@@ -86,7 +85,6 @@ class KesehatanGigiController extends Controller
                 ['anggota_kelas_id' => $anggotaId],
                 [
                     'kesehatan_gigi' => $kondisiGigi,
-                    'keterangan' => $keterangan,
                 ]
             );
         }

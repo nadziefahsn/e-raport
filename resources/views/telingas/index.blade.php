@@ -49,61 +49,30 @@
                     <table class="table table-bordered table-hover align-middle mb-0">
                         <thead class="text-white text-center" style="background-color:#17a2b8;">
                             <tr>
-                                <th rowspan="2" class="align-middle" style="width:5%;">No</th>
-                                <th rowspan="2" class="align-middle">Nama Siswa</th>
-                                <th colspan="2" class="align-middle">Pendengaran</th>
-                                <th colspan="2" class="align-middle">Radang</th>
-                            </tr>
-                            <tr>
-                                <th class="align-middle" style="width:12%;">Kanan</th>
-                                <th class="align-middle" style="width:12%;">Kiri</th>
-                                <th class="align-middle" style="width:12%;">Kanan</th>
-                                <th class="align-middle" style="width:12%;">Kiri</th>
+                                <th style="width:5%;">No</th>
+                                <th>Nama Siswa</th>
+                                <th style="width:30%;">Kondisi Telinga</th>
                             </tr>
                         </thead>
                         <tbody>
-                        @forelse($kesehatanTelingas as $item)
+                        @forelse($kesehatanTelingas as $index => $item)
                             <tr>
-                                <td class="text-center align-middle">{{ $loop->iteration }}</td>
-                                <td class="align-middle">{{ $item->siswa->nama_siswa ?? '-' }}</td>
+                                <td class="text-center">{{ $loop->iteration }}</td>
+                                <td>{{ $item->siswa->nama_siswa ?? '-' }}</td>
 
                                 <input type="hidden" name="anggota_kelas_id[]" value="{{ $item->id }}">
 
                                 <td>
-                                    <select name="pendengaran_kanan[]" class="form-control">
-                                        <option value="" {{ !$item->kesehatanTelinga ? 'selected' : '' }}></option>
-                                        <option value="Baik" {{ ($item->kesehatanTelinga->pendengaran_kanan ?? '') == 'Baik' ? 'selected' : '' }}>Baik</option>
-                                        <option value="Kurang baik" {{ ($item->kesehatanTelinga->pendengaran_kanan ?? '') == 'Kurang baik' ? 'selected' : '' }}>Kurang baik</option>
-                                    </select>
-                                </td>
-
-                                <td>
-                                    <select name="pendengaran_kiri[]" class="form-control">
-                                        <option value="" {{ !($item->kesehatanTelinga->pendengaran_kiri ?? null) ? 'selected' : '' }}></option>
-                                        <option value="Baik" {{ ($item->kesehatanTelinga->pendengaran_kiri ?? '') == 'Baik' ? 'selected' : '' }}>Baik</option>
-                                        <option value="Kurang baik" {{ ($item->kesehatanTelinga->pendengaran_kiri ?? '') == 'Kurang baik' ? 'selected' : '' }}>Kurang baik</option>
-                                    </select>
-                                </td>
-
-                                <td>
-                                    <select name="radang_kanan[]" class="form-control">
-                                        <option value="" {{ !($item->kesehatanTelinga->radang_kanan ?? null) ? 'selected' : '' }}></option>
-                                        <option value="Baik" {{ ($item->kesehatanTelinga->radang_kanan ?? '') == 'Baik' ? 'selected' : '' }}>Baik</option>
-                                        <option value="Kurang Baik" {{ ($item->kesehatanTelinga->radang_kanan ?? '') == 'Kurang Baik' || ($item->telinga->radang_kanan ?? '') == 'Kuang Baik' ? 'selected' : '' }}>Kurang Baik</option>
-                                    </select>
-                                </td>
-
-                                <td>
-                                    <select name="radang_kiri[]" class="form-control">
-                                        <option value="" {{ !($item->kesehatanTelinga->radang_kiri ?? null) ? 'selected' : '' }}></option>
-                                        <option value="Baik" {{ ($item->kesehatanTelinga->radang_kiri ?? '') == 'Baik' ? 'selected' : '' }}>Baik</option>
-                                        <option value="Kurang Baik" {{ ($item->kesehatanTelinga->radang_kiri ?? '') == 'Kurang Baik' ? 'selected' : '' }}>Kurang Baik</option>
-                                    </select>
+                                    <input type="text" 
+                                        name="kesehatan_telinga[]" 
+                                        value="{{ old('kesehatan_telinga.'.$index, $item->kesehatanTelinga->kesehatan_telinga ?? '') }}" 
+                                        class="form-control" 
+                                        placeholder="">
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="8" class="text-center py-4 text-muted">
+                                <td colspan="3" class="text-center py-4 text-muted">
                                     Data anggota kelas belum tersedia.
                                 </td>
                             </tr>

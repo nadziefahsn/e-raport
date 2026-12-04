@@ -12,7 +12,6 @@ class KesehatanMulut extends Model
     protected $fillable = [
         'anggota_kelas_id',
         'kesehatan_mulut',
-        'keterangan',
     ];
 
     public function anggotaKelas()
