@@ -19,6 +19,7 @@ class Guru extends Model
         'nama_guru',
         'jabatan',
         'nip',
+        'nuptk',
     ];
 
 

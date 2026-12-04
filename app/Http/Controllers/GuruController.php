@@ -67,33 +67,36 @@ class GuruController extends Controller
             'nama_guru' => 'required',
             'jabatan'   => 'required',
             'nip'       => 'nullable|unique:gurus,nip',
+            'nuptk'     => 'nullable|string|max:30|unique:gurus,nuptk',
         ], [
             'email.required' => 'Email wajib diisi!',
             'email.email'    => 'Format email tidak valid!',
             'email.unique'   => 'Email tersebut sudah digunakan!',
             'nip.unique'     => 'NIP tersebut sudah digunakan oleh guru lain!',
+            'nuptk.unique'   => 'NUPTK tersebut sudah digunakan oleh guru lain!',
         ]);
 
         
         DB::transaction(function () use ($request) {
-        $user = User::create([
-            'name'     => $request->nama_guru,
-            'email'    => $request->email,
-            'password' => Hash::make('password123'),
-            'role'     => 'guru',
-        ]);
+            $user = User::create([
+                'name'     => $request->nama_guru,
+                'email'    => $request->email,
+                'password' => Hash::make('password123'),
+                'role'     => 'guru',
+            ]);
 
-        Guru::create([
-            'user_id'   => $user->id,
-            'nama_guru' => $request->nama_guru,
-            'jabatan'   => $request->jabatan,
-            'nip'       => $request->nip,
-        ]);
+            Guru::create([
+                'user_id'   => $user->id,
+                'nama_guru' => $request->nama_guru,
+                'jabatan'   => $request->jabatan,
+                'nip'       => $request->nip,
+                'nuptk'     => $request->nuptk,
+            ]);
 
-        if (method_exists($user, 'assignRole')) {
-            $user->assignRole('guru');
-        }
-    });
+            if (method_exists($user, 'assignRole')) {
+                $user->assignRole('guru');
+            }
+        });
 
         return redirect()->back()->with('success', 'Data Guru berhasil disimpan!');
     }
@@ -121,11 +124,13 @@ class GuruController extends Controller
             'nama_guru' => 'required',
             'jabatan'   => 'required',
             'nip'       => 'nullable|unique:gurus,nip,' . $guru->id,
+            'nuptk'     => 'nullable|string|max:30|unique:gurus,nuptk,' . $guru->id,
         ], [
             'email.required' => 'Email wajib diisi!',
             'email.email'    => 'Format email tidak valid!',
             'email.unique'   => 'Email tersebut sudah digunakan!',
             'nip.unique'     => 'NIP tersebut sudah digunakan oleh guru lain!',
+            'nuptk.unique'   => 'NUPTK tersebut sudah digunakan oleh guru lain!',
         ]);
 
         
@@ -140,6 +145,7 @@ class GuruController extends Controller
             'nama_guru' => $request->nama_guru,
             'jabatan'   => $request->jabatan,
             'nip'       => $request->nip,
+            'nuptk'     => $request->nuptk,
         ]);
 
         return redirect()->route('guru.index')->with('success', 'Data guru berhasil diperbarui!');

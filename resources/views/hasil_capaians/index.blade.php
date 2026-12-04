@@ -133,14 +133,26 @@
                                             return $hasil->indikator_id == $rencana->indikator_id;
                                         });
                                         $selectedValue = old('nilai.' . $item->id . '.' . $rencana->indikator_id, $nilaiCapaian ? $nilaiCapaian->nilai : '');
+
+                                        $teksCekSkl = ($rencana->indikator->kode ?? '') . ' '
+                                                    . ($rencana->indikator->deskripsi ?? '') . ' '
+                                                    . ($rencana->indikator->nama_indikator ?? '') . ' '
+                                                    . ($rencana->indikator->elemen->nama_elemen ?? '') . ' '
+                                                    . ($rencana->indikator->aspek->nama_aspek ?? '');
+                                        $isSkl = stripos($teksCekSkl, 'skl') !== false;
                                     @endphp
                                     <td class="text-center col-indikator">
                                         <select name="nilai[{{ $item->id }}][{{ $rencana->indikator_id }}]" class="form-control text-center form-control-sm select-nilai mx-auto">
                                             <option value="" {{ $selectedValue == '' ? 'selected' : '' }}></option>
-                                            <option value="BB" {{ $selectedValue == 'BB' ? 'selected' : '' }}>BB</option>
-                                            <option value="MB" {{ $selectedValue == 'MB' ? 'selected' : '' }}>MB</option>
-                                            <option value="BSH" {{ $selectedValue == 'BSH' ? 'selected' : '' }}>BSH</option>
-                                            <option value="BSB" {{ $selectedValue == 'BSB' ? 'selected' : '' }}>BSB</option>
+                                            @if($isSkl)
+                                                <option value="T" {{ $selectedValue == 'T' ? 'selected' : '' }}>Tampak</option>
+                                                <option value="TT" {{ $selectedValue == 'TT' ? 'selected' : '' }}>Tidak Tampak</option>
+                                            @else
+                                                <option value="BB" {{ $selectedValue == 'BB' ? 'selected' : '' }}>BB</option>
+                                                <option value="MB" {{ $selectedValue == 'MB' ? 'selected' : '' }}>MB</option>
+                                                <option value="BSH" {{ $selectedValue == 'BSH' ? 'selected' : '' }}>BSH</option>
+                                                <option value="BSB" {{ $selectedValue == 'BSB' ? 'selected' : '' }}>BSB</option>
+                                            @endif
                                         </select>
                                     </td>
                                 @endforeach

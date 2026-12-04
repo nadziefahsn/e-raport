@@ -655,6 +655,12 @@ return [
             'url'  => 'guru/hasil-capaian/kreatif', 
             'can'    => 'guru',
         ],
+        [
+            'text' => 'SKL',
+            'icon' => 'far fa-fw fa-circle',
+            'url'  => 'guru/hasil-capaian/skl', 
+            'can'    => 'guru',
+        ],
     ],
 ],
     [

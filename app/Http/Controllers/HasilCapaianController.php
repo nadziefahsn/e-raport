@@ -32,6 +32,7 @@ class HasilCapaianController extends Controller
             'kepribadian' => 'Berkepribadian yang Matang',
             'cerdas'      => 'Cerdas, Bernalar Kritis dan Digital',
             'kreatif'     => 'Kreatif dan Terampil',
+            'skl'         => 'SKL',
         ];
 
         $keyword = $keywordMapping[$kategoriSlug] ?? 'Beriman dan Bertaqwa kepada Tuhan YME dan Berakhlak Mulia';

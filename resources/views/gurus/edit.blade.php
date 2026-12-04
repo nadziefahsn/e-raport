@@ -32,6 +32,12 @@
                                 placeholder="NIPY" >
                         </div>
                         <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">NUPTK</label>
+                            <input type="text" name="nuptk" class="form-control rounded-3" value="{{ old('nuptk', $item->nuptk) }}" 
+                                inputmode="numeric" maxlength="16" oninput="this.value = this.value.replace(/[^0-9]/g, '')" 
+                                placeholder="NUPTK (opsional)">
+                        </div>
+                        <div class="col-md-6 mb-3">
                             <label class="form-label fw-bold">Nama Guru</label>
                             <input type="text" name="nama_guru" class="form-control rounded-3" value="{{ old('nama_guru', $item->nama_guru) }}" placeholder="Gunakan NIPY" required>
                         </div>
