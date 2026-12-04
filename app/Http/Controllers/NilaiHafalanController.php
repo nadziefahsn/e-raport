@@ -24,11 +24,12 @@ class NilaiHafalanController extends Controller
         $kategoriSlug = str_replace(['materi-', 'hafalan-', 'nilai-'], '', $segment);
 
         $keywordMapping = [
-            'tahsin'          => 'tahsin',
-            'doa-harian'      => 'doa harian',      
-            'tahfidz-alquran' => 'tahfidz al-quran',  
-            'hadits'          => 'hadits',          
-            'praktik-ibadah'  => ['nama-nama nabi', 'rukun iman', 'nama-nama malaikat', 'wudhu', 'shalat'], 
+            'tahsin'               => 'tahsin',
+            'doa-harian'           => 'doa harian',      
+            'tahfidz-alquran'      => 'tahfidz al-quran',  
+            'hadits'               => 'hadits',          
+            'praktik-ibadah'       => ['nama-nama nabi', 'rukun iman', 'wudhu', 'shalat'], 
+            'meniru-gerakan-wudhu' => 'meniru gerakan wudhu',
         ];
 
         $keywords = $keywordMapping[$kategoriSlug] ?? 'hafalan';
@@ -111,52 +112,16 @@ class NilaiHafalanController extends Controller
             $jenjangTujuan = 'PG';
         }
 
-        if ($kategori === 'praktik-ibadah') {
-            $queryHafalan = Hafalan::whereIn('id', $catInfo['ids']);
-
-            if ($jenjangTujuan === 'TK A') {
-                $queryHafalan->where(function($q) {
-                    $q->where('capaian_hafalan', 'like', '%nama-nama nabi%')
-                      ->orWhere('capaian_hafalan', 'like', '%rukun iman%')
-                      ->orWhere('capaian_hafalan', 'like', '%wudhu%')
-                      ->orWhere('capaian_hafalan', 'like', '%shalat%');
-                });
-            } elseif ($jenjangTujuan === 'TK B') {
-                $queryHafalan->where(function($q) {
-                    $q->where('capaian_hafalan', 'like', '%nama-nama malaikat%')
-                      ->orWhere('capaian_hafalan', 'like', '%wudhu%')
-                      ->orWhere('capaian_hafalan', 'like', '%shalat%');
-                });
-            } elseif ($jenjangTujuan === 'PG') {
-                $queryHafalan->where(function($q) {
-                    $q->where('capaian_hafalan', 'like', '%nama-nama nabi%')
-                      ->orWhere('capaian_hafalan', 'like', '%wudhu%')
-                      ->orWhere('capaian_hafalan', 'like', '%shalat%');
-                });
-            }
-
-            $hafalanIds = $queryHafalan->pluck('id')->toArray();
-
-            foreach ($hafalanIds as $hafHafalanId) {
-                $hafObj = Hafalan::find($hafHafalanId);
-                Materi::firstOrCreate([
-                    'jenjang'             => $jenjangTujuan,
-                    'capaian_hafalan_id'  => $hafHafalanId,
-                    'tahun_ajaran_id'     => $tahunAjaranAktif->id,
-                ], [
-                    'kode'                => 'PI-' . $hafHafalanId,
-                    'nama_materi'         => $hafObj->capaian_hafalan ?? 'Praktik Ibadah',
-                ]);
-            }
-
-            $activeCapaianIds = $hafalanIds;
-        } else {
-            $activeCapaianIds = $catInfo['ids'];
-        }
-
         $masterMateri = Materi::where('jenjang', $jenjangTujuan)
-            ->whereIn('capaian_hafalan_id', $activeCapaianIds)
             ->whereTahunAjaranId($tahunAjaranAktif->id)
+            ->where(function($query) use ($catInfo, $kategori) {
+                if ($kategori === 'praktik-ibadah') {
+                    $query->where('kode', 'like', 'PI-%');
+                } else {
+                    $query->whereIn('capaian_hafalan_id', $catInfo['ids'])
+                          ->orWhere('nama_materi', 'like', '%' . $catInfo['name'] . '%');
+                }
+            })
             ->get();
 
         foreach ($masterMateri as $master) {
@@ -167,10 +132,17 @@ class NilaiHafalanController extends Controller
         }
 
         $masterHafalan = MateriHafalan::where('kelas_id', $kelas->id)
-            ->whereHas('materi', function($query) use ($activeCapaianIds, $tahunAjaranAktif, $jenjangTujuan) {
-                $query->whereIn('capaian_hafalan_id', $activeCapaianIds)
-                    ->where('jenjang', $jenjangTujuan)
-                    ->whereTahunAjaranId($tahunAjaranAktif->id);
+            ->whereHas('materi', function($query) use ($tahunAjaranAktif, $jenjangTujuan, $catInfo, $kategori) {
+                $query->where('jenjang', $jenjangTujuan)
+                    ->whereTahunAjaranId($tahunAjaranAktif->id)
+                    ->where(function($q) use ($catInfo, $kategori) {
+                        if ($kategori === 'praktik-ibadah') {
+                            $q->where('kode', 'like', 'PI-%');
+                        } else {
+                            $q->whereIn('capaian_hafalan_id', $catInfo['ids'])
+                              ->orWhere('nama_materi', 'like', '%' . $catInfo['name'] . '%');
+                        }
+                    });
             })
             ->with('materi.capaianHafalan')
             ->get();
@@ -187,7 +159,6 @@ class NilaiHafalanController extends Controller
     
     public function create()
     {
-        //
     }
 
     public function store(NilaiHafalanUpdateRequest $request)
@@ -260,12 +231,10 @@ class NilaiHafalanController extends Controller
 
     public function show(NilaiHafalan $nilaiHafalan)
     {
-        //
     }
 
     public function edit(NilaiHafalan $nilaiHafalan)
     {
-        //
     }
 
     public function update(NilaiHafalanUpdateRequest $request, $id = null)
@@ -275,6 +244,5 @@ class NilaiHafalanController extends Controller
 
     public function destroy(NilaiHafalan $nilaiHafalan)
     {
-        //
     }
 }

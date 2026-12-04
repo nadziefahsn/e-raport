@@ -558,6 +558,12 @@ return [
             'url'  => 'guru/materi-wudhu', 
             'can'  => 'guru',
         ],
+        [
+            'text' => 'Praktik Ibadah',
+            'icon' => 'far fa-fw fa-circle',
+            'url'  => 'guru/materi-praktik-ibadah', 
+            'can'  => 'guru',
+        ],
     ],
 ],
 
@@ -683,7 +689,7 @@ return [
         [
             'text' => 'Meniru Gerakan Wudhu',
             'icon' => 'far fa-fw fa-circle',
-            'url'  => 'guru/nilai-hafalan/wudhu', 
+            'url'  => 'guru/nilai-hafalan/meniru-gerakan-wudhu', 
             'can'  => 'guru',
         ],
         [
