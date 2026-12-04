@@ -399,12 +399,12 @@ return [
             'url'  => 'admin/kriteria',
             'can'  => 'admin',
         ],
-        [
-            'text' => 'Karakter',
-            'icon' => 'fas fa-star',
-            'url'  => 'admin/karakter',
-            'can'  => 'admin',
-        ],
+        // [
+        //     'text' => 'Karakter',
+        //     'icon' => 'fas fa-star',
+        //     'url'  => 'admin/karakter',
+        //     'can'  => 'admin',
+        // ],
         [
             'text'    => 'Sikap Mulia',
             'icon'    => 'fas fa-award',
@@ -468,104 +468,104 @@ return [
     'header' => 'Rencana Penilaian',
     'can'    => 'guru',
     ],
-    [
-        'text' => 'Data Karakter', 
-        'url' => 'guru/data-karakter',
-        'icon' => 'fas fa-check-circle',
-        'can'  => 'guru',
-    ],
-    [
-        'text' => 'Data Sikap Mulia', 
-        'url' => 'guru/data-sikap-mulia',
-        'icon' => 'fas fa-check-circle',
-        'can'  => 'guru',
-    ],
-    [
-    'text' => 'Indikator Capaian',
-    'icon' => 'fas fa-check-circle',
-    'can'  => 'guru',
-    'submenu' => [
-        [
-            'text' => 'Beriman & Bertaqwa',
-            'icon' => 'far fa-fw fa-circle',
-            'url'  => 'guru/indikator-beriman',
-            'can'  => 'guru', 
-        ],
-        [
-            'text' => 'Inklusif & Nasionalis',
-            'icon' => 'far fa-fw fa-circle',
-            'url'  => 'guru/indikator-inklusif', 
-            'can'  => 'guru',
-        ],
-        [
-            'text' => 'Berukhuwah & Peduli',
-            'icon' => 'far fa-fw fa-circle',
-            'url'  => 'guru/indikator-berukhuwah', 
-            'can'  => 'guru',
-        ],
-        [
-            'text' => 'Kepribadian Matang',
-            'icon' => 'far fa-fw fa-circle',
-            'url'  => 'guru/indikator-kepribadian', 
-            'can'  => 'guru',
-        ],
-        [
-            'text' => 'Cerdas & Kritis',
-            'icon' => 'far fa-fw fa-circle',
-            'url'  => 'guru/indikator-cerdas', 
-            'can'  => 'guru',
-        ],
-        [
-            'text' => 'Kreatif & Terampil',
-            'icon' => 'far fa-fw fa-circle',
-            'url'  => 'guru/indikator-kreatif',
-            'can'  => 'guru', 
-        ],
-    ],
-],
-    [
-    'text' => 'Materi Hafalan',
-    'icon' => 'fas fa-check-circle',
-    'can'  => 'guru',
-    'submenu' => [
-        [
-            'text' => 'Tahsin',
-            'icon' => 'far fa-fw fa-circle',
-            'url'  => 'guru/materi-tahsin',
-            'can'  => 'guru', 
-        ],
-        [
-            'text' => 'Doa Harian',
-            'icon' => 'far fa-fw fa-circle',
-            'url'  => 'guru/materi-doa-harian', 
-            'can'  => 'guru',
-        ],
-        [
-            'text' => 'Tahfidz Al-Quran',
-            'icon' => 'far fa-fw fa-circle',
-            'url'  => 'guru/materi-tahfidz-alquran', 
-            'can'  => 'guru',
-        ],
-        [
-            'text' => 'Hadits',
-            'icon' => 'far fa-fw fa-circle',
-            'url'  => 'guru/materi-hadits', 
-            'can'  => 'guru',
-        ],
-        [
-            'text' => 'Meniru Gerakan Wudhu',
-            'icon' => 'far fa-fw fa-circle',
-            'url'  => 'guru/materi-wudhu', 
-            'can'  => 'guru',
-        ],
-        [
-            'text' => 'Praktik Ibadah',
-            'icon' => 'far fa-fw fa-circle',
-            'url'  => 'guru/materi-praktik-ibadah', 
-            'can'  => 'guru',
-        ],
-    ],
-],
+    // [
+    //     'text' => 'Data Karakter', 
+    //     'url' => 'guru/data-karakter',
+    //     'icon' => 'fas fa-check-circle',
+    //     'can'  => 'guru',
+    // ],
+    // [
+    //     'text' => 'Data Sikap Mulia', 
+    //     'url' => 'guru/data-sikap-mulia',
+    //     'icon' => 'fas fa-check-circle',
+    //     'can'  => 'guru',
+    // ],
+//     [
+//     'text' => 'Indikator Capaian',
+//     'icon' => 'fas fa-check-circle',
+//     'can'  => 'guru',
+//     'submenu' => [
+//         [
+//             'text' => 'Beriman & Bertaqwa',
+//             'icon' => 'far fa-fw fa-circle',
+//             'url'  => 'guru/indikator-beriman',
+//             'can'  => 'guru', 
+//         ],
+//         [
+//             'text' => 'Inklusif & Nasionalis',
+//             'icon' => 'far fa-fw fa-circle',
+//             'url'  => 'guru/indikator-inklusif', 
+//             'can'  => 'guru',
+//         ],
+//         [
+//             'text' => 'Berukhuwah & Peduli',
+//             'icon' => 'far fa-fw fa-circle',
+//             'url'  => 'guru/indikator-berukhuwah', 
+//             'can'  => 'guru',
+//         ],
+//         [
+//             'text' => 'Kepribadian Matang',
+//             'icon' => 'far fa-fw fa-circle',
+//             'url'  => 'guru/indikator-kepribadian', 
+//             'can'  => 'guru',
+//         ],
+//         [
+//             'text' => 'Cerdas & Kritis',
+//             'icon' => 'far fa-fw fa-circle',
+//             'url'  => 'guru/indikator-cerdas', 
+//             'can'  => 'guru',
+//         ],
+//         [
+//             'text' => 'Kreatif & Terampil',
+//             'icon' => 'far fa-fw fa-circle',
+//             'url'  => 'guru/indikator-kreatif',
+//             'can'  => 'guru', 
+//         ],
+//     ],
+// ],
+//     [
+//     'text' => 'Materi Hafalan',
+//     'icon' => 'fas fa-check-circle',
+//     'can'  => 'guru',
+//     'submenu' => [
+//         [
+//             'text' => 'Tahsin',
+//             'icon' => 'far fa-fw fa-circle',
+//             'url'  => 'guru/materi-tahsin',
+//             'can'  => 'guru', 
+//         ],
+//         [
+//             'text' => 'Doa Harian',
+//             'icon' => 'far fa-fw fa-circle',
+//             'url'  => 'guru/materi-doa-harian', 
+//             'can'  => 'guru',
+//         ],
+//         [
+//             'text' => 'Tahfidz Al-Quran',
+//             'icon' => 'far fa-fw fa-circle',
+//             'url'  => 'guru/materi-tahfidz-alquran', 
+//             'can'  => 'guru',
+//         ],
+//         [
+//             'text' => 'Hadits',
+//             'icon' => 'far fa-fw fa-circle',
+//             'url'  => 'guru/materi-hadits', 
+//             'can'  => 'guru',
+//         ],
+//         [
+//             'text' => 'Meniru Gerakan Wudhu',
+//             'icon' => 'far fa-fw fa-circle',
+//             'url'  => 'guru/materi-wudhu', 
+//             'can'  => 'guru',
+//         ],
+//         [
+//             'text' => 'Praktik Ibadah',
+//             'icon' => 'far fa-fw fa-circle',
+//             'url'  => 'guru/materi-praktik-ibadah', 
+//             'can'  => 'guru',
+//         ],
+//     ],
+// ],
 
     [
     'header' => 'Penilaian',
@@ -700,12 +700,12 @@ return [
         ],
     ],
 ],
-    [
-        'text' => 'Nilai Karakter', 
-        'url'  => 'guru/nilai-karakter',
-        'icon' => 'fas fa-star',
-        'can'  => 'guru',
-    ],
+    // [
+    //     'text' => 'Nilai Karakter', 
+    //     'url'  => 'guru/nilai-karakter',
+    //     'icon' => 'fas fa-star',
+    //     'can'  => 'guru',
+    // ],
     [
         'text' => 'Nilai Sikap', 
         'url'  => 'guru/nilai-sikap',
@@ -725,13 +725,13 @@ return [
         'url'  => 'guru/catatan', 
         'can'  => 'guru',
     ],  
-    [
-        'text' => 'Catatan Sikap',
-        'icon' => 'fas fa-fw fa-sticky-note',
-        'url'  => 'guru/catatan-sikap', 
-        'can'  => 'guru',
-    ],  
-],
+    // [
+    //     'text' => 'Catatan Sikap',
+    //     'icon' => 'fas fa-fw fa-sticky-note',
+    //     'url'  => 'guru/catatan-sikap', 
+    //     'can'  => 'guru',
+    // ],  
+  ],
     
     
 
