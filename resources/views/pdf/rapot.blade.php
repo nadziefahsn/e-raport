@@ -289,7 +289,12 @@
             <strong>PRIMA INSANI</strong>
             <br><br><br><br><br>
             <span class="ttd-nama">{{ $tahunAjaranAktif->kepala_sekolah ?? '-' }}</span><br>
-            <span class="ttd-nuptk">NUPTK.{{ $tahunAjaranAktif->nuptk ?? '-' }}</span>
+            <span class="ttd-nuptk">
+                @if(!empty($tahunAjaranAktif->nuptk))
+                        NUPTK. {{ $tahunAjaranAktif->nuptk }}
+                @else
+                    NIPY. {{ $tahunAjaranAktif->nipy ?? '-' }}
+                @endif</span>
         </td>
     </tr>
 </table>
@@ -413,7 +418,13 @@
             <div style="font-weight: bold; text-decoration: underline;">
                 {{ $tahunAjaranAktif->kepala_sekolah ?? '-' }}
             </div>
-            <div>NUPTK. {{ $tahunAjaranAktif->nuptk ?? '-' }}</div>
+            <div>
+                @if(!empty($tahunAjaranAktif->nuptk))
+                        NUPTK. {{ $tahunAjaranAktif->nuptk }}
+                @else
+                    NIPY. {{ $tahunAjaranAktif->nipy ?? '-' }}
+                @endif
+            </div>
         </td>
     </tr>
 </table>
@@ -907,7 +918,11 @@
                             {{ $anggotaKelas->kelas->waliKelas->nama_guru ?? '-' }}
                         </div>
                         <div style="margin-top: 2px;">
-                            NUPTK. {{ $anggotaKelas->kelas->waliKelas->nip ?? '-' }}
+                            @if(!empty($anggotaKelas->kelas->waliKelas->nuptk))
+                                NUPTK. {{ $anggotaKelas->kelas->waliKelas->nuptk }}
+                            @else
+                                NIPY. {{ $anggotaKelas->kelas->waliKelas->nip ?? '-' }}
+                            @endif
                         </div>
                     </div>
                 </td>
@@ -940,7 +955,13 @@
                 <div style="font-weight: bold; text-decoration: underline;">
                     {{ $tahunAjaranAktif->kepala_sekolah ?? '-' }}
                 </div>
-                <div>NUPTK. {{ $tahunAjaranAktif->nuptk ?? '-' }}</div>
+                <div>
+                    @if(!empty($tahunAjaranAktif->nuptk))
+                        NUPTK. {{ $tahunAjaranAktif->nuptk }}
+                    @else
+                        NIPY. {{ $tahunAjaranAktif->nipy ?? '-' }}
+                    @endif
+                </div>
             </td>
         </tr>
     </table>
