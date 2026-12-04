@@ -464,10 +464,10 @@ return [
         ],
     ],
 ],
-    [
-    'header' => 'Rencana Penilaian',
-    'can'    => 'guru',
-    ],
+    // [
+    // 'header' => 'Rencana Penilaian',
+    // 'can'    => 'guru',
+    // ],
     // [
     //     'text' => 'Data Karakter', 
     //     'url' => 'guru/data-karakter',

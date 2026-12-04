@@ -76,7 +76,7 @@
                                         name="kesehatan_mata[]" 
                                         value="{{ old('kesehatan_mata.'.$index, $item->kesehatanMata->kesehatan_mata ?? '') }}" 
                                         class="form-control" 
-                                        placeholder="Ketik kondisi mata">
+                                        placeholder="">
                                 </td>
                             </tr>    
                             @empty
