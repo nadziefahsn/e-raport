@@ -81,6 +81,8 @@ class KondisiTubuhController extends Controller
         $anggotaIds  = $data['anggota_kelas_id'];
         $beratBadan  = $data['berat_badan'];
         $tinggiBadan = $data['tinggi_badan'];
+        $lila        = $data['lila'];
+        $lika        = $data['lika'];
 
         foreach ($anggotaIds as $index => $anggotaId) {
             KondisiTubuh::updateOrCreate(
@@ -91,6 +93,8 @@ class KondisiTubuhController extends Controller
                 [
                     'berat_badan'  => $beratBadan[$index] ?? null,
                     'tinggi_badan' => $tinggiBadan[$index] ?? null,
+                    'lila'         => $lila[$index] ?? null,
+                    'lika'         => $lika[$index] ?? null,
                 ]
             );
         }

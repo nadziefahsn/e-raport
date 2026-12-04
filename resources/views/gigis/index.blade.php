@@ -50,12 +50,11 @@
                             <tr>
                                 <th style="width:5%;">No</th>
                                 <th>Nama Siswa</th>
-                                <th style="width:15%;">Kondisi Gigi</th>
-                                <th style="width:20%;">Keterangan</th>
+                                <th style="width:30%;">Kondisi Gigi</th>
                             </tr>
                         </thead>
                         <tbody>
-                        @forelse($kesehatanGigis as $item)
+                        @forelse($kesehatanGigis as $index => $item)
                             <tr>
                                 <td class="text-center">{{ $loop->iteration }}</td>
                                 <td>{{ $item->siswa->nama_siswa ?? '-' }}</td>
@@ -63,20 +62,16 @@
                                 <input type="hidden" name="anggota_kelas_id[]" value="{{ $item->id }}">
 
                                 <td>
-                                    <select name="kesehatan_gigi[]" class="form-control">
-                                        <option value="" {{ !$item->kesehatanGigi ? 'selected' : '' }}></option>
-                                        <option value="Baik" {{ ($item->kesehatanGigi->kesehatan_gigi ?? '') == 'Baik' ? 'selected' : '' }}>Baik</option>
-                                        <option value="Kurang baik" {{ ($item->kesehatanGigi->kesehatan_gigi ?? '') == 'Kurang baik' ? 'selected' : '' }}>Kurang baik</option>
-                                    </select>
-                                </td>
-
-                                <td>
-                                    <input type="text" name="keterangan[]" value="{{ $item->kesehatanGigi->keterangan ?? '' }}" class="form-control">
+                                    <input type="text" 
+                                        name="kesehatan_gigi[]" 
+                                        value="{{ old('kesehatan_gigi.'.$index, $item->kesehatanGigi->kesehatan_gigi ?? '') }}" 
+                                        class="form-control" 
+                                        placeholder="">
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center py-4 text-muted">
+                                <td colspan="3" class="text-center py-4 text-muted">
                                     Data anggota kelas belum tersedia.
                                 </td>
                             </tr>

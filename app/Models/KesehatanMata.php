@@ -10,13 +10,7 @@ class KesehatanMata extends Model
 
     protected $fillable = [
         'anggota_kelas_id',
-        'ketajaman_kanan',
-        'ketajaman_kiri',
-        'buta_warna',
-        'radang_kanan',
-        'radang_kiri',
-        'juling_kanan',
-        'juling_kiri',
+        'kesehatan_mata'
     ];
 
     public function anggota_kelas_id()

@@ -15,6 +15,8 @@ class KondisiTubuh extends Model
         'tahun_ajaran_id',
         'berat_badan',
         'tinggi_badan',
+        'lila',
+        'lika',
     ];
 
     public function anggotaKelas()

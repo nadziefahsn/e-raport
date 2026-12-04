@@ -20,14 +20,8 @@ class KesehatanTelingaUpdateRequest extends FormRequest
         return [
             'anggota_kelas_id'       => 'required|array',
             'anggota_kelas_id.*'     => 'required|exists:anggota_kelas,id',
-            'pendengaran_kanan'   => 'nullable|array',
-            'pendengaran_kanan.*' => 'nullable|string',
-            'pendengaran_kiri'    => 'nullable|array',
-            'pendengaran_kiri.*'  => 'nullable|string',
-            'radang_kanan'        => 'nullable|array',
-            'radang_kanan.*'      => 'nullable|string',
-            'radang_kiri'         => 'nullable|array',
-            'radang_kiri.*'       => 'nullable|string',
+            'kesehatan_telinga'   => 'nullable|array',
+            'kesehatan_telinga.*' => 'nullable|string',
         ];
     }
 }

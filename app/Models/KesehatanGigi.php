@@ -9,7 +9,6 @@ class KesehatanGigi extends Model
     protected $fillable = [
         'anggota_kelas_id',
         'kesehatan_gigi',
-        'keterangan',
     ];
 
     public function anggotaKelas()

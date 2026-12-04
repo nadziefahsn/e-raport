@@ -780,171 +780,57 @@
     </tbody>
 </table>
 
-<p style="font-weight: bold; margin-top: 10px; margin-bottom: 3px; text-align: left;">II. MATA</p>
+<p style="font-weight: bold; margin-top: 10px; margin-bottom: 3px; text-align: left;">II. KONDISI TUBUH</p>
 <table border="1" cellspacing="0" cellpadding="2" style="width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center;">
     <thead>
         <tr style="font-weight: bold;">
             <th style="width: 6%;">NO.</th>
-            <th style="width: 54%;">KEADAAN</th>
-            <th style="width: 40%;">KETERANGAN</th>
+            <th style="width: 40%;">KONDISI</th>
+            <th style="width: 50%;">KETERANGAN</th>
         </tr>
     </thead>
     <tbody>
         <tr>
-            <td rowspan="2" style="vertical-align: middle;">1</td>
-            <td style="text-align: left; padding-left: 8px;">
-                <div style="display: flex; align-items: center;">
-                    <span>Ketajaman penglihatan :</span>
-                    <span style="margin-left: 10px;">a. Kanan</span>
-                </div>
-            </td>
-            <td>{{ $anggotaKelas?->kesehatanMata?->ketajaman_kanan ?? '-' }}</td>
-        </tr>
-        <tr>
-            <td style="text-align: left; padding-left: 8px;">
-                <div style="display: flex; align-items: center;">
-                    <span style="visibility: hidden;">Ketajaman penglihatan :</span>
-                    <span style="margin-left: 10px;">b. Kiri</span>
-                </div>
-            </td>
-            <td>{{ $anggotaKelas?->kesehatanMata?->ketajaman_kiri ?? '-' }}</td>
+            <td>1</td>
+            <td style="text-align: left; padding-left: 8px;">Mata</td>
+            <td>{{ $anggotaKelas?->kesehatanMata?->kesehatan_mata ?? '-' }}</td>
         </tr>
         <tr>
             <td>2</td>
-            <td style="text-align: left; padding-left: 8px;">Buta warna</td>
-            <td>{{ $anggotaKelas?->kesehatanMata?->buta_warna ?? '-' }}</td>
+            <td style="text-align: left; padding-left: 8px;">Telinga</td>
+            <td>{{ $anggotaKelas?->kesehatanTelinga?->kesehatan_telinga ?? '-' }}</td>
         </tr>
         <tr>
-            <td rowspan="2" style="vertical-align: middle;">3</td>
-            <td style="text-align: left; padding-left: 8px;">
-                <div style="display: flex; align-items: center;">
-                    <span>Radang :</span>
-                    <span style="margin-left: 10px;">a. Kanan</span>
-                </div>
-            </td>
-            <td>{{ $anggotaKelas?->kesehatanMata?->radang_kanan ?? '-' }}</td>
+            <td>3</td>
+            <td style="text-align: left; padding-left: 8px;">Gigi</td>
+            <td>{{ $anggotaKelas?->kesehatanGigi?->kesehatan_gigi ?? '-' }}</td>
         </tr>
         <tr>
-            <td style="text-align: left; padding-left: 8px;">
-                <div style="display: flex; align-items: center;">
-                    <span style="visibility: hidden;">Radang :</span>
-                    <span style="margin-left: 10px;">b. Kiri</span>
-                </div>
-            </td>
-            <td>{{ $anggotaKelas?->kesehatanMata?->radang_kiri ?? '-' }}</td>
+            <td>4</td>
+            <td style="text-align: left; padding-left: 8px;">Mulut</td>
+            <td>{{ $anggotaKelas?->kesehatanMulut?->kesehatan_mulut ?? '-' }}</td>
         </tr>
         <tr>
-            <td rowspan="2" style="vertical-align: middle;">4</td>
-            <td style="text-align: left; padding-left: 8px;">
-                <div style="display: flex; align-items: center;">
-                    <span>Juling :</span>
-                    <span style="margin-left: 10px;">a. Kanan</span>
-                </div>
-            </td>
-            <td>{{ $anggotaKelas?->kesehatanMata?->juling_kanan ?? '-' }}</td>
+            <td>5</td>
+            <td style="text-align: left; padding-left: 8px;">Berat Badan</td>
+            <td>{{ $anggotaKelas?->kondisiTubuh?->berat_badan ?? '-' }} Kg</td>
         </tr>
         <tr>
-            <td style="text-align: left; padding-left: 8px;">
-                <div style="display: flex; align-items: center;">
-                    <span style="visibility: hidden;">Juling :</span>
-                    <span style="margin-left: 10px;">b. Kiri</span>
-                </div>
-            </td>
-            <td>{{ $anggotaKelas?->kesehatanMata?->juling_kiri ?? '-' }}</td>
+            <td>6</td>
+            <td style="text-align: left; padding-left: 8px;">Tinggi Badan</td>
+            <td>{{ $anggotaKelas?->kondisiTubuh?->tinggi_badan ?? '-' }} Cm</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td style="text-align: left; padding-left: 8px;">LILA</td>
+            <td>{{ $anggotaKelas?->kondisiTubuh?->lila ?? '-' }} Cm</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td style="text-align: left; padding-left: 8px;">LIKA</td>
+            <td>{{ $anggotaKelas?->kondisiTubuh?->lika ?? '-' }} Cm</td>
         </tr>
     </tbody>
-</table>
-
-<p style="font-weight: bold; margin-top: 10px; margin-bottom: 3px; text-align: left;">III. TELINGA</p>
-<table border="1" cellspacing="0" cellpadding="2" style="width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center;">
-    <thead>
-        <tr style="font-weight: bold;">
-            <th style="width: 6%;">NO.</th>
-            <th style="width: 54%;">KEADAAN</th>
-            <th style="width: 40%;">KETERANGAN</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td rowspan="2" style="vertical-align: middle;">1</td>
-            <td style="text-align: left; padding-left: 8px;">
-                <div style="display: flex; align-items: center;">
-                    <span>Ketajaman pendengaran :</span>
-                    <span style="margin-left: 10px;">a. Kanan</span>
-                </div>
-            </td>
-            <td>{{ $anggotaKelas?->kesehatanTelinga?->pendengaran_kanan ?? '-' }}</td>
-        </tr>
-        <tr>
-            <td style="text-align: left; padding-left: 8px;">
-                <div style="display: flex; align-items: center;">
-                    <span style="visibility: hidden;">Ketajaman pendengaran :</span>
-                    <span style="margin-left: 10px;">b. Kiri</span>
-                </div>
-            </td>
-            <td>{{ $anggotaKelas?->kesehatanTelinga?->pendengaran_kiri ?? '-' }}</td>
-        </tr>
-        <tr>
-            <td rowspan="2" style="vertical-align: middle;">2</td>
-            <td style="text-align: left; padding-left: 8px;">
-                <div style="display: flex; align-items: center;">
-                    <span>Radang :</span>
-                    <span style="margin-left: 10px;">a. Kanan</span>
-                </div>
-            </td>
-            <td>{{ $anggotaKelas?->kesehatanTelinga?->radang_kanan ?? '-' }}</td>
-        </tr>
-        <tr>
-            <td style="text-align: left; padding-left: 8px;">
-                <div style="display: flex; align-items: center;">
-                    <span style="visibility: hidden;">Radang :</span>
-                    <span style="margin-left: 10px;">b. Kiri</span>
-                </div>
-            </td>
-            <td>{{ $anggotaKelas?->kesehatanTelinga?->radang_kiri ?? '-' }}</td>
-        </tr>
-    </tbody>
-</table>
-
-<p style="font-weight: bold; margin-top: 10px; margin-bottom: 3px; text-align: left;">IV. GIGI DAN MULUT</p>
-<table border="1" cellspacing="0" cellpadding="2" style="width: 100%; border-collapse: collapse; table-layout: fixed;">
-    <thead>
-        <tr style="font-weight: bold; text-align: center;">
-            <th style="width: 6%;">NO.</th>
-            <th style="width: 34%;">KEADAAN</th>
-            <th style="width: 15%;">BAIK</th>
-            <th style="width: 18%;">KURANG BAIK</th>
-            <th style="width: 27%;">KETERANGAN</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td style="text-align: center;">1</td>
-            <td style="padding-left: 8px;">Gigi</td>
-            <td style="text-align: center;">@if(strtolower($anggotaKelas?->kesehatanGigi?->kesehatan_gigi) == 'baik'){!! $centang !!}@endif</td>
-            <td style="text-align: center;">@if(strtolower($anggotaKelas?->kesehatanGigi?->kesehatan_gigi) == 'kurang baik'){!! $centang !!}@endif</td>
-            <td style="text-align: center;">{{ $anggotaKelas?->kesehatanGigi?->keterangan }}</td>
-        </tr>
-        <tr>
-            <td style="text-align: center;">2</td>
-            <td style="padding-left: 8px;">Mulut</td>
-            <td style="text-align: center;">@if(strtolower($anggotaKelas?->kesehatanMulut?->kesehatan_mulut) == 'baik'){!! $centang !!}@endif</td>
-            <td style="text-align: center;">@if(strtolower($anggotaKelas?->kesehatanMulut?->kesehatan_mulut) == 'kurang baik'){!! $centang !!}@endif</td>
-            <td style="text-align: center;">{{ $anggotaKelas?->kesehatanMulut?->keterangan }}</td>
-        </tr>
-    </tbody>
-</table>
-
-<br>
-<table border="1" cellspacing="0" cellpadding="2" style="width: 100%; border-collapse: collapse;">
-    <tr>
-        <td style="width: 40%; padding-left: 8px; font-weight: bold;">BERAT BADAN</td>
-        <td style="width: 60%; padding-left: 8px;">{{ $anggotaKelas?->kondisiTubuh?->berat_badan ?? '-' }} Kg</td>
-    </tr>
-    <tr>
-        <td style="padding-left: 8px; font-weight: bold;">TINGGI BADAN</td>
-        <td style="padding-left: 8px;">{{ $anggotaKelas?->kondisiTubuh?->tinggi_badan ?? '-' }} Cm</td>
-    </tr>
 </table>
 
 <div class="page-break"></div>

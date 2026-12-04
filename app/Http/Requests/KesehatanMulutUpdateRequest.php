@@ -19,9 +19,7 @@ class KesehatanMulutUpdateRequest extends FormRequest
             'anggota_kelas_id' => 'required|array',
             'anggota_kelas_id.*' => 'required|exists:anggota_kelas,id',
             'kesehatan_mulut' => 'nullable|array',
-            'kesehatan_mulut.*' => 'nullable|in:Baik,Kurang baik',
-            'keterangan' => 'nullable|array',
-            'keterangan.*' => 'nullable|string',
+            'kesehatan_mulut.*' => 'nullable|string',
         ];
     }
 }

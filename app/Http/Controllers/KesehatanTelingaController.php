@@ -81,10 +81,7 @@ class KesehatanTelingaController extends Controller
             KesehatanTelinga::updateOrCreate(
                 ['anggota_kelas_id' => $anggotaId],
                 [
-                    'pendengaran_kanan' => $validated['pendengaran_kanan'][$index] ?? null,
-                    'pendengaran_kiri'  => $validated['pendengaran_kiri'][$index] ?? null,
-                    'radang_kanan'      => $validated['radang_kanan'][$index] ?? null,
-                    'radang_kiri'       => $validated['radang_kiri'][$index] ?? null,
+                    'kesehatan_telinga' => $validated['kesehatan_telinga'][$index] ?? null,
                 ]
             );
         }

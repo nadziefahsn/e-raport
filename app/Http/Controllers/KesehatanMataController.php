@@ -86,13 +86,7 @@ class KesehatanMataController extends Controller
                     'anggota_kelas_id' => $anggota_id,
                 ], 
                 [
-                    'ketajaman_kanan' => $validated['ketajaman_kanan'][$index] ?? null,
-                    'ketajaman_kiri'  => $validated['ketajaman_kiri'][$index] ?? null,
-                    'buta_warna'      => $validated['buta_warna'][$index] ?? null,
-                    'radang_kanan'    => $validated['radang_kanan'][$index] ?? null,
-                    'radang_kiri'     => $validated['radang_kiri'][$index] ?? null, 
-                    'juling_kanan'    => $validated['juling_kanan'][$index] ?? null,
-                    'juling_kiri'     => $validated['juling_kiri'][$index] ?? null,
+                    'kesehatan_mata' => $validated['kesehatan_mata'][$index] ?? null,
                 ]
             );
         }

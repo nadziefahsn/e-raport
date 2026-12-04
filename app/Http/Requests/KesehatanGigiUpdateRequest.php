@@ -19,9 +19,7 @@ class KesehatanGigiUpdateRequest extends FormRequest
             'anggota_kelas_id' => 'required|array',
             'anggota_kelas_id.*' => 'required|exists:anggota_kelas,id',
             'kesehatan_gigi' => 'nullable|array',
-            'kesehatan_gigi.*' => 'nullable|in:Baik,Kurang baik',
-            'keterangan' => 'nullable|array',
-            'keterangan.*' => 'nullable|string',
+            'kesehatan_gigi.*' => 'nullable|string',
         ];
     }
 }

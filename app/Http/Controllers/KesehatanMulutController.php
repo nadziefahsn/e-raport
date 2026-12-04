@@ -81,7 +81,6 @@ class KesehatanMulutController extends Controller
                 ['anggota_kelas_id' => $anggotaId],
                 [
                     'kesehatan_mulut' => $validated['kesehatan_mulut'][$index],
-                    'keterangan' => $validated['keterangan'][$index] ?? null,
                 ]
             );
         }

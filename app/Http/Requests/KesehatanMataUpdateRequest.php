@@ -19,20 +19,9 @@ class KesehatanMataUpdateRequest extends FormRequest
         return [
             'anggota_kelas_id'   => 'required|array',
             'anggota_kelas_id.*' => 'required|exists:anggota_kelas,id',
-            'ketajaman_kanan'    => 'nullable|array',
-            'ketajaman_kanan.*'  => 'nullable|in:Baik,Kurang baik',
-            'ketajaman_kiri'     => 'nullable|array',
-            'ketajaman_kiri.*'   => 'nullable|in:Baik,Kurang baik',
-            'buta_warna'         => 'nullable|array',
-            'buta_warna.*'       => 'nullable|in:Baik,Kurang baik',
-            'radang_kanan'       => 'nullable|array',
-            'radang_kanan.*'     => 'nullable|in:Baik,Kurang baik',
-            'radang_kiri'        => 'nullable|array', 
-            'radang_kiri.*'      => 'nullable|in:Baik,Kurang baik', 
-            'juling_kanan'       => 'nullable|array',
-            'juling_kanan.*'     => 'nullable|in:Baik,Kurang baik',
-            'juling_kiri'        => 'nullable|array',
-            'juling_kiri.*'      => 'nullable|in:Baik,Kurang baik',
+            'kesehatan_mata'    => 'nullable|array',
+            'kesehatan_mata.*'  => 'nullable|string',
+            
         ];
     }
 }

@@ -61,6 +61,8 @@
                                 <th>Nama Siswa</th>
                                 <th style="width: 20%;">Berat Badan</th>
                                 <th style="width: 20%;">Tinggi Badan</th>
+                                <th style="width: 20%;">LILA</th>
+                                <th style="width: 20%;">LIKA</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -90,6 +92,30 @@
                                             step="0.1" 
                                             name="tinggi_badan[]" 
                                             value="{{ old('tinggi_badan.'.$index, $item->kondisiTubuh->tinggi_badan ?? '') }}" 
+                                            class="form-control text-center" 
+                                            placeholder="...">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">cm</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" 
+                                            name="lila[]" 
+                                            value="{{ old('lila.'.$index, $item->kondisiTubuh->lila ?? '') }}" 
+                                            class="form-control text-center" 
+                                            placeholder="...">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">cm</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" 
+                                            name="lika[]" 
+                                            value="{{ old('lika.'.$index, $item->kondisiTubuh->lika ?? '') }}" 
                                             class="form-control text-center" 
                                             placeholder="...">
                                         <div class="input-group-append">
