@@ -110,12 +110,7 @@ class PdfController extends Controller
         $narasiCapaian = [];
         $narasiService = new NarasiRaportService();
         $abjad = range('A', 'Z');
-
-        $grupElemen = [
-            'Nilai Agama dan Budi Pekerti'   => collect(),
-            'Jati Diri'                      => collect(),
-            'Dasar-dasar Literasi dan STEM' => collect(),
-        ];
+        $indikatorSkl = collect();
 
         foreach ($capaianPerkembangan as $index => $kategori) {
             $prefix = isset($abjad[$index]) ? $abjad[$index] . '. ' : '';
@@ -155,26 +150,14 @@ class PdfController extends Controller
                 ];
             }
 
-            if (
-                str_contains($judulLower, 'beriman') ||
-                str_contains($judulLower, 'bertaqwa') ||
-                str_contains($judulLower, 'berakhlak')
-            ) {
-                $grupElemen['Nilai Agama dan Budi Pekerti'] = $grupElemen['Nilai Agama dan Budi Pekerti']->merge($kategori->indikators);
-            }
-            elseif (
-                str_contains($judulLower, 'inklusif') ||
-                str_contains($judulLower, 'berbudaya') ||
-                str_contains($judulLower, 'nasionalis') ||
-                str_contains($judulLower, 'berukhuwah') ||
-                str_contains($judulLower, 'peduli') ||
-                str_contains($judulLower, 'kepribadian') ||
-                str_contains($judulLower, 'matang')
-            ) {
-                $grupElemen['Jati Diri'] = $grupElemen['Jati Diri']->merge($kategori->indikators);
-            }
-            else {
-                $grupElemen['Dasar-dasar Literasi dan STEM'] = $grupElemen['Dasar-dasar Literasi dan STEM']->merge($kategori->indikators);
+            if (str_contains($judulLower, 'skl')) {
+                $indikatorSkl = $indikatorSkl->merge($kategori->indikators);
+            } else {
+                foreach ($kategori->indikators as $indikator) {
+                    if (preg_match('/^SKL[-.]/', strtoupper(trim((string) ($indikator->kode ?? ''))))) {
+                        $indikatorSkl->push($indikator);
+                    }
+                }
             }
         }
 
@@ -188,21 +171,20 @@ class PdfController extends Controller
             'Dasar-dasar Literasi dan STEM' => 'literasi_stem',
         ];
 
-        foreach ($grupElemen as $judulElemen => $kumpulanIndikator) {
-            $kolom = $mapKolomDb[$judulElemen] ?? null;
+        $narasiOtomatisSkl = $narasiService->buatNarasiSkl(
+            $indikatorSkl,
+            $anggotaKelas->hasilCapaian,
+            (string) $semesterAktif
+        );
 
-            if ($kolom && !empty(trim((string) ($narasiTersimpan->$kolom ?? '')))) {
+        foreach ($mapKolomDb as $judulElemen => $kolom) {
+            if (!empty(trim((string) ($narasiTersimpan->$kolom ?? '')))) {
                 $paragraf = array_filter(explode("\n", trim($narasiTersimpan->$kolom)));
                 $narasiCapaian[$judulElemen] = collect($paragraf)
                     ->map(fn($p) => '<p style="text-align: justify; text-indent: 25px; margin: 0 0 8px 0; line-height: 1.55;">' . e(trim($p)) . '</p>')
                     ->implode('');
             } else {
-                $narasiCapaian[$judulElemen] = $narasiService->buatNarasiPerKategori(
-                    $judulElemen,
-                    $kumpulanIndikator,
-                    $anggotaKelas->hasilCapaian,
-                    (string) $semesterAktif
-                );
+                $narasiCapaian[$judulElemen] = $narasiOtomatisSkl[$judulElemen] ?? '';
             }
         }
 

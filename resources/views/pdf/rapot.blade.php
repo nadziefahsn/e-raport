@@ -283,7 +283,7 @@
             </div>
         </td>
         <td width="55%" class="ttd-box-bio">
-            Garut, {{ $tglTtd }}<br>
+            Garut, 16 Juli 2026<br>
             <div>Mengetahui,</div>
             Kepala Taman Kanak–kanak Islam Plus<br>
             <strong>PRIMA INSANI</strong>
@@ -373,6 +373,16 @@
     </div>
 @endforeach
 
+{{-- ===================== NARASI CATATAN 20 SIKAP MULIA ===================== --}}
+<div style="margin-top: 15px; margin-bottom: 15px;">
+    <div style="font-weight: bold; font-size: 12pt; margin-bottom: 6px; page-break-after: avoid;">
+        Catatan 20 Sikap Mulia
+    </div>
+    <div style="font-size: 11pt;">
+        {!! $narasiSikapMulia !!}
+    </div>
+</div>
+
 <div class="invoice-box">
     <table style="width: 100%; border-collapse: collapse; border: 1px solid black;">
         <tr>
@@ -445,6 +455,11 @@
 
 <br>
 @foreach($daftarCapaian as $capaian)
+    {{-- Sembunyikan bagian SKL agar tidak ikut tercetak di PDF --}}
+    @if(stripos($capaian['judul_utama'] ?? '', 'skl') !== false)
+        @continue
+    @endif
+
     <div class="kategori-title" style="font-weight: bold; margin-top: 12px; margin-bottom: 5px; page-break-after: avoid;">
         {{ $capaian['judul_utama'] }}
     </div>
@@ -1044,133 +1059,6 @@
         </tr>
     </table>
 </div>
-
-<div class="page-break"></div>
-
-                {{-- ===================== NARASI CATATAN 20 SIKAP MULIA ===================== --}}
-            <div style="text-align: center; margin-bottom: 18px;">
-                <h3 style="font-size: 14pt; font-weight: bold; margin: 0; color: #000;">
-                    Catatan 20 Sikap Mulia
-                </h3>
-            </div>
-
-            <div style="font-size: 11.5pt; color: #000; margin-bottom: 22px;">
-                {!! $narasiSikapMulia !!}
-            </div>
-
-
-            <div class="invoice-box">
-                    <table style="width: 100%; border-collapse: collapse; border: 1px solid black;">
-                        <tr>
-                            <td style="width: 60%; border: 1px solid black; padding: 8px; vertical-align: top;">
-                                <div style="text-align: center; font-weight: bold; margin-bottom: 8px;">Catatan Guru</div>
-                                <div style="text-align: justify; line-height: 1.4; font-size: 11pt;">
-                                    {{ $anggotaKelas->catatanSikap->catatan_sikap ?? '-' }}
-                                </div>
-                            </td>
-                            <td style="width: 40%; border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">
-                                <div style="font-weight: bold; margin-bottom: 70px;">Tanda tangan Guru</div>
-                                <div style="display: inline-block; text-align: center;">
-                                    <div style="font-weight: bold; border-bottom: 1px solid black; padding-bottom: 1px; display: inline-block;">
-                                        {{ $anggotaKelas->kelas->waliKelas->nama_guru ?? '-' }}
-                                    </div>
-                                    <div style="margin-top: 2px;">
-                                        NUPTK. {{ $anggotaKelas->kelas->waliKelas->nip ?? '-' }}
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
-                                <div style="text-align: center; font-weight: bold; margin-bottom: 8px;">Komentar Orang Tua</div>
-                                <div style="border-bottom: 1px solid #aaa; margin-bottom: 12px; height: 12px;"></div>
-                                <div style="border-bottom: 1px solid #aaa; margin-bottom: 12px; height: 12px;"></div>
-                                <div style="border-bottom: 1px solid #aaa; margin-bottom: 12px; height: 12px;"></div>
-                                <div style="border-bottom: 1px solid #aaa; margin-bottom: 12px; height: 12px;"></div>
-                                <div style="border-bottom: 1px solid #aaa; margin-bottom: 5px; height: 12px;"></div>
-                            </td>
-                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: top;">
-                                <div style="font-weight: bold; margin-bottom: 90px;">Tanda tangan Orang Tua</div>
-                                <div>...................................................</div>
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-
-                <table style="width: 100%; margin-top: 25px; border-collapse: collapse;">
-                    <tr>
-                        <td style="width: 55%;"></td>
-                        <td style="width: 45%; text-align: center; vertical-align: top;">
-                            Garut, {{ $tglTtd }}
-                            <div>Mengetahui,</div>
-                            <div>Kepala Taman Kanak-Kanak Islam Plus</div>
-                            <div style="font-weight: bold; margin-bottom: 60px;">PRIMA INSANI</div>
-                            <div style="font-weight: bold; text-decoration: underline;">
-                                {{ $tahunAjaranAktif->kepala_sekolah ?? '-' }}
-                            </div>
-                            <div>NUPTK. {{ $tahunAjaranAktif->nuptk ?? '-' }}</div>
-                        </td>
-                    </tr>
-                </table>
-
-                <div class="page-break"></div>
-
-                                    {{-- ===================== CATATAN 20 SIKAP MULIA ===================== --}}
-                    <div style="text-align: center; margin-bottom: 12px;">
-                        <h3 style="font-size: 14pt; font-weight: bold; margin: 0; color: #000;">
-                            Catatan 20 Sikap Mulia
-                        </h3>
-                    </div>
-
-                    <table class="table-rapot" style="font-size: 11pt; color: #000;">
-                        <thead>
-                            <tr style="font-weight: bold; text-align: center;">
-                                <th style="width: 6%; padding: 6px 4px;">No</th>
-                                <th style="width: 21%; padding: 6px;">Sikap Mulia</th>
-                                <th style="width: 63%; padding: 6px;">Indikator Perilaku yang Diamati</th>
-                                <th style="width: 10%; padding: 6px;">Ceklis</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse($sikapMulias as $sikapMulia)
-                                @php
-                                    $itemSikap = $anggotaKelas?->nilaiSikapMulia?->first(function($ns) use ($sikapMulia) {
-                                        return $ns->sikap_mulia_id == $sikapMulia->id;
-                                    });
-                                    $isChecked = $itemSikap && (bool) $itemSikap->nilai;
-
-                                    $namaSikap = $sikapMulia->sikap->nama_sikap
-                                        ?? $sikapMulia->sikap->sikap
-                                        ?? $sikapMulia->sikap_id
-                                        ?? '-';
-                                @endphp
-                                <tr>
-                                    <td style="vertical-align: top; padding: 5px 4px;">
-                                        {{ $loop->iteration }}
-                                    </td>
-                                    <td class="col-left" style="vertical-align: top;">
-                                        {{ $namaSikap }}
-                                    </td>
-                                    <td class="col-justify" style="vertical-align: top;">
-                                        {{ $sikapMulia->indikator_sikap }}
-                                    </td>
-                                    <td style="vertical-align: top; padding: 4px 6px;">
-                                        <span style="font-family: 'DejaVu Sans', sans-serif; font-size: 13pt; line-height: 1;">
-                                            {!! $isChecked ? '&#9745;' : '&#9744;' !!}
-                                        </span>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="4" style="text-align: center; color: #777; font-style: italic; padding: 8px;">
-                                        Belum ada data sikap mulia
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-            </div>
-        </div>
 
 </body>
 </html>

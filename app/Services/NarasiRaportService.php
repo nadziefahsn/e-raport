@@ -84,6 +84,95 @@ class NarasiRaportService
             $kalimat[] = $polaBb[$i % count($polaBb)];
         }
 
+        return $this->susunParagrafHtml($kalimat);
+    }
+
+    /**
+     * Generate narasi khusus indikator SKL (kode SKL-AG, SKL-JD, SKL-ST)
+     * yang dibagi menjadi 3 elemen dengan penilaian T (Tampak) dan TT (Tidak Tampak).
+     */
+    public function buatNarasiSkl($indikators, $hasilCapaian, string $semester = '1'): array
+    {
+        $kelompok = [
+            'Nilai Agama dan Budi Pekerti' => ['T' => [], 'TT' => []],
+            'Jati Diri' => ['T' => [], 'TT' => []],
+            'Dasar-dasar Literasi dan STEM' => ['T' => [], 'TT' => []],
+        ];
+
+        foreach ($indikators as $indikator) {
+            $kode = strtoupper(trim($indikator->kode ?? ''));
+            if (!preg_match('/^SKL[-.]/', $kode)) {
+                continue;
+            }
+
+            $item = $hasilCapaian?->first(function ($h) use ($indikator) {
+                return $h->indikator_id == $indikator->id;
+            });
+
+            $nilai = $item ? strtoupper(trim($item->nilai)) : null;
+            $teks  = $this->rapikanTeksIndikator($indikator->nama_indikator ?? '');
+
+            if (!in_array($nilai, ['T', 'TT']) || $teks === '') {
+                continue;
+            }
+
+            if (preg_match('/^SKL[-.]AG/', $kode)) {
+                $kelompok['Nilai Agama dan Budi Pekerti'][$nilai][] = $teks;
+            } elseif (preg_match('/^SKL[-.]JD/', $kode)) {
+                $kelompok['Jati Diri'][$nilai][] = $teks;
+            } elseif (preg_match('/^SKL[-.]ST/', $kode)) {
+                $kelompok['Dasar-dasar Literasi dan STEM'][$nilai][] = $teks;
+            }
+        }
+
+        $hasilNarasi = [];
+
+        foreach ($kelompok as $judulElemen => $dataNilai) {
+            $t  = $dataNilai['T'];
+            $tt = $dataNilai['TT'];
+            $namaElemenLower = mb_strtolower($judulElemen);
+
+            if (empty($t) && empty($tt)) {
+                $hasilNarasi[$judulElemen] = '<p style="text-align: justify; text-indent: 25px; margin: 0; line-height: 1.55;">Alhamdulillah, pada semester ' . $semester . ' ini Ananda mengikuti kegiatan pembelajaran pada elemen ' . $namaElemenLower . ' dengan baik sesuai tahapan perkembangannya.</p>';
+                continue;
+            }
+
+            $kalimat = [];
+
+            if (!empty($t)) {
+                $itemPertama = array_shift($t);
+                $kalimat[] = "Alhamdulillah, pada semester {$semester} ini capaian Ananda sudah tampak dalam {$itemPertama}.";
+            } else {
+                $itemPertama = array_shift($tt);
+                $kalimat[] = "Alhamdulillah, pada semester {$semester} ini Ananda mulai dibimbing dan distimulasi dalam {$itemPertama}.";
+            }
+
+            foreach ($t as $i => $item) {
+                $polaT = [
+                    "Selain itu, Ananda juga tampak mampu {$item} dengan baik.",
+                    "Dalam kegiatan sehari-hari di sekolah, Ananda sudah tampak terbiasa dalam {$item}.",
+                    "Ananda pun menunjukkan perkembangan yang positif dengan tampak mampu {$item}.",
+                ];
+                $kalimat[] = $polaT[$i % count($polaT)];
+            }
+
+            foreach ($tt as $i => $item) {
+                $polaTt = [
+                    "Sementara itu, Ananda masih perlu bimbingan dan stimulasi lebih lanjut dalam {$item}.",
+                    "Melalui pendampingan guru dan orang tua, Ananda terus berlatih dalam {$item}.",
+                    "Pada beberapa kegiatan, Ananda masih memerlukan arahan untuk {$item}.",
+                ];
+                $kalimat[] = $polaTt[$i % count($polaTt)];
+            }
+
+            $hasilNarasi[$judulElemen] = $this->susunParagrafHtml($kalimat);
+        }
+
+        return $hasilNarasi;
+    }
+
+    private function susunParagrafHtml(array $kalimat): string
+    {
         $totalKalimat = count($kalimat);
         if ($totalKalimat <= 4) {
             $chunks = [$kalimat];

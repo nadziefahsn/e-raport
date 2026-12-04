@@ -84,35 +84,27 @@ class NarasiController extends Controller
               ->when($tahunAjaranId, fn ($query) => $query->where('tahun_ajaran_id', $tahunAjaranId));
         }])->get();
 
-        $grupElemen = [
-            'nilai_agama'    => collect(),
-            'jati_diri'      => collect(),
-            'literasi_stem' => collect(),
-        ];
+        $indikatorSkl = collect();
 
         foreach ($capaianPerkembangan as $kategori) {
             $judulLower = mb_strtolower(trim($kategori->capaian_perkembangan ?? ''));
 
-            if (
-                str_contains($judulLower, 'beriman') ||
-                str_contains($judulLower, 'bertaqwa') ||
-                str_contains($judulLower, 'berakhlak')
-            ) {
-                $grupElemen['nilai_agama'] = $grupElemen['nilai_agama']->merge($kategori->indikators);
-            } elseif (
-                str_contains($judulLower, 'inklusif') ||
-                str_contains($judulLower, 'berbudaya') ||
-                str_contains($judulLower, 'nasionalis') ||
-                str_contains($judulLower, 'berukhuwah') ||
-                str_contains($judulLower, 'peduli') ||
-                str_contains($judulLower, 'kepribadian') ||
-                str_contains($judulLower, 'matang')
-            ) {
-                $grupElemen['jati_diri'] = $grupElemen['jati_diri']->merge($kategori->indikators);
+            if (str_contains($judulLower, 'skl')) {
+                $indikatorSkl = $indikatorSkl->merge($kategori->indikators);
             } else {
-                $grupElemen['literasi_stem'] = $grupElemen['literasi_stem']->merge($kategori->indikators);
+                foreach ($kategori->indikators as $indikator) {
+                    if (preg_match('/^SKL[-.]/', strtoupper(trim((string) ($indikator->kode ?? ''))))) {
+                        $indikatorSkl->push($indikator);
+                    }
+                }
             }
         }
+
+        $narasiOtomatisSkl = $narasiService->buatNarasiSkl(
+            $indikatorSkl,
+            $anggotaKelas->hasilCapaian,
+            (string) $semesterAktif
+        );
 
         $sikapMulias = SikapMulia::with('sikap')
             ->when($jenjangTujuan, fn ($q) => $q->where('jenjang', $jenjangTujuan))
@@ -123,15 +115,15 @@ class NarasiController extends Controller
         $dataNarasi = [
             'nilai_agama' => !empty($tersimpan?->nilai_agama)
                 ? $tersimpan->nilai_agama
-                : $bersihkanHtml($narasiService->buatNarasiPerKategori('Nilai Agama dan Budi Pekerti', $grupElemen['nilai_agama'], $anggotaKelas->hasilCapaian, $semesterAktif)),
+                : $bersihkanHtml($narasiOtomatisSkl['Nilai Agama dan Budi Pekerti'] ?? ''),
 
             'jati_diri' => !empty($tersimpan?->jati_diri)
                 ? $tersimpan->jati_diri
-                : $bersihkanHtml($narasiService->buatNarasiPerKategori('Jati Diri', $grupElemen['jati_diri'], $anggotaKelas->hasilCapaian, $semesterAktif)),
+                : $bersihkanHtml($narasiOtomatisSkl['Jati Diri'] ?? ''),
 
             'literasi_stem' => !empty($tersimpan?->literasi_stem)
                 ? $tersimpan->literasi_stem
-                : $bersihkanHtml($narasiService->buatNarasiPerKategori('Dasar-dasar Literasi dan STEM', $grupElemen['literasi_stem'], $anggotaKelas->hasilCapaian, $semesterAktif)),
+                : $bersihkanHtml($narasiOtomatisSkl['Dasar-dasar Literasi dan STEM'] ?? ''),
 
             'sikap_mulia' => !empty($tersimpan?->sikap_mulia)
                 ? $tersimpan->sikap_mulia
@@ -174,5 +166,4 @@ class NarasiController extends Controller
             ->route('narasi.edit', $anggotaKelas->id)
             ->with('success', 'Narasi berhasil dikembalikan ke bawaan otomatis sistem.');
     }
-
 }
