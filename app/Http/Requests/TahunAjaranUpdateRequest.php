@@ -18,6 +18,7 @@ class TahunAjaranUpdateRequest extends FormRequest
             'tahun_ajaran' => ['required', 'string'],
             'semester' => ['required', 'in:Ganjil,Genap'],
             'kepala_sekolah'=> ['required', 'string'],
+            'nipy'  => ['nullable', 'string', 'max:30'],
             'nuptk'=> ['required', 'string'],
             'titimangsa'=> ['required', 'date'],
         ];

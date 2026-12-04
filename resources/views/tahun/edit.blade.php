@@ -33,6 +33,11 @@
                         <input type="text" name="kepala_sekolah" class="form-control" value="{{ $item->kepala_sekolah }}" required>
                     </div>
                     <div class="mb-3">
+                            <label class="form-label fw-bold">NIPY</label>
+                            <input type="text" name="nipy" class="form-control" value="{{ $item->nipy }}" 
+                                inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')" maxlength="30" placeholder="NIPY (opsional)">
+                        </div>
+                    <div class="mb-3">
                         <label class="form-label fw-bold">NUPTK</label>
                         <input type="text" name="nuptk" class="form-control" value="{{ $item->nuptk }}" required
                          inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')" maxlength="20">

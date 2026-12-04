@@ -55,6 +55,7 @@
             'Tahun Pelajaran',
             'Semester',
             'Kepala Sekolah',
+            'NIPY',
             'NUPTK',
             'Titimangsa',
             ['label' => 'Aksi', 'no-export' => true, 'width' => 10, 'className' => 'text-center'],
@@ -64,7 +65,7 @@
             'order' => [[0, 'asc']],
             'searching' => true,
             'lengthChange' => true,
-            'columns' => [null, null, null, null, null, null, ['orderable' => false]],
+            'columns' => [null, null, null, null, null, null, null, ['orderable' => false]],
         ];
     @endphp
 
@@ -76,6 +77,7 @@
                     <td>{{ $item->tahun_ajaran }}</td>
                     <td>{{ $item->semester == 'Ganjil' ? 'Semester Ganjil' : 'Semester Genap' }}</td>
                     <td>{{ $item->kepala_sekolah }}</td>
+                    <td>{{ $item->nipy }}</td>
                     <td>{{ $item->nuptk }}</td>
                     <td>{{ $item->titimangsa ? \Carbon\Carbon::parse($item->titimangsa)->format('d-M-Y') : '-' }}</td>
                     <td class="text-center">
