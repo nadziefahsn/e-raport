@@ -48,6 +48,45 @@
     .page-break {
         page-break-after: always;
     }
+
+    .table-rapot {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .table-rapot th,
+    .table-rapot td {
+        border: 1px solid #000;
+        padding: 5px 4px;
+        vertical-align: middle;
+    }
+
+    .table-rapot td.col-justify {
+        text-align: justify;
+        padding: 5px 8px;
+        line-height: 1.35;
+    }
+
+    .table-rapot td.col-left {
+        text-align: left;
+        padding: 5px 8px;
+    }
+
+    .table-nested {
+        width: 100%;
+        border-collapse: collapse;
+        border: none;
+    }
+
+    .table-nested td {
+        border: none !important;
+        padding: 0 !important;
+        vertical-align: top !important;
+        text-align: left !important;
+    }
 </style>
 </head>
 <body>
@@ -416,18 +455,18 @@
                 {{ $loop->iteration }}. &nbsp; {{ $namaSub }}
             </div>
 
-            <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center; margin-bottom: 10px;">
+            <table class="table-rapot">
                 <thead>
                     <tr style="font-weight: bold;">
-                        <th rowspan="2" style="width: 8%; vertical-align: middle;">NO.</th>
-                        <th rowspan="2" style="width: 44%; vertical-align: middle;">INDIKATOR</th>
-                        <th colspan="4">CAPAIAN PERKEMBANGAN</th>
+                        <th rowspan="2" style="width: 6%;">NO.</th>
+                        <th rowspan="2" style="width: 68%;">INDIKATOR</th>
+                        <th colspan="4" style="width: 26%;">CAPAIAN PERKEMBANGAN</th>
                     </tr>
                     <tr style="font-weight: bold;">
-                        <th style="width: 5%;">BB</th>
-                        <th style="width: 5%;">MB</th>
-                        <th style="width: 5%;">BSH</th>
-                        <th style="width: 5%;">BSB</th>
+                        <th style="width: 6.5%;">BB</th>
+                        <th style="width: 6.5%;">MB</th>
+                        <th style="width: 6.5%;">BSH</th>
+                        <th style="width: 6.5%;">BSB</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -440,14 +479,14 @@
                         @endphp
                         <tr>
                             <td>{{ $loop->iteration }}.</td>
-                            <td style="text-align: left; padding-left: 8px;">{{ $indikator->nama_indikator }}</td>
+                            <td class="col-justify">{{ $indikator->nama_indikator }}</td>
                             @foreach($opsiNilai as $opsi)
                                 <td>@if($nilai == $opsi){!! $centang !!}@endif</td>
                             @endforeach
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" style="text-align: center; color: #777; font-style: italic;">
+                            <td colspan="6" style="text-align: center; color: #777; font-style: italic; padding: 6px;">
                                 Belum ada indikator
                             </td>
                         </tr>
@@ -456,18 +495,18 @@
             </table>
         @endforeach
     @else
-        <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center;">
+        <table class="table-rapot">
             <thead>
                 <tr style="font-weight: bold;">
-                    <th rowspan="2" style="width: 8%; vertical-align: middle;">NO</th>
-                    <th rowspan="2" style="width: 44%; vertical-align: middle;">INDIKATOR</th>
-                    <th colspan="4">CAPAIAN PERKEMBANGAN</th>
+                    <th rowspan="2" style="width: 6%;">NO.</th>
+                    <th rowspan="2" style="width: 68%;">INDIKATOR</th>
+                    <th colspan="4" style="width: 26%;">CAPAIAN PERKEMBANGAN</th>
                 </tr>
                 <tr style="font-weight: bold;">
-                    <th style="width: 5%;">BB</th>
-                    <th style="width: 5%;">MB</th>
-                    <th style="width: 5%;">BSH</th>
-                    <th style="width: 5%;">BSB</th>
+                    <th style="width: 6.5%;">BB</th>
+                    <th style="width: 6.5%;">MB</th>
+                    <th style="width: 6.5%;">BSH</th>
+                    <th style="width: 6.5%;">BSB</th>
                 </tr>
             </thead>
             <tbody>
@@ -479,15 +518,15 @@
                         $nilai = $item ? strtoupper(trim($item->nilai)) : null;
                     @endphp
                     <tr>
-                        <td>{{ $loop->iteration }}</td>
-                        <td style="text-align: left; padding-left: 8px;">{{ $indikator->nama_indikator }}</td>
+                        <td>{{ $loop->iteration }}.</td>
+                        <td class="col-justify">{{ $indikator->nama_indikator }}</td>
                         @foreach($opsiNilai as $opsi)
                             <td>@if($nilai == $opsi){!! $centang !!}@endif</td>
                         @endforeach
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" style="text-align: center; color: #777; font-style: italic;">
+                        <td colspan="6" style="text-align: center; color: #777; font-style: italic; padding: 6px;">
                             Belum ada indikator
                         </td>
                     </tr>
@@ -532,27 +571,30 @@
     </tr>
 </table>
 
-<table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; text-align: center; margin-bottom: 10px;">
+<table class="table-rapot">
     <thead>
         <tr style="font-weight: bold;">
-            <th rowspan="2" style="width: 8%; vertical-align: middle;">NO.</th>
-            <th rowspan="2" style="width: 44%; vertical-align: middle;">MATERI</th>
-            <th colspan="4">CAPAIAN PERKEMBANGAN</th>
+            <th rowspan="2" style="width: 6%;">NO.</th>
+            <th rowspan="2" style="width: 68%;">MATERI</th>
+            <th colspan="4" style="width: 26%;">CAPAIAN PERKEMBANGAN</th>
         </tr>
         <tr style="font-weight: bold;">
-            <th style="width: 5%;">BB</th>
-            <th style="width: 5%;">MB</th>
-            <th style="width: 5%;">BSH</th>
-            <th style="width: 5%;">BSB</th>
+            <th style="width: 6.5%;">BB</th>
+            <th style="width: 6.5%;">MB</th>
+            <th style="width: 6.5%;">BSH</th>
+            <th style="width: 6.5%;">BSB</th>
         </tr>
     </thead>
     <tbody>
+        @php
+            $arabic = app(\App\Services\ArabicGlyphService::class);
+        @endphp
         @foreach($daftarHafalan as $judulHafalan => $materis)
             <tr>
-                <td style="font-weight: bold; text-align: center; vertical-align: top;">
+                <td style="font-weight: bold; vertical-align: top;">
                     {{ $loop->iteration }}.
                 </td>
-                <td style="font-weight: bold; text-align: left; padding-left: 8px;">
+                <td class="col-left" style="font-weight: bold;">
                     {{ preg_replace('/^[A-Z]\.\s*/i', '', $judulHafalan) }}
                 </td>
                 <td></td>
@@ -563,7 +605,6 @@
             @php
                 $isHadits = stripos($judulHafalan, 'hadits') !== false;
                 $isTahsin = stripos($judulHafalan, 'tahsin') !== false;
-                $arabic = new \ArPHP\I18N\Arabic();
             @endphp
             @forelse($materis as $subIndex => $materi)
                 @php
@@ -581,38 +622,29 @@
                 @endphp
                 <tr>
                     <td></td>
-                    <td style="text-align: left; padding-left: 15px;">
+                    <td class="col-left" style="padding-left: 12px;">
                         @if($isTahsin)
                             <div>{!! e($materi->nama_materi ?? '-') !!} {{ $itemHafalan->jilid ?? '' }} {{ $itemHafalan->halaman ?? '' }}</div>
                         @else
-                            <table style="width: 100%; border-collapse: collapse; border: none;">
+                            <table class="table-nested">
                                 <tr>
-                                    <td style="width: 25px; border: none; vertical-align: top; padding: 0; text-align: left;">
+                                    <td style="width: 20px;">
                                         {{ $subIndex + 1 }}.
                                     </td>
-                                    <td style="border: none; vertical-align: top; padding: 0; text-align: left;">
+                                    <td>
                                         @if($isHadits)
-                                            @php $lines = explode("\n", trim($materi->nama_materi)); @endphp
+                                            @php $lines = explode("\n", str_replace(["\r\n", "\r"], "\n", trim($materi->nama_materi ?? ''))); @endphp
                                             @foreach($lines as $lineIndex => $line)
                                                 @if($lineIndex == 1)
                                                     <div style="font-family: 'Amiri', 'DejaVu Sans', sans-serif; font-weight: bold; font-style: normal; font-size: 13pt; text-align: left; padding-left: 18px; margin: 2px 0;">
-                                                        {{ $arabic->utf8Glyphs(trim($line)) }}
+                                                        {!! nl2br(e($arabic->utf8Glyphs(trim($line), 50)), false) !!}
                                                     </div>
                                                 @else
-                                                    <div>{{ trim($line) }}</div>
+                                                    <div>{!! $arabic->formatInlineArabic(trim($line), 50) !!}</div>
                                                 @endif
                                             @endforeach
                                         @else
-                                            @php
-                                                $teksMateri = preg_replace_callback(
-                                                    '/([\x{0600}-\x{06FF}\x{0750}-\x{077F}\x{08A0}-\x{08FF}\x{FB50}-\x{FDFF}\x{FE70}-\x{FEFF}]+(?:[ \t]+[\x{0600}-\x{06FF}\x{0750}-\x{077F}\x{08A0}-\x{08FF}\x{FB50}-\x{FDFF}\x{FE70}-\x{FEFF}]+)*)/u',
-                                                    function ($matches) use ($arabic) {
-                                                        return '<span style="font-family: \'Amiri\', \'DejaVu Sans\', sans-serif; font-weight: bold; font-style: normal; font-size: 13pt;">' . e($arabic->utf8Glyphs($matches[1])) . '</span>';
-                                                    },
-                                                    nl2br(e(trim($materi->nama_materi ?? '-')))
-                                                );
-                                            @endphp
-                                            {!! $teksMateri !!}
+                                            {!! $arabic->formatInlineArabic($materi->nama_materi ?? '-', 50) !!}
                                         @endif
                                     </td>
                                 </tr>
@@ -620,7 +652,7 @@
                         @endif
                     </td>
                     @foreach($opsiNilai as $opsi)
-                        <td style="vertical-align: middle;">@if($nilaiHafalan == $opsi){!! $centang !!}@endif</td>
+                        <td>@if($nilaiHafalan == $opsi){!! $centang !!}@endif</td>
                     @endforeach
                 </tr>
             @empty
@@ -639,14 +671,14 @@
 </div>
 
 <p style="font-weight: bold; margin-top: 10px; margin-bottom: 3px; text-align: left;">I. KEBERSIHAN PRIBADI</p>
-<table border="1" cellspacing="0" cellpadding="2" style="width: 100%; border-collapse: collapse; text-align: center;">
+<table border="1" cellspacing="0" cellpadding="2" style="width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center;">
     <thead>
         <tr style="font-weight: bold;">
-            <th style="width: 8%;">NO.</th>
-            <th style="width: 35%;">KEADAAN</th>
-            <th style="width: 18%;">BERSIH</th>
-            <th style="width: 18%;">KOTOR</th>
-            <th style="width: 21%;">KETERANGAN</th>
+            <th style="width: 6%;">NO.</th>
+            <th style="width: 38%;">KEADAAN</th>
+            <th style="width: 16%;">BERSIH</th>
+            <th style="width: 16%;">KOTOR</th>
+            <th style="width: 24%;">KETERANGAN</th>
         </tr>
     </thead>
     <tbody>
@@ -682,11 +714,11 @@
 </table>
 
 <p style="font-weight: bold; margin-top: 10px; margin-bottom: 3px; text-align: left;">II. MATA</p>
-<table border="1" cellspacing="0" cellpadding="2" style="width: 100%; border-collapse: collapse; text-align: center;">
+<table border="1" cellspacing="0" cellpadding="2" style="width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center;">
     <thead>
         <tr style="font-weight: bold;">
-            <th style="width: 8%;">NO.</th>
-            <th style="width: 52%;">KEADAAN</th>
+            <th style="width: 6%;">NO.</th>
+            <th style="width: 54%;">KEADAAN</th>
             <th style="width: 40%;">KETERANGAN</th>
         </tr>
     </thead>
@@ -757,11 +789,11 @@
 </table>
 
 <p style="font-weight: bold; margin-top: 10px; margin-bottom: 3px; text-align: left;">III. TELINGA</p>
-<table border="1" cellspacing="0" cellpadding="2" style="width: 100%; border-collapse: collapse; text-align: center;">
+<table border="1" cellspacing="0" cellpadding="2" style="width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center;">
     <thead>
         <tr style="font-weight: bold;">
-            <th style="width: 8%;">NO.</th>
-            <th style="width: 52%;">KEADAAN</th>
+            <th style="width: 6%;">NO.</th>
+            <th style="width: 54%;">KEADAAN</th>
             <th style="width: 40%;">KETERANGAN</th>
         </tr>
     </thead>
@@ -808,11 +840,11 @@
 </table>
 
 <p style="font-weight: bold; margin-top: 10px; margin-bottom: 3px; text-align: left;">IV. GIGI DAN MULUT</p>
-<table border="1" cellspacing="0" cellpadding="2" style="width: 100%; border-collapse: collapse;">
+<table border="1" cellspacing="0" cellpadding="2" style="width: 100%; border-collapse: collapse; table-layout: fixed;">
     <thead>
         <tr style="font-weight: bold; text-align: center;">
-            <th style="width: 8%;">NO.</th>
-            <th style="width: 32%;">KEADAAN</th>
+            <th style="width: 6%;">NO.</th>
+            <th style="width: 34%;">KEADAAN</th>
             <th style="width: 15%;">BAIK</th>
             <th style="width: 18%;">KURANG BAIK</th>
             <th style="width: 27%;">KETERANGAN</th>
@@ -857,31 +889,31 @@
     </h3>
 
     <div class="invoice-box">
-        <table style="width: 100%; border-collapse: collapse; border: 1px solid black;">
+        <table style="width: 100%; border-collapse: collapse; table-layout: fixed; border: 1px solid black;">
             <thead>
                 <tr>
-                    <th style="width: 10%; text-align: center; border: 1px solid black; padding: 6px;">NO.</th>
-                    <th style="width: 90%; text-align: center; border: 1px solid black; padding: 6px;" colspan="2">KETIDAKHADIRAN</th>
+                    <th style="width: 6%; text-align: center; border: 1px solid black; padding: 6px 4px;">NO.</th>
+                    <th style="width: 94%; text-align: center; border: 1px solid black; padding: 6px;" colspan="2">KETIDAKHADIRAN</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td style="text-align: center; border: 1px solid black; padding: 6px;">1</td>
-                    <td style="width: 50%; border: 1px solid black; padding: 6px;">Sakit</td>
-                    <td style="text-align: center; border: 1px solid black; padding: 6px;">
+                    <td style="text-align: center; border: 1px solid black; padding: 6px 4px;">1</td>
+                    <td style="width: 54%; border: 1px solid black; padding: 6px 8px;">Sakit</td>
+                    <td style="width: 40%; text-align: center; border: 1px solid black; padding: 6px;">
                         {{ $anggotaKelas->kehadiran?->sakit ? $anggotaKelas->kehadiran->sakit . ' hari' : '—' }}
                     </td>
                 </tr>
                 <tr>
-                    <td style="text-align: center; border: 1px solid black; padding: 6px;">2</td>
-                    <td style="border: 1px solid black; padding: 6px;">Izin</td>
+                    <td style="text-align: center; border: 1px solid black; padding: 6px 4px;">2</td>
+                    <td style="border: 1px solid black; padding: 6px 8px;">Izin</td>
                     <td style="text-align: center; border: 1px solid black; padding: 6px;">
                         {{ $anggotaKelas->kehadiran?->izin ? $anggotaKelas->kehadiran->izin . ' hari' : '—' }}
                     </td>
                 </tr>
                 <tr>
-                    <td style="text-align: center; border: 1px solid black; padding: 6px;">3</td>
-                    <td style="border: 1px solid black; padding: 6px;">Tanpa Keterangan</td>
+                    <td style="text-align: center; border: 1px solid black; padding: 6px 4px;">3</td>
+                    <td style="border: 1px solid black; padding: 6px 8px;">Tanpa Keterangan</td>
                     <td style="text-align: center; border: 1px solid black; padding: 6px;">
                         {{ $anggotaKelas->kehadiran?->tanpa_keterangan ? $anggotaKelas->kehadiran->tanpa_keterangan . ' hari' : '—' }}
                     </td>
@@ -1023,10 +1055,10 @@
                         </h3>
                     </div>
 
-                    <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; font-size: 11pt; color: #000;">
+                    <table class="table-rapot" style="font-size: 11pt; color: #000;">
                         <thead>
                             <tr style="font-weight: bold; text-align: center;">
-                                <th style="width: 6%; padding: 6px;">No</th>
+                                <th style="width: 6%; padding: 6px 4px;">No</th>
                                 <th style="width: 21%; padding: 6px;">Sikap Mulia</th>
                                 <th style="width: 63%; padding: 6px;">Indikator Perilaku yang Diamati</th>
                                 <th style="width: 10%; padding: 6px;">Ceklis</th>
@@ -1046,16 +1078,16 @@
                                         ?? '-';
                                 @endphp
                                 <tr>
-                                    <td style="text-align: center; vertical-align: top; padding: 5px 6px;">
+                                    <td style="vertical-align: top; padding: 5px 4px;">
                                         {{ $loop->iteration }}
                                     </td>
-                                    <td style="text-align: left; vertical-align: top; padding: 5px 8px;">
+                                    <td class="col-left" style="vertical-align: top;">
                                         {{ $namaSikap }}
                                     </td>
-                                    <td style="text-align: left; vertical-align: top; padding: 5px 8px; line-height: 1.35;">
+                                    <td class="col-justify" style="vertical-align: top;">
                                         {{ $sikapMulia->indikator_sikap }}
                                     </td>
-                                    <td style="text-align: center; vertical-align: top; padding: 4px 6px;">
+                                    <td style="vertical-align: top; padding: 4px 6px;">
                                         <span style="font-family: 'DejaVu Sans', sans-serif; font-size: 13pt; line-height: 1;">
                                             {!! $isChecked ? '&#9745;' : '&#9744;' !!}
                                         </span>
