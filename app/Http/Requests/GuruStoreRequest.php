@@ -19,6 +19,7 @@ class GuruStoreRequest extends FormRequest
             'nama_guru' => 'required|string|max:255',
             'jabatan' => 'string|max:255',
             'nip' => 'required|string|max:255|unique:gurus,nip',
+            'nuptk' => 'nullable|string|max:30|unique:gurus,nuptk',
         ];
     }
 }

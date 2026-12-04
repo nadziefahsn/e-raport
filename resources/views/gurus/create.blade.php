@@ -27,7 +27,13 @@
                             <label class="form-label fw-bold">NIPY</label>
                             <input type="text" name="nip" class="form-control rounded-3" value="{{ old('nip') }}" 
                                 inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')" 
-                                placeholder=" NIPY" required>
+                                placeholder="NIPY" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">NUPTK</label>
+                            <input type="text" name="nuptk" class="form-control rounded-3" value="{{ old('nuptk') }}" 
+                                inputmode="numeric" maxlength="16" oninput="this.value = this.value.replace(/[^0-9]/g, '')" 
+                                placeholder="NUPTK (opsional)">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-bold">Nama Guru <span class="text-danger">*</span></label>
@@ -39,9 +45,8 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-bold">Jabatan <span class="text-danger">*</span></label>
-                            <input type="text" name="jabatan" class="form-control rounded-3" value="{{ old('jabatan') }}" placeholder="Jabatan">
+                            <input type="text" name="jabatan" class="form-control rounded-3" value="{{ old('jabatan') }}" placeholder="Jabatan" required>
                         </div>
-                        
                     </div>
                 </div>
                 <div class="modal-footer border-0 pb-4 px-4">
