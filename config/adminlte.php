@@ -699,9 +699,9 @@ return [
             'can'  => 'guru',
         ],
         [
-            'text' => 'Praktik Ibadah',
+            'text' => 'Praktik',
             'icon' => 'far fa-fw fa-circle',
-            'url'  => 'guru/nilai-hafalan/praktik-ibadah', 
+            'url'  => 'guru/nilai-hafalan/praktik', 
             'can'  => 'guru',
         ],
     ],
