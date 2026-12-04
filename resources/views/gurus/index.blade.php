@@ -48,7 +48,7 @@
             ['label' => 'No', 'width' => 5],
             'Nama Guru',
             'NIPY',
-            // 'Email',
+            'NUPTK',
             'Jabatan',
             
 
@@ -60,7 +60,7 @@
             'searching' => true,    
             'lengthChange' => true, 
             'columns' => [ 
-                null, null, null, null,
+                null, null, null, null, null,
                 ['orderable' => false] 
             ],
         ];
@@ -72,7 +72,7 @@
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $item->nama_guru }}</td>
                     <td>{{ $item->nip ?? '-' }}</td>
-                    {{-- <td>{{ $item->user->email ?? '-' }}</td> --}}
+                    <td>{{ $item->nuptk ?? '-' }}</td>
                     <td>{{ $item->jabatan }}</td>
                     <td class="text-center">
                         <nobr>
