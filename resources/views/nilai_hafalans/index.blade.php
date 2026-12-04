@@ -14,7 +14,7 @@
 
 @section('content')
 <style>
-        .alert-soft-success {
+    .alert-soft-success {
         color: #155724;
         background-color: #d4edda;
         border-color: #c3e6cb;
@@ -22,12 +22,72 @@
     .alert-soft-success .close {
         color: #155724;
     }
+
+    .table-scroll-wrapper {
+        overflow-x: auto;
+        width: 100%;
+    }
+
+    .table-hafalan {
+        width: max-content;
+        min-width: 100%;
+    }
+
+    .col-no {
+        width: 55px;
+        min-width: 55px;
+    }
+
+    .col-siswa {
+        width: 240px;
+        min-width: 240px;
+    }
+
+    .col-materi {
+        width: 95px;
+        min-width: 95px;
+    }
+
+    .select-nilai {
+        min-width: 78px;
+        padding-left: 4px;
+        padding-right: 20px;
+    }
+
+    .sticky-col-no {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+    }
+
+    .sticky-col-siswa {
+        position: sticky;
+        left: 55px;
+        z-index: 2;
+        box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.12);
+    }
+
+    thead .sticky-col-no,
+    thead .sticky-col-siswa {
+        background-color: #17a2b8 !important;
+        z-index: 3;
+    }
+
+    tbody .sticky-col-no,
+    tbody .sticky-col-siswa {
+        background-color: #ffffff;
+    }
+
+    tbody tr:hover .sticky-col-no,
+    tbody tr:hover .sticky-col-siswa {
+        background-color: #f2f2f2;
+    }
 </style>
 
     @if(session('success'))
-                <div class="alert alert-soft-success alert-dismissible fade show" role="alert">
-                    <i class="icon fas fa-check mr-1 me-1"></i> {{ session('success') }}
-                </div>
+        <div class="alert alert-soft-success alert-dismissible fade show" role="alert">
+            <i class="icon fas fa-check mr-1 me-1"></i> {{ session('success') }}
+        </div>
     @endif
 
 <div>
@@ -44,28 +104,31 @@
             </div>
 
             <div class="card-body p-4">
-                <div class="table-responsive">
-                    <table class="table table-bordered table-hover align-middle mb-0">
+                <div class="table-responsive table-scroll-wrapper">
+                    <table class="table table-bordered table-hover align-middle mb-0 table-hafalan">
                         <thead class="text-white text-center" style="background-color: #17a2b8;">
                             <tr>
                                 @if($kategori === 'tahsin')
-                                    <th class="align-middle" style="width: 5%;">No</th>
-                                    <th class="align-middle" style="min-width: 250px;">Nama Siswa</th>
+                                    <th class="align-middle col-no sticky-col-no">No</th>
+                                    <th class="align-middle col-siswa sticky-col-siswa">Nama Siswa</th>
                                     <th class="align-middle" style="width: 180px;">Jilid</th>
                                     <th class="align-middle" style="width: 200px;">Halaman / Surah</th>
                                     <th class="align-middle" style="width: 150px;">Nilai</th>
                                 @else
-                                    <th rowspan="2" class="align-middle" style="width: 5%;">No</th>
-                                    <th rowspan="2" class="align-middle" style="min-width: 250px;">Nama Siswa</th>
+                                    <th rowspan="2" class="align-middle col-no sticky-col-no">No</th>
+                                    <th rowspan="2" class="align-middle col-siswa sticky-col-siswa">Nama Siswa</th>
                                     <th colspan="{{ max(1, $masterHafalan->count()) }}" class="align-middle">Materi</th>
                                 @endif
                             </tr>
                             @if($kategori !== 'tahsin')
                             <tr>
                                 @foreach($masterHafalan as $materi)
-                                    <th class="text-center" data-toggle="tooltip" data-placement="bottom"
-                                        title="{{ $materi->materi->nama_materi ?? 'Tidak ada nama materi' }}">
-                                        {{ $materi->materi->kode ?? $materi->materi->nama_materi ?? '-' }}
+                                    @php
+                                        $labelHeader = $materi->materi->kode ?? '-';
+                                        $titleTooltip = $materi->materi->nama_materi ?? 'Tidak ada nama materi';
+                                    @endphp
+                                    <th class="text-center col-materi" @if($titleTooltip) data-toggle="tooltip" data-placement="top" title="{{ $titleTooltip }}" @endif>
+                                        {{ $labelHeader }}
                                     </th>
                                 @endforeach
                             </tr>
@@ -74,8 +137,8 @@
                         <tbody>
                             @forelse ($anggotaKelas as $index => $item)
                             <tr>
-                                <td class="text-center">{{ $loop->iteration }}</td>
-                                <td>{{ $item->siswa->nama_siswa ?? '-' }}</td>
+                                <td class="text-center col-no sticky-col-no">{{ $loop->iteration }}</td>
+                                <td class="col-siswa sticky-col-siswa">{{ $item->siswa->nama_siswa ?? '-' }}</td>
 
                                 @if($kategori === 'tahsin')
                                     @php
@@ -109,13 +172,14 @@
                                 @else
                                     @foreach($masterHafalan as $materi)
                                         @php
-                                            $nilaiExist = $item->nilaiHafalan->first(function ($nh) use ($materi) {
-                                                return $nh->materi_id == $materi->materi_id;
+                                            $materiId = $materi->materi_id;
+                                            $nilaiExist = $item->nilaiHafalan->first(function ($nh) use ($materiId) {
+                                                return $nh->materi_id == $materiId;
                                             });
-                                            $selectedValue = old('nilai.' . $item->id . '.' . $materi->materi_id, $nilaiExist ? $nilaiExist->nilai : '');
+                                            $selectedValue = old('nilai.' . $item->id . '.' . $materiId, $nilaiExist ? $nilaiExist->nilai : '');
                                         @endphp
-                                        <td class="text-center">
-                                            <select name="nilai[{{ $item->id }}][{{ $materi->materi_id }}]" class="form-control text-center form-control-sm">
+                                        <td class="text-center col-materi">
+                                            <select name="nilai[{{ $item->id }}][{{ $materiId }}]" class="form-control text-center form-control-sm select-nilai mx-auto">
                                                 <option value="" {{ $selectedValue == '' ? 'selected' : '' }}></option>
                                                 <option value="BB" {{ $selectedValue == 'BB' ? 'selected' : '' }}>BB</option>
                                                 <option value="MB" {{ $selectedValue == 'MB' ? 'selected' : '' }}>MB</option>
@@ -158,6 +222,20 @@
     
     .table thead th {
         font-weight: normal !important;
+    }
+
+    .tooltip {
+        z-index: 1080 !important;
+    }
+
+    .tooltip .tooltip-inner {
+        max-width: 280px !important;
+        background-color: #343a40 !important;
+        color: #ffffff !important;
+        text-align: left !important;
+        padding: 10px 14px !important;
+        border-radius: 6px !important;
+        font-size: 13px !important;
     }
 </style>
 @stop
