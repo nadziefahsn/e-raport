@@ -98,6 +98,7 @@
         ? \Carbon\Carbon::parse($tahunAjaranAktif->titimangsa)->locale('id')->translatedFormat('d F Y')
         : '-';
 @endphp
+
 <div style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; right: 0; bottom: 0; margin: 0; padding: 0; font-family: 'Times New Roman', Times, serif; text-align: center;">
 
     <img src="{{ public_path('asset/cover_tk.png') }}" alt="Logo Sekolah" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; object-fit: cover;">

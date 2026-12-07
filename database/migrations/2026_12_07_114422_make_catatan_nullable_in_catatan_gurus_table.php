@@ -9,17 +9,20 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('catatan_gurus', function (Blueprint $table) {
-            $table->string('catatan')->nullable()->change();
+            $table->text('catatan')->nullable()->change();
         });
     }
 
-    public function down()
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
     {
         Schema::table('catatan_gurus', function (Blueprint $table) {
-            $table->string('catatan')->nullable(false)->change();
+            $table->text('catatan')->nullable(false)->change();
         });
     }
 };
