@@ -155,6 +155,10 @@
                                             <option value="Jilid 1A" {{ $selectedJilid == 'Jilid 1A' ? 'selected' : '' }}>Jilid 1A</option>
                                             <option value="Jilid 1B" {{ $selectedJilid == 'Jilid 1B' ? 'selected' : '' }}>Jilid 1B</option>
                                             <option value="Jilid Pra TK" {{ $selectedJilid == 'Jilid Pra TK' ? 'selected' : '' }}>Jilid Pra TK</option>
+                                            <option value="Jilid 1" {{ $selectedJilid == 'Jilid 1' ? 'selected' : '' }}>Jilid 1</option>
+                                            <option value="Jilid 2" {{ $selectedJilid == 'Jilid 2' ? 'selected' : '' }}>Jilid 2</option>
+                                            <option value="Jilid 3" {{ $selectedJilid == 'Jilid 3' ? 'selected' : '' }}>Jilid 3</option>
+                                            <option value="Jilid 4" {{ $selectedJilid == 'Jilid 4' ? 'selected' : '' }}>Jilid 4</option>
                                         </select>
                                     </td>
                                     <td>

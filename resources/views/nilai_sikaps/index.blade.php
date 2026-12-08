@@ -47,7 +47,7 @@
                                         style="cursor: pointer;"
                                         data-toggle="tooltip"
                                         data-placement="top"
-                                        title="{{ $sikap->indikator_sikap ?? 'Tidak ada indikator' }}">
+                                        title="{{ optional($sikap->sikap)->nama_sikap ?? 'Sikap' }} - {{ $sikap->indikator_sikap ?? 'Tidak ada indikator' }}">
                                         {{ $sikap->kode ?? '-' }}
                                     </th>
                                 @endforeach
