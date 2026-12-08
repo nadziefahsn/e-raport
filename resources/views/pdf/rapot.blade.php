@@ -100,7 +100,11 @@
 @endphp
 <div style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; right: 0; bottom: 0; margin: 0; padding: 0; font-family: 'Times New Roman', Times, serif; text-align: center;">
 
-    <img src="{{ public_path('asset/cover_tk.png') }}" alt="Logo Sekolah" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; object-fit: cover;">
+    @if ($jenjangTujuan == 'PG')
+        <img src="{{ public_path('asset/cover_pg.jpg') }}" alt="Cover PG" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; object-fit: cover;">
+    @else
+        <img src="{{ public_path('asset/cover_tk.png') }}" alt="Cover TK" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; object-fit: cover;">
+    @endif
 
     <div style="position: absolute; top: 12%; left: 10%; right: 10%; text-align: center; z-index: 1;">
         <h3 style="line-height: 1.3; font-size: 15px; font-weight: bold; margin: 0; letter-spacing: 0.5px; text-transform: uppercase; color: #000;">
@@ -114,8 +118,8 @@
     <div style="font-size: 11px; font-weight: bold; color: #000; margin-bottom: 2px; font-family: Tahoma, sans-serif;">
         Nama Anak Didik
     </div>
-    <div style="font-size: 14px; font-weight: bold; color: #000; margin-bottom: 10px;">
-        {{ $anggotaKelas->siswa->nama_siswa ?? '-' }}
+    <div style="font-size: 14px; font-weight: bold; color: #000; max-width: 280px; margin: 0 auto 10px auto; word-wrap: break-word; line-height: 1.3;">
+    {{ $anggotaKelas->siswa->nama_siswa ?? '-' }}
     </div>
     
     <div style="font-size: 11px; font-weight: bold; color: #000; margin-bottom: 2px; font-family: Tahoma, sans-serif;">
