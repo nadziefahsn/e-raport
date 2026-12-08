@@ -155,12 +155,21 @@ class RapotPdfViewTest extends TestCase
         ];
 
         $html = view('pdf.rapot', $viewData)->render();
+        $arabicService = app(\App\Services\ArabicGlyphService::class);
+        $expectedHaditsGlyphs = e($arabicService->utf8Glyphs('طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ', 50));
+        $expectedDoaHtml = $arabicService->formatInlineArabic("Doa Sebelum Makan\nاَللّٰهُمَّ بَارِكْ لَنَا فِيْمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ", 50);
 
-        $this->assertStringContainsString("font-family: 'Amiri'", $html);
+        $this->assertStringContainsString('<div class="arabic-hadits">', $html);
+        $this->assertStringContainsString('<span style="font-family: \'Amiri\'', $html);
+        $this->assertStringContainsString($expectedHaditsGlyphs, $html);
+        $this->assertStringContainsString($expectedDoaHtml, $html);
         $this->assertStringContainsString('<br>', $html);
         $this->assertStringContainsString('Menuntut ilmu wajib bagi setiap muslim', $html);
         $this->assertStringContainsString('class="table-rapot"', $html);
         $this->assertStringContainsString('class="col-justify"', $html);
+        $this->assertStringContainsString('class="thead-sub"', $html);
+        $this->assertStringContainsString('class="keep-together"', $html);
+        $this->assertStringNotContainsString('rowspan="2"', $html);
 
         $pdf = Pdf::loadHTML($html)
             ->setPaper('A4', 'portrait')

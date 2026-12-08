@@ -4,90 +4,183 @@
     <meta charset="UTF-8">
     <link href="./asset/invoice_raport.css" rel="stylesheet">
     <style>
-    @font-face {
-        font-family: 'Amiri';
-        src: url("{{ str_replace('\\', '/', public_path('fonts/Amiri-Regular.ttf')) }}") format('truetype');
-        font-weight: normal;
-        font-style: normal;
-    }
-    @font-face {
-        font-family: 'Amiri';
-        src: url("{{ str_replace('\\', '/', public_path('fonts/Amiri-Bold.ttf')) }}") format('truetype');
-        font-weight: bold;
-        font-style: normal;
-    }
+        @font-face {
+            font-family: 'Amiri';
+            src: url("{{ str_replace('\\', '/', public_path('fonts/Amiri-Regular.ttf')) }}") format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
 
-    body {
-        margin-top: 8mm;
-        font-family: 'Times New Roman', Times, serif;
-        color: #000;
-    }
+        @font-face {
+            font-family: 'Amiri';
+            src: url("{{ str_replace('\\', '/', public_path('fonts/Amiri-Bold.ttf')) }}") format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
 
-    .judul-kategori {
-        page-break-after: avoid;
-        break-after: avoid;
-        margin-bottom: 4px;
-        font-weight: bold;
-    }
+        body {
+            margin-top: 8mm;
+            font-family: 'Times New Roman', Times, serif;
+            color: #000;
+        }
 
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        page-break-inside: auto;
-    }
+        .judul-kategori,
+        .kategori-title {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11.5pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #000;
+            margin-top: 20px;
+            margin-bottom: 7px;
+            page-break-after: avoid;
+            break-after: avoid;
+        }
 
-    thead {
-        display: table-header-group;
-    }
+        .subkategori-title {
+            font-weight: bold;
+            margin-top: 14px;
+            margin-bottom: 6px;
+            padding-left: 14px;
+            page-break-after: avoid;
+            break-after: avoid;
+        }
 
-    tr {
-        page-break-inside: avoid;
-        break-inside: avoid;
-    }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            page-break-inside: auto;
+        }
 
-    .page-break {
-        page-break-after: always;
-    }
+        thead {
+            display: table-header-group;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
 
-    .table-rapot {
-        width: 100%;
-        border-collapse: collapse;
-        table-layout: fixed;
-        text-align: center;
-        margin-bottom: 10px;
-    }
+        tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
 
-    .table-rapot th,
-    .table-rapot td {
-        border: 1px solid #000;
-        padding: 5px 4px;
-        vertical-align: middle;
-    }
+        .keep-together {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
 
-    .table-rapot td.col-justify {
-        text-align: justify;
-        padding: 5px 8px;
-        line-height: 1.35;
-    }
+        .page-break {
+            page-break-after: always;
+        }
 
-    .table-rapot td.col-left {
-        text-align: left;
-        padding: 5px 8px;
-    }
+        .table-rapot {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            text-align: center;
+            margin-bottom: 22px;
+        }
 
-    .table-nested {
-        width: 100%;
-        border-collapse: collapse;
-        border: none;
-    }
+        .table-rapot th,
+        .table-rapot td {
+            border: 1px solid #000;
+            padding: 5px 4px;
+            vertical-align: middle;
+        }
 
-    .table-nested td {
-        border: none !important;
-        padding: 0 !important;
-        vertical-align: top !important;
-        text-align: left !important;
-    }
-</style>
+        .table-rapot th {
+            font-weight: bold;
+        }
+
+        .table-rapot td.col-justify {
+            text-align: justify;
+            padding: 5px 8px;
+            line-height: 1.38;
+        }
+
+        .table-rapot td.col-left {
+            text-align: left;
+            padding: 5px 8px;
+        }
+
+        .table-rapot.table-compact {
+            margin-bottom: 18px;
+        }
+
+        .table-rapot.table-compact th,
+        .table-rapot.table-compact td {
+            padding: 3px 6px;
+        }
+
+        .table-nested {
+            width: 100%;
+            border-collapse: collapse;
+            border: none;
+        }
+
+        .table-nested td {
+            border: none !important;
+            padding: 0 !important;
+            vertical-align: top !important;
+            text-align: left !important;
+        }
+
+        .thead-sub {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            margin: 0;
+            border: none;
+        }
+
+        .thead-sub th {
+            border: none !important;
+            border-right: 1px solid #000 !important;
+            padding: 5px 2px !important;
+            font-weight: bold;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .thead-sub th.last-col {
+            border-right: none !important;
+        }
+
+        .thead-sub th.thead-sub-top {
+            border-right: none !important;
+            border-bottom: 1px solid #000 !important;
+            padding: 5px 4px !important;
+            line-height: 1.25;
+        }
+
+        .arabic-hadits {
+            font-family: 'Amiri', 'DejaVu Sans', sans-serif;
+            font-weight: bold;
+            font-style: normal;
+            font-size: 13pt;
+            text-align: left;
+            padding-left: 18px;
+            margin: 2px 0;
+        }
+
+        .table-meta {
+            width: 94%;
+            margin: 0 auto 16px auto;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+
+        .table-meta td {
+            padding: 2px 0;
+            vertical-align: top;
+        }
+
+        .empty-row {
+            text-align: center;
+            color: #777;
+            font-style: italic;
+            padding: 6px !important;
+        }
+    </style>
 </head>
 <body>
 
@@ -99,6 +192,7 @@
         : '-';
 @endphp
 
+{{-- ===================== COVER ===================== --}}
 <div style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; right: 0; bottom: 0; margin: 0; padding: 0; font-family: 'Times New Roman', Times, serif; text-align: center;">
 
     @if ($jenjangTujuan == 'PG')
@@ -116,30 +210,30 @@
     </div>
 
     <div style="position: absolute; top: 62%; left: 15%; right: 15%; text-align: center; z-index: 1;">
-    <div style="font-size: 11px; font-weight: bold; color: #000; margin-bottom: 2px; font-family: Tahoma, sans-serif;">
-        Nama Anak Didik
-    </div>
-    <div style="font-size: 14px; font-weight: bold; color: #000; max-width: 280px; margin: 0 auto 10px auto; word-wrap: break-word; line-height: 1.3;">
-    {{ $anggotaKelas->siswa->nama_siswa ?? '-' }}
-    </div>
-    
-    <div style="font-size: 11px; font-weight: bold; color: #000; margin-bottom: 2px; font-family: Tahoma, sans-serif;">
-        Nomor Induk / NIS
-    </div>
-    <div style="font-size: 13px; font-weight: bold; color: #000;">
-        {{ $anggotaKelas->siswa->nis ?? '-' }}
-    </div>
-</div>
+        <div style="font-size: 11px; font-weight: bold; color: #000; margin-bottom: 2px; font-family: Tahoma, sans-serif;">
+            Nama Anak Didik
+        </div>
+        <div style="font-size: 14px; font-weight: bold; color: #000; max-width: 280px; margin: 0 auto 10px auto; word-wrap: break-word; line-height: 1.3;">
+            {{ $anggotaKelas->siswa->nama_siswa ?? '-' }}
+        </div>
 
+        <div style="font-size: 11px; font-weight: bold; color: #000; margin-bottom: 2px; font-family: Tahoma, sans-serif;">
+            Nomor Induk / NIS
+        </div>
+        <div style="font-size: 13px; font-weight: bold; color: #000;">
+            {{ $anggotaKelas->siswa->nis ?? '-' }}
+        </div>
+    </div>
 </div>
 
 <div class="page-break"></div>
 
+{{-- ===================== IDENTITAS SEKOLAH ===================== --}}
 <div style="font-family: 'Times New Roman', Times, serif; text-align: center; padding: 10px 0;">
     <div style="width: 100%; margin: 0 auto;">
         <h3 style="line-height: 1.5; font-size: 20px; font-weight: bold; margin: 0; letter-spacing: 0.5px; text-transform: uppercase;">
             LAPORAN PERKEMBANGAN SISWA<br>
-            USIA {{ $usia }} TAHUN <br>
+            USIA {{ $usia }} TAHUN<br>
             TAHUN AJARAN {{ str_replace('/', '-', $tahunAjaranAktif->tahun_ajaran ?? '2025-2026') }}
         </h3>
     </div>
@@ -148,9 +242,9 @@
         <img src="{{ public_path('asset/bw_logo_tk.png') }}" alt="Logo Sekolah" style="width: 280px; height: auto;">
     </div>
 
-    <table class="table-cover" style="width: 270px !important; margin: 0 auto !important; border-collapse: collapse; font-size: 13px; line-height: 1.6; text-align: left; padding-left: 25px;">
+    <table class="table-cover" style="width: 340px !important; margin: 0 auto !important; border-collapse: collapse; font-size: 13px; line-height: 1.6; text-align: left;">
         <tr>
-            <td style="width: 115px; padding-bottom: 3px; vertical-align: top;">Nama PAUD</td>
+            <td style="width: 120px; padding-bottom: 3px; vertical-align: top;">Nama PAUD</td>
             <td style="width: 10px; padding-bottom: 3px; vertical-align: top;">:</td>
             <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->nama_sekolah ?? '-' }}</td>
         </tr>
@@ -193,6 +287,7 @@
 
 <div class="page-break"></div>
 
+{{-- ===================== KETERANGAN DIRI SISWA ===================== --}}
 <div class="title">
     <h3>KETERANGAN DIRI SISWA</h3>
 </div>
@@ -296,16 +391,18 @@
             <span class="ttd-nama">{{ $tahunAjaranAktif->kepala_sekolah ?? '-' }}</span><br>
             <span class="ttd-nuptk">
                 @if(!empty($tahunAjaranAktif->nuptk))
-                        NUPTK. {{ $tahunAjaranAktif->nuptk }}
+                    NUPTK. {{ $tahunAjaranAktif->nuptk }}
                 @else
                     NIPY. {{ $tahunAjaranAktif->nipy ?? '-' }}
-                @endif</span>
+                @endif
+            </span>
         </td>
     </tr>
 </table>
 
 <div class="page-break"></div>
 
+{{-- ===================== KRITERIA PENILAIAN ===================== --}}
 <div style="text-align: center; margin-bottom: 40px;">
     <h3 style="font-size: 14px; font-weight: bold; margin: 0; letter-spacing: 0.3px; color: #000;">
         KRITERIA PENILAIAN PENCAPAIAN PERKEMBANGAN SISWA
@@ -339,36 +436,35 @@
 
 <div class="page-break"></div>
 
+{{-- ===================== NARASI PERKEMBANGAN ===================== --}}
 <div class="title" style="margin-bottom: 15px;">
     <h3>LAPORAN PENCAPAIAN PERKEMBANGAN SISWA</h3>
 </div>
 
-<table class="table-biodata" style="margin-bottom: 15px; margin-left: 50px; width: 90%; table-layout: fixed; border-collapse: collapse;">
+<table class="table-meta">
     <tr>
-        <td style="width: 15%; vertical-align: top; white-space: nowrap;"><strong>Nama Siswa</strong></td>
-        <td style="width: 2%; vertical-align: top;">:</td>
-        <td style="width: 41%; vertical-align: top; padding-right: 15px; white-space: normal !important; word-wrap: break-word; overflow-wrap: break-word;">
-            {{ $anggotaKelas->siswa->nama_siswa ?? '-' }}
-        </td>
-        <td style="width: 18%; vertical-align: top; white-space: nowrap;"><strong>Kelompok Usia</strong></td>
-        <td style="width: 2%; vertical-align: top;">:</td>
-        <td style="width: 22%; vertical-align: top;">{{ $usia }} Tahun</td>
+        <td style="width: 16%;"><strong>Nama Siswa</strong></td>
+        <td style="width: 2%;">:</td>
+        <td style="width: 39%; padding-right: 12px;">{{ $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
+        <td style="width: 19%;"><strong>Kelompok Usia</strong></td>
+        <td style="width: 2%;">:</td>
+        <td style="width: 22%;">{{ $usia }} Tahun</td>
     </tr>
     <tr>
-        <td style="vertical-align: top;"><strong>NIS</strong></td>
-        <td style="vertical-align: top;">:</td>
-        <td style="vertical-align: top; padding-right: 15px;">{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
-        <td style="vertical-align: top;"><strong>Tahun Ajaran</strong></td>
-        <td style="vertical-align: top;">:</td>
-        <td style="vertical-align: top;">{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
+        <td><strong>NIS</strong></td>
+        <td>:</td>
+        <td style="padding-right: 12px;">{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
+        <td><strong>Tahun Ajaran</strong></td>
+        <td>:</td>
+        <td>{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
     </tr>
     <tr>
-        <td style="vertical-align: top;"><strong>NISN</strong></td>
-        <td style="vertical-align: top;">:</td>
-        <td style="vertical-align: top; padding-right: 15px;">{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
-        <td style="vertical-align: top;"><strong>Semester</strong></td>
-        <td style="vertical-align: top;">:</td>
-        <td style="vertical-align: top;">{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
+        <td><strong>NISN</strong></td>
+        <td>:</td>
+        <td style="padding-right: 12px;">{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
+        <td><strong>Semester</strong></td>
+        <td>:</td>
+        <td>{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
     </tr>
 </table>
 
@@ -384,7 +480,7 @@
 @endforeach
 
 {{-- ===================== NARASI CATATAN 20 SIKAP MULIA ===================== --}}
-<div style="margin-top: 15px; margin-bottom: 15px;">
+<div style="margin-top: 15px; margin-bottom: 18px;">
     <div style="font-weight: bold; font-size: 12pt; margin-bottom: 6px; page-break-after: avoid;">
         Catatan 20 Sikap Mulia
     </div>
@@ -425,7 +521,7 @@
             </div>
             <div>
                 @if(!empty($tahunAjaranAktif->nuptk))
-                        NUPTK. {{ $tahunAjaranAktif->nuptk }}
+                    NUPTK. {{ $tahunAjaranAktif->nuptk }}
                 @else
                     NIPY. {{ $tahunAjaranAktif->nipy ?? '-' }}
                 @endif
@@ -436,72 +532,151 @@
 
 <div class="page-break"></div>
 
+{{-- ===================== TABEL CAPAIAN PERKEMBANGAN ===================== --}}
 <div class="title" style="margin-bottom: 15px;">
     <h3>LAPORAN PENCAPAIAN PERKEMBANGAN SISWA</h3>
 </div>
 
-<table class="table-biodata" style="margin-bottom: 15px; margin-left: 50px; width: 90%; table-layout: fixed; border-collapse: collapse;">
+<table class="table-meta">
     <tr>
-        <td style="width: 15%; vertical-align: top; white-space: nowrap;"><strong>Nama Siswa</strong></td>
-        <td style="width: 2%; vertical-align: top;">:</td>
-        <td style="width: 41%; vertical-align: top; padding-right: 15px; white-space: normal !important; word-wrap: break-word; overflow-wrap: break-word;">
-            {{ $anggotaKelas->siswa->nama_siswa ?? '-' }}
-        </td>
-        <td style="width: 18%; vertical-align: top; white-space: nowrap;"><strong>Kelompok Usia</strong></td>
-        <td style="width: 2%; vertical-align: top;">:</td>
-        <td style="width: 22%; vertical-align: top;">{{ $usia }} Tahun</td>
+        <td style="width: 16%;"><strong>Nama Siswa</strong></td>
+        <td style="width: 2%;">:</td>
+        <td style="width: 39%; padding-right: 12px;">{{ $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
+        <td style="width: 19%;"><strong>Kelompok Usia</strong></td>
+        <td style="width: 2%;">:</td>
+        <td style="width: 22%;">{{ $usia }} Tahun</td>
     </tr>
     <tr>
-        <td style="vertical-align: top;"><strong>NIS</strong></td>
-        <td style="vertical-align: top;">:</td>
-        <td style="vertical-align: top; padding-right: 15px;">{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
-        <td style="vertical-align: top;"><strong>Tahun Ajaran</strong></td>
-        <td style="vertical-align: top;">:</td>
-        <td style="vertical-align: top;">{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
+        <td><strong>NIS</strong></td>
+        <td>:</td>
+        <td style="padding-right: 12px;">{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
+        <td><strong>Tahun Ajaran</strong></td>
+        <td>:</td>
+        <td>{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
     </tr>
     <tr>
-        <td style="vertical-align: top;"><strong>NISN</strong></td>
-        <td style="vertical-align: top;">:</td>
-        <td style="vertical-align: top; padding-right: 15px;">{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
-        <td style="vertical-align: top;"><strong>Semester</strong></td>
-        <td style="vertical-align: top;">:</td>
-        <td style="vertical-align: top;">{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
+        <td><strong>NISN</strong></td>
+        <td>:</td>
+        <td style="padding-right: 12px;">{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
+        <td><strong>Semester</strong></td>
+        <td>:</td>
+        <td>{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
     </tr>
 </table>
 
-<br>
+@php $printedCapaianTable = 0; @endphp
 @foreach($daftarCapaian as $capaian)
     {{-- Sembunyikan bagian SKL agar tidak ikut tercetak di PDF --}}
     @if(stripos($capaian['judul_utama'] ?? '', 'skl') !== false)
         @continue
     @endif
 
-    <div class="kategori-title" style="font-weight: bold; margin-top: 12px; margin-bottom: 5px; page-break-after: avoid;">
-        {{ $capaian['judul_utama'] }}
-    </div>
-
     @if(!empty($capaian['is_split']))
-        @foreach($capaian['sub_grup'] as $namaSub => $indikators)
-            <div style="font-weight: bold; margin-top: 8px; margin-bottom: 5px; padding-left: 14px; page-break-after: avoid;">
-                {{ $loop->iteration }}. &nbsp; {{ $namaSub }}
+        @forelse($capaian['sub_grup'] as $namaSub => $indikators)
+            @php
+                $isFirstTable = $printedCapaianTable === 0;
+                $printedCapaianTable++;
+                $shouldKeep = !$isFirstTable || count($indikators) <= 10;
+            @endphp
+            <div @class(['keep-together' => $shouldKeep])>
+                @if($loop->first)
+                    <div class="kategori-title">{{ $capaian['judul_utama'] }}</div>
+                @endif
+                <div class="subkategori-title">{{ $loop->iteration }}.&nbsp;&nbsp;{{ $namaSub }}</div>
+
+                <table class="table-rapot">
+                    <colgroup>
+                        <col style="width: 6%;">
+                        <col style="width: 68%;">
+                        <col style="width: 6.5%;">
+                        <col style="width: 6.5%;">
+                        <col style="width: 6.5%;">
+                        <col style="width: 6.5%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th style="width: 6%;">NO.</th>
+                            <th style="width: 68%;">INDIKATOR</th>
+                            <th colspan="4" style="width: 26%; padding: 0;">
+                                <table class="thead-sub">
+                                    <tr>
+                                        <th colspan="4" class="thead-sub-top">CAPAIAN<br>PERKEMBANGAN</th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 25%;">BB</th>
+                                        <th style="width: 25%;">MB</th>
+                                        <th style="width: 25%;">BSH</th>
+                                        <th style="width: 25%;" class="last-col">BSB</th>
+                                    </tr>
+                                </table>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($indikators as $indikator)
+                            @php
+                                $item = $anggotaKelas?->hasilCapaian?->first(function($h) use ($indikator) {
+                                    return $h->indikator_id == $indikator->id;
+                                });
+                                $nilai = $item ? strtoupper(trim($item->nilai)) : null;
+                            @endphp
+                            <tr>
+                                <td>{{ $loop->iteration }}.</td>
+                                <td class="col-justify">{{ $indikator->nama_indikator }}</td>
+                                @foreach($opsiNilai as $opsi)
+                                    <td>@if($nilai == $opsi){!! $centang !!}@endif</td>
+                                @endforeach
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="empty-row">Belum ada indikator</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
+        @empty
+            <div class="kategori-title">{{ $capaian['judul_utama'] }}</div>
+        @endforelse
+    @else
+        @php
+            $isFirstTable = $printedCapaianTable === 0;
+            $printedCapaianTable++;
+            $shouldKeep = !$isFirstTable || count($capaian['indikators']) <= 10;
+        @endphp
+        <div @class(['keep-together' => $shouldKeep])>
+            <div class="kategori-title">{{ $capaian['judul_utama'] }}</div>
 
             <table class="table-rapot">
+                <colgroup>
+                    <col style="width: 6%;">
+                    <col style="width: 68%;">
+                    <col style="width: 6.5%;">
+                    <col style="width: 6.5%;">
+                    <col style="width: 6.5%;">
+                    <col style="width: 6.5%;">
+                </colgroup>
                 <thead>
-                    <tr style="font-weight: bold;">
-                        <th rowspan="2" style="width: 6%;">NO.</th>
-                        <th rowspan="2" style="width: 68%;">INDIKATOR</th>
-                        <th colspan="4" style="width: 26%;">CAPAIAN PERKEMBANGAN</th>
-                    </tr>
-                    <tr style="font-weight: bold;">
-                        <th style="width: 6.5%;">BB</th>
-                        <th style="width: 6.5%;">MB</th>
-                        <th style="width: 6.5%;">BSH</th>
-                        <th style="width: 6.5%;">BSB</th>
+                    <tr>
+                        <th style="width: 6%;">NO.</th>
+                        <th style="width: 68%;">INDIKATOR</th>
+                        <th colspan="4" style="width: 26%; padding: 0;">
+                            <table class="thead-sub">
+                                <tr>
+                                    <th colspan="4" class="thead-sub-top">CAPAIAN<br>PERKEMBANGAN</th>
+                                </tr>
+                                <tr>
+                                    <th style="width: 25%;">BB</th>
+                                    <th style="width: 25%;">MB</th>
+                                    <th style="width: 25%;">BSH</th>
+                                    <th style="width: 25%;" class="last-col">BSB</th>
+                                </tr>
+                            </table>
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($indikators as $indikator)
+                    @forelse($capaian['indikators'] as $indikator)
                         @php
                             $item = $anggotaKelas?->hasilCapaian?->first(function($h) use ($indikator) {
                                 return $h->indikator_id == $indikator->id;
@@ -517,103 +692,75 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" style="text-align: center; color: #777; font-style: italic; padding: 6px;">
-                                Belum ada indikator
-                            </td>
+                            <td colspan="6" class="empty-row">Belum ada indikator</td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
-        @endforeach
-    @else
-        <table class="table-rapot">
-            <thead>
-                <tr style="font-weight: bold;">
-                    <th rowspan="2" style="width: 6%;">NO.</th>
-                    <th rowspan="2" style="width: 68%;">INDIKATOR</th>
-                    <th colspan="4" style="width: 26%;">CAPAIAN PERKEMBANGAN</th>
-                </tr>
-                <tr style="font-weight: bold;">
-                    <th style="width: 6.5%;">BB</th>
-                    <th style="width: 6.5%;">MB</th>
-                    <th style="width: 6.5%;">BSH</th>
-                    <th style="width: 6.5%;">BSB</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($capaian['indikators'] as $indikator)
-                    @php
-                        $item = $anggotaKelas?->hasilCapaian?->first(function($h) use ($indikator) {
-                            return $h->indikator_id == $indikator->id;
-                        });
-                        $nilai = $item ? strtoupper(trim($item->nilai)) : null;
-                    @endphp
-                    <tr>
-                        <td>{{ $loop->iteration }}.</td>
-                        <td class="col-justify">{{ $indikator->nama_indikator }}</td>
-                        @foreach($opsiNilai as $opsi)
-                            <td>@if($nilai == $opsi){!! $centang !!}@endif</td>
-                        @endforeach
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="6" style="text-align: center; color: #777; font-style: italic; padding: 6px;">
-                            Belum ada indikator
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+        </div>
     @endif
 @endforeach
 
 <div class="page-break"></div>
 
+{{-- ===================== LAPORAN PERKEMBANGAN HAFALAN ===================== --}}
 <div class="title" style="margin-bottom: 15px;">
     <h3>LAPORAN PERKEMBANGAN HAFALAN</h3>
 </div>
 
-<table class="table-biodata" style="margin-bottom: 15px; margin-left: 50px; width: 90%; table-layout: fixed; border-collapse: collapse;">
+<table class="table-meta">
     <tr>
-        <td style="width: 15%; vertical-align: top; white-space: nowrap;"><strong>Nama Siswa</strong></td>
-        <td style="width: 2%; vertical-align: top;">:</td>
-        <td style="width: 41%; vertical-align: top; padding-right: 15px; white-space: normal !important; word-wrap: break-word; overflow-wrap: break-word;">
-            {{ $anggotaKelas->siswa->nama_siswa ?? '-' }}
-        </td>
-        <td style="width: 18%; vertical-align: top; white-space: nowrap;"><strong>Kelompok Usia</strong></td>
-        <td style="width: 2%; vertical-align: top;">:</td>
-        <td style="width: 22%; vertical-align: top;">{{ $usia }} Tahun</td>
+        <td style="width: 16%;"><strong>Nama Siswa</strong></td>
+        <td style="width: 2%;">:</td>
+        <td style="width: 39%; padding-right: 12px;">{{ $anggotaKelas->siswa->nama_siswa ?? '-' }}</td>
+        <td style="width: 19%;"><strong>Kelompok Usia</strong></td>
+        <td style="width: 2%;">:</td>
+        <td style="width: 22%;">{{ $usia }} Tahun</td>
     </tr>
     <tr>
-        <td style="vertical-align: top;"><strong>NIS</strong></td>
-        <td style="vertical-align: top;">:</td>
-        <td style="vertical-align: top; padding-right: 15px;">{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
-        <td style="vertical-align: top;"><strong>Tahun Ajaran</strong></td>
-        <td style="vertical-align: top;">:</td>
-        <td style="vertical-align: top;">{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
+        <td><strong>NIS</strong></td>
+        <td>:</td>
+        <td style="padding-right: 12px;">{{ $anggotaKelas->siswa->nis ?? '-' }}</td>
+        <td><strong>Tahun Ajaran</strong></td>
+        <td>:</td>
+        <td>{{ $tahunAjaranAktif->tahun_ajaran ?? '2023/2024' }}</td>
     </tr>
     <tr>
-        <td style="vertical-align: top;"><strong>NISN</strong></td>
-        <td style="vertical-align: top;">:</td>
-        <td style="vertical-align: top; padding-right: 15px;">{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
-        <td style="vertical-align: top;"><strong>Semester</strong></td>
-        <td style="vertical-align: top;">:</td>
-        <td style="vertical-align: top;">{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
+        <td><strong>NISN</strong></td>
+        <td>:</td>
+        <td style="padding-right: 12px;">{{ $anggotaKelas->siswa->nisn ?? '-' }}</td>
+        <td><strong>Semester</strong></td>
+        <td>:</td>
+        <td>{{ $tahunAjaranAktif->semester ?? 'ganjil' }}</td>
     </tr>
 </table>
 
 <table class="table-rapot">
+    <colgroup>
+        <col style="width: 6%;">
+        <col style="width: 68%;">
+        <col style="width: 6.5%;">
+        <col style="width: 6.5%;">
+        <col style="width: 6.5%;">
+        <col style="width: 6.5%;">
+    </colgroup>
     <thead>
-        <tr style="font-weight: bold;">
-            <th rowspan="2" style="width: 6%;">NO.</th>
-            <th rowspan="2" style="width: 68%;">MATERI</th>
-            <th colspan="4" style="width: 26%;">CAPAIAN PERKEMBANGAN</th>
-        </tr>
-        <tr style="font-weight: bold;">
-            <th style="width: 6.5%;">BB</th>
-            <th style="width: 6.5%;">MB</th>
-            <th style="width: 6.5%;">BSH</th>
-            <th style="width: 6.5%;">BSB</th>
+        <tr>
+            <th style="width: 6%;">NO.</th>
+            <th style="width: 68%;">MATERI</th>
+            <th colspan="4" style="width: 26%; padding: 0;">
+                <table class="thead-sub">
+                    <tr>
+                        <th colspan="4" class="thead-sub-top">CAPAIAN<br>PERKEMBANGAN</th>
+                    </tr>
+                    <tr>
+                        <th style="width: 25%;">BB</th>
+                        <th style="width: 25%;">MB</th>
+                        <th style="width: 25%;">BSH</th>
+                        <th style="width: 25%;" class="last-col">BSB</th>
+                    </tr>
+                </table>
+            </th>
         </tr>
     </thead>
     <tbody>
@@ -629,11 +776,11 @@
                 $isHadits = stripos($judulHafalan, 'hadits') !== false;
 
                 $kategoriSingleRow = [
-                    'nama-nama-nabi', 
-                    'nama-nama-malaikat', 
-                    'rukun-iman', 
-                    'praktik-wudhu', 
-                    'praktik-shalat'
+                    'nama-nama-nabi',
+                    'nama-nama-malaikat',
+                    'rukun-iman',
+                    'praktik-wudhu',
+                    'praktik-shalat',
                 ];
                 $isSingleRow = in_array($namaJudulLower, $kategoriSingleRow);
             @endphp
@@ -647,24 +794,16 @@
                     $nilaiHafalan = $itemHafalan ? strtoupper(trim($itemHafalan->nilai)) : null;
                 @endphp
                 <tr>
-                    <td style="font-weight: bold; text-align: center; vertical-align: middle;">
-                        {{ $loop->iteration }}.
-                    </td>
-                    <td style="font-weight: bold; text-align: left; padding-left: 8px;">
-                        {{ $namaJudulClean }}
-                    </td>
+                    <td style="font-weight: bold;">{{ $loop->iteration }}.</td>
+                    <td class="col-left" style="font-weight: bold;">{{ $namaJudulClean }}</td>
                     @foreach($opsiNilai as $opsi)
-                        <td style="vertical-align: middle; text-align: center;">@if($nilaiHafalan == $opsi){!! $centang !!}@endif</td>
+                        <td>@if($nilaiHafalan == $opsi){!! $centang !!}@endif</td>
                     @endforeach
                 </tr>
             @else
-                <tr>
-                    <td style="font-weight: bold; text-align: center; vertical-align: top;">
-                        {{ $loop->iteration }}.
-                    </td>
-                    <td style="font-weight: bold; text-align: left; padding-left: 8px;" colspan="5">
-                        {{ $namaJudulClean }}
-                    </td>
+                <tr style="page-break-after: avoid; break-after: avoid;">
+                    <td style="font-weight: bold; vertical-align: top;">{{ $loop->iteration }}.</td>
+                    <td class="col-left" style="font-weight: bold;" colspan="5">{{ $namaJudulClean }}</td>
                 </tr>
 
                 @forelse($materis as $subIndex => $materi)
@@ -672,7 +811,7 @@
                         $itemHafalan = $anggotaKelas?->nilaiHafalan?->first(function($nh) use ($materi) {
                             return $nh->materi_id == $materi->id;
                         });
-                        
+
                         if (!$itemHafalan && $isTahsin) {
                             $itemHafalan = $anggotaKelas?->nilaiHafalan?->first(function($nh) {
                                 return !empty($nh->jilid) || !empty($nh->halaman);
@@ -683,27 +822,27 @@
                     @endphp
                     <tr>
                         <td></td>
-                        <td style="text-align: left; padding-left: 15px;">
+                        <td class="col-left" style="padding-left: 12px;">
                             @if($isTahsin)
                                 <div>{!! e($materi->nama_materi ?? '-') !!} {{ $itemHafalan->jilid ?? '' }} {{ $itemHafalan->halaman ?? '' }}</div>
                             @else
-                                <table style="width: 100%; border-collapse: collapse; border: none;">
+                                <table class="table-nested">
                                     <tr>
-                                        <td style="width: 25px; border: none; vertical-align: top; padding: 0; text-align: left;">
-                                            {{ $subIndex + 1 }}.
-                                        </td>
-                                        <td style="border: none; vertical-align: top; padding: 0; text-align: left;">
+                                        <td style="width: 20px;">{{ $subIndex + 1 }}.</td>
+                                        <td>
                                             @if($isHadits)
                                                 @php $lines = explode("\n", str_replace(["\r\n", "\r"], "\n", trim($materi->nama_materi ?? ''))); @endphp
                                                 @foreach($lines as $lineIndex => $line)
                                                     @if($lineIndex == 1)
-                                                        <div style="font-style: italic;">{!! e($line) ?? '' !!}</div>
+                                                        <div class="arabic-hadits">
+                                                            {!! nl2br(e($arabic->utf8Glyphs(trim($line), 50)), false) !!}
+                                                        </div>
                                                     @else
-                                                        <div>{!! e($line) ?? '' !!}</div>
+                                                        <div>{!! $arabic->formatInlineArabic(trim($line), 50) !!}</div>
                                                     @endif
                                                 @endforeach
                                             @else
-                                                {!! nl2br(e($materi->nama_materi ?? '-')) !!}
+                                                {!! $arabic->formatInlineArabic($materi->nama_materi ?? '-', 50) !!}
                                             @endif
                                         </td>
                                     </tr>
@@ -711,13 +850,13 @@
                             @endif
                         </td>
                         @foreach($opsiNilai as $opsi)
-                            <td style="vertical-align: middle; text-align: center;">@if($nilaiHafalan == $opsi){!! $centang !!}@endif</td>
+                            <td>@if($nilaiHafalan == $opsi){!! $centang !!}@endif</td>
                         @endforeach
                     </tr>
                 @empty
                     <tr>
                         <td></td>
-                        <td colspan="5" style="text-align: left; padding-left: 15px; color: #777;">- Belum ada materi -</td>
+                        <td colspan="5" class="col-left" style="padding-left: 12px; color: #777;">- Belum ada materi -</td>
                     </tr>
                 @endforelse
             @endif
@@ -727,16 +866,18 @@
 
 <div class="page-break"></div>
 
+{{-- ===================== LAPORAN KESEHATAN ===================== --}}
 <div class="content">
     <h3 style="text-align: center; line-height: 1.6; font-weight: bold; font-size: 18px;">
         LAPORAN KESEHATAN
     </h3>
 </div>
 
-<p style="font-weight: bold; margin-top: 10px; margin-bottom: 3px; text-align: left;">I. KEBERSIHAN PRIBADI</p>
-<table border="1" cellspacing="0" cellpadding="2" style="width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center;">
+<div class="keep-together">
+    <p style="font-weight: bold; margin-top: 14px; margin-bottom: 5px; text-align: left;">I. KEBERSIHAN PRIBADI</p>
+    <table class="table-rapot table-compact">
     <thead>
-        <tr style="font-weight: bold;">
+        <tr>
             <th style="width: 6%;">NO.</th>
             <th style="width: 38%;">KEADAAN</th>
             <th style="width: 16%;">BERSIH</th>
@@ -747,87 +888,90 @@
     <tbody>
         <tr>
             <td>1</td>
-            <td style="text-align: left; padding-left: 8px;">Pakaian</td>
+            <td class="col-left">Pakaian</td>
             <td>@if(strtolower($anggotaKelas?->kebersihanSiswa?->hasil_pakaian) == 'bersih'){!! $centang !!}@endif</td>
             <td>@if(strtolower($anggotaKelas?->kebersihanSiswa?->hasil_pakaian) == 'kotor'){!! $centang !!}@endif</td>
-            <td style="text-align: center;">{{ $anggotaKelas?->kesehatanSiswa?->keterangan }}</td>
+            <td>{{ $anggotaKelas?->kesehatanSiswa?->keterangan }}</td>
         </tr>
         <tr>
             <td>2</td>
-            <td style="text-align: left; padding-left: 8px;">Kuku</td>
+            <td class="col-left">Kuku</td>
             <td>@if(strtolower($anggotaKelas?->kebersihanSiswa?->hasil_kuku) == 'bersih'){!! $centang !!}@endif</td>
             <td>@if(strtolower($anggotaKelas?->kebersihanSiswa?->hasil_kuku) == 'kotor'){!! $centang !!}@endif</td>
             <td></td>
         </tr>
         <tr>
             <td>3</td>
-            <td style="text-align: left; padding-left: 8px;">Rambut</td>
+            <td class="col-left">Rambut</td>
             <td>@if(strtolower($anggotaKelas?->kebersihanSiswa?->hasil_rambut) == 'bersih'){!! $centang !!}@endif</td>
             <td>@if(strtolower($anggotaKelas?->kebersihanSiswa?->hasil_rambut) == 'kotor'){!! $centang !!}@endif</td>
             <td></td>
         </tr>
         <tr>
             <td>4</td>
-            <td style="text-align: left; padding-left: 8px;">Kulit</td>
+            <td class="col-left">Kulit</td>
             <td>@if(strtolower($anggotaKelas?->kebersihanSiswa?->hasil_kulit) == 'bersih'){!! $centang !!}@endif</td>
             <td>@if(strtolower($anggotaKelas?->kebersihanSiswa?->hasil_kulit) == 'kotor'){!! $centang !!}@endif</td>
             <td></td>
         </tr>
     </tbody>
-</table>
+    </table>
+</div>
 
-<p style="font-weight: bold; margin-top: 10px; margin-bottom: 3px; text-align: left;">II. KONDISI TUBUH</p>
-<table border="1" cellspacing="0" cellpadding="2" style="width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center;">
+<div class="keep-together">
+    <p style="font-weight: bold; margin-top: 16px; margin-bottom: 5px; text-align: left;">II. KONDISI TUBUH</p>
+    <table class="table-rapot table-compact">
     <thead>
-        <tr style="font-weight: bold;">
+        <tr>
             <th style="width: 6%;">NO.</th>
-            <th style="width: 40%;">KONDISI</th>
+            <th style="width: 44%;">KONDISI</th>
             <th style="width: 50%;">KETERANGAN</th>
         </tr>
     </thead>
     <tbody>
         <tr>
             <td>1</td>
-            <td style="text-align: left; padding-left: 8px;">Mata</td>
+            <td class="col-left">Mata</td>
             <td>{{ $anggotaKelas?->kesehatanMata?->kesehatan_mata ?? '-' }}</td>
         </tr>
         <tr>
             <td>2</td>
-            <td style="text-align: left; padding-left: 8px;">Telinga</td>
+            <td class="col-left">Telinga</td>
             <td>{{ $anggotaKelas?->kesehatanTelinga?->kesehatan_telinga ?? '-' }}</td>
         </tr>
         <tr>
             <td>3</td>
-            <td style="text-align: left; padding-left: 8px;">Gigi</td>
+            <td class="col-left">Gigi</td>
             <td>{{ $anggotaKelas?->kesehatanGigi?->kesehatan_gigi ?? '-' }}</td>
         </tr>
         <tr>
             <td>4</td>
-            <td style="text-align: left; padding-left: 8px;">Mulut</td>
+            <td class="col-left">Mulut</td>
             <td>{{ $anggotaKelas?->kesehatanMulut?->kesehatan_mulut ?? '-' }}</td>
         </tr>
         <tr>
             <td>5</td>
-            <td style="text-align: left; padding-left: 8px;">Berat Badan</td>
+            <td class="col-left">Berat Badan</td>
             <td>{{ $anggotaKelas?->kondisiTubuh?->berat_badan ?? '-' }} Kg</td>
         </tr>
         <tr>
             <td>6</td>
-            <td style="text-align: left; padding-left: 8px;">Tinggi Badan</td>
+            <td class="col-left">Tinggi Badan</td>
             <td>{{ $anggotaKelas?->kondisiTubuh?->tinggi_badan ?? '-' }} Cm</td>
         </tr>
         <tr>
             <td>7</td>
-            <td style="text-align: left; padding-left: 8px;">LILA</td>
+            <td class="col-left">LILA</td>
             <td>{{ $anggotaKelas?->kondisiTubuh?->lila ?? '-' }} Cm</td>
         </tr>
         <tr>
             <td>8</td>
-            <td style="text-align: left; padding-left: 8px;">LIKA</td>
+            <td class="col-left">LIKA</td>
             <td>{{ $anggotaKelas?->kondisiTubuh?->lika ?? '-' }} Cm</td>
         </tr>
     </tbody>
 </table>
+</div>
 
 <div class="page-break"></div>
 
