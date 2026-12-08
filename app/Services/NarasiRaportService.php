@@ -201,10 +201,25 @@ class NarasiRaportService
             return '';
         }
 
+        $awalanDihapus = ['Anak mampu', 'Anak dapat', 'Anak', 'Peserta didik mampu', 'Peserta didik'];
+        foreach ($awalanDihapus as $awalan) {
+            if (stripos($teks, $awalan) === 0) {
+                $teks = trim(mb_substr($teks, mb_strlen($awalan)));
+                break;
+            }
+        }
+
+        $kataPertama = explode(' ', $teks)[0] ?? '';
+        if (mb_strtoupper($kataPertama) !== $kataPertama && !in_array($kataPertama, ['Allah', 'Asmaul', 'Islam', 'Indonesia', 'Hari'])) {
+            $teks = mb_strtolower(mb_substr($teks, 0, 1)) . mb_substr($teks, 1);
+        }
+
         $kataPertama = explode(' ', $teks)[0];
         if (mb_strtoupper($kataPertama) !== $kataPertama && !in_array($kataPertama, ['Allah', 'Asmaul', 'Islam', 'Indonesia', 'Hari'])) {
             $teks = mb_strtolower(mb_substr($teks, 0, 1)) . mb_substr($teks, 1);
         }
+
+        
 
         return $teks;
     }
@@ -277,4 +292,6 @@ class NarasiRaportService
 
         return implode('', $html);
     }
+    
+    
 }

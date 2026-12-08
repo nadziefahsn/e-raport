@@ -28,7 +28,7 @@ class NilaiHafalanController extends Controller
             'doa-harian'           => 'doa harian',      
             'tahfidz-alquran'      => 'tahfidz al-quran',  
             'hadits'               => 'hadits',          
-            'praktik-ibadah'       => ['nama-nama nabi', 'rukun iman', 'wudhu', 'shalat'], 
+            'praktik'       => ['nama-nama nabi', 'rukun iman', 'wudhu', 'shalat'], 
             'meniru-gerakan-wudhu' => 'meniru gerakan wudhu',
         ];
 
@@ -115,7 +115,7 @@ class NilaiHafalanController extends Controller
         $masterMateri = Materi::where('jenjang', $jenjangTujuan)
             ->whereTahunAjaranId($tahunAjaranAktif->id)
             ->where(function($query) use ($catInfo, $kategori) {
-                if ($kategori === 'praktik-ibadah') {
+                if ($kategori === 'praktik') {
                     $query->where('kode', 'like', 'PI-%');
                 } else {
                     $query->whereIn('capaian_hafalan_id', $catInfo['ids'])
@@ -136,7 +136,7 @@ class NilaiHafalanController extends Controller
                 $query->where('jenjang', $jenjangTujuan)
                     ->whereTahunAjaranId($tahunAjaranAktif->id)
                     ->where(function($q) use ($catInfo, $kategori) {
-                        if ($kategori === 'praktik-ibadah') {
+                        if ($kategori === 'praktik') {
                             $q->where('kode', 'like', 'PI-%');
                         } else {
                             $q->whereIn('capaian_hafalan_id', $catInfo['ids'])
