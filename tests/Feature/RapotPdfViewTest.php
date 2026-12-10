@@ -165,6 +165,9 @@ class RapotPdfViewTest extends TestCase
         $this->assertStringContainsString($expectedDoaHtml, $html);
         $this->assertStringContainsString('<br>', $html);
         $this->assertStringContainsString('Menuntut ilmu wajib bagi setiap muslim', $html);
+        $this->assertStringContainsString('logo_tk.png', $html);
+        $this->assertStringContainsString('footer.png', $html);
+        $this->assertStringContainsString('Nama Peserta Didik', $html);
         $this->assertStringContainsString('class="table-rapot"', $html);
         $this->assertStringContainsString('class="col-justify"', $html);
         $this->assertStringContainsString('class="thead-sub"', $html);

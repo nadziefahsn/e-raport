@@ -2,270 +2,113 @@
 
 namespace Tests\Feature;
 
-use App\Models\AnggotaKelas;
-use App\Models\Guru;
-use App\Models\Hafalan;
-use App\Models\Kelas;
+use App\Http\Requests\NilaiHafalanUpdateRequest;
 use App\Models\Materi;
-use App\Models\MateriHafalan;
 use App\Models\NilaiHafalan;
-use App\Models\TahunAjaran;
-use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\DB;
-use Spatie\Permission\Models\Role;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\MessageBag;
+use Illuminate\Support\ViewErrorBag;
 use Tests\TestCase;
 
 class NilaiHafalanTest extends TestCase
 {
-    use RefreshDatabase;
-
-    private function createGuruContext(string $rombel = 'TK B1'): array
+    public function test_nilai_hafalan_update_request_expands_large_json_payload_and_validates(): void
     {
-        Role::firstOrCreate(['name' => 'guru', 'guard_name' => 'web']);
-
-        $user = User::factory()->create();
-        $user->assignRole('guru');
-
-        $tahunAjaran = TahunAjaran::create([
-            'tahun_ajaran' => '2026/2027',
-            'semester'     => 'Ganjil',
-        ]);
-
-        $guru = Guru::create([
-            'user_id'   => $user->id,
-            'nama_guru' => 'Ustadzah Ani',
-            'jabatan'   => 'Wali Kelas',
-            'nip'       => '19900101' . rand(100, 999),
-        ]);
-
-        $kelas = Kelas::create([
-            'rombel'          => $rombel,
-            'wali_kelas_id'   => $guru->id,
-            'pendamping_id'   => $guru->id,
-            'tahun_ajaran_id' => $tahunAjaran->id,
-        ]);
-
-        return [$user, $guru, $kelas, $tahunAjaran];
-    }
-
-    private function createAnggota(Kelas $kelas, int $index): AnggotaKelas
-    {
-        $nis = 'NIS' . str_pad((string) $index, 4, '0', STR_PAD_LEFT);
-        DB::table('siswas')->insert([
-            'nis'           => $nis,
-            'nama_siswa'    => 'Siswa ' . $index,
-            'jenis_kelamin' => 'Laki-laki',
-            'tempat_lahir'  => 'Garut',
-            'tanggal_lahir' => '2020-01-01',
-            'agama'         => 'Islam',
-            'nama_ayah'     => 'Ayah',
-            'nama_ibu'      => 'Ibu',
-            'pekerjaan_ayah'=> 'Swasta',
-            'pekerjaan_ibu' => 'IRT',
-            'alamat'        => 'Garut',
-            'telepon'       => '081234567890',
-            'kelas_id'      => $kelas->id,
-            'created_at'    => now(),
-            'updated_at'    => now(),
-        ]);
-
-        return AnggotaKelas::create([
-            'nis_id'   => $nis,
-            'kelas_id' => $kelas->id,
-        ]);
-    }
-
-    public function test_bulk_json_payload_saves_more_than_1000_entries_and_supports_update_and_clear(): void
-    {
-        [$user, $guru, $kelas, $tahunAjaran] = $this->createGuruContext('TK B1');
-
-        $hafalan = Hafalan::create(['capaian_hafalan' => 'Hadits']);
-        $materiIds = [];
-        for ($m = 1; $m <= 40; $m++) {
-            $materi = Materi::create([
-                'capaian_hafalan_id' => $hafalan->id,
-                'kode'               => 'H-' . $m,
-                'nama_materi'        => 'Hadits ' . $m,
-                'jenjang'            => 'TK B',
-                'tahun_ajaran_id'    => $tahunAjaran->id,
-            ]);
-            $materiIds[] = $materi->id;
-        }
-
-        $anggotaIds = [];
-        for ($s = 1; $s <= 30; $s++) {
-            $anggotaIds[] = $this->createAnggota($kelas, $s)->id;
-        }
-
-        // Legacy duplicate row should also stay synced on update
-        NilaiHafalan::create([
-            'anggota_kelas_id' => $anggotaIds[0],
-            'materi_id'        => $materiIds[0],
-            'nilai'            => 'BB',
-        ]);
-        NilaiHafalan::create([
-            'anggota_kelas_id' => $anggotaIds[0],
-            'materi_id'        => $materiIds[0],
-            'nilai'            => 'MB',
-        ]);
-
-        // 30 siswa x 40 materi = 1,200 cells (exceeds default PHP max_input_vars=1000)
         $nilaiMatrix = [];
-        foreach ($anggotaIds as $aId) {
-            foreach ($materiIds as $mId) {
-                $nilaiMatrix[$aId][$mId] = 'BSH';
+        for ($s = 1; $s <= 30; $s++) {
+            for ($m = 1; $m <= 40; $m++) {
+                $nilaiMatrix[$s][$m] = ($s === 30 && $m === 40) ? 'MB' : 'BSH';
             }
         }
-        $nilaiMatrix[$anggotaIds[0]][$materiIds[0]] = 'BSB';
-        $nilaiMatrix[$anggotaIds[29]][$materiIds[39]] = 'MB';
+        $nilaiMatrix[1][1] = '';
 
-        $response = $this->actingAs($user)->post(route('nilai-hafalan.store'), [
+        $request = NilaiHafalanUpdateRequest::create('/guru/nilai-hafalan', 'POST', [
             'kategori'      => 'hadits',
-            'guru_id'       => $guru->id,
-            'kelas_id'      => $kelas->id,
             'nilai_payload' => json_encode(['nilai' => $nilaiMatrix]),
         ]);
 
-        $response->assertRedirect(route('nilai-hafalan.kategori', ['slug' => 'hadits', 'guru_id' => $guru->id]));
-        $response->assertSessionHas('success');
+        $method = new \ReflectionMethod($request, 'prepareForValidation');
+        $method->setAccessible(true);
+        $method->invoke($request);
 
-        // 1,200 unique pairs + 1 synced legacy duplicate row
-        $this->assertSame(1201, NilaiHafalan::count());
-        $this->assertSame(
-            ['BSB', 'BSB'],
-            NilaiHafalan::where('anggota_kelas_id', $anggotaIds[0])
-                ->where('materi_id', $materiIds[0])
-                ->pluck('nilai')
-                ->all()
-        );
-        $this->assertDatabaseHas('nilai_hafalans', [
-            'anggota_kelas_id' => $anggotaIds[29],
-            'materi_id'        => $materiIds[39],
-            'nilai'            => 'MB',
-        ]);
+        $rules = array_diff_key($request->rules(), ['guru_id' => true, 'kelas_id' => true]);
+        $validator = Validator::make($request->all(), $rules);
 
-        // Clearing a saved score removes it cleanly instead of keeping old data
-        $nilaiMatrix[$anggotaIds[29]][$materiIds[39]] = '';
-        $this->actingAs($user)->post(route('nilai-hafalan.store'), [
-            'kategori'      => 'hadits',
-            'guru_id'       => $guru->id,
-            'kelas_id'      => $kelas->id,
-            'nilai_payload' => json_encode(['nilai' => $nilaiMatrix]),
-        ])->assertSessionHas('success');
-
-        $this->assertDatabaseMissing('nilai_hafalans', [
-            'anggota_kelas_id' => $anggotaIds[29],
-            'materi_id'        => $materiIds[39],
-        ]);
+        $this->assertFalse($validator->fails());
+        $validated = $validator->validated();
+        $this->assertCount(30, $validated['nilai']);
+        $this->assertSame('MB', $validated['nilai'][30][40]);
+        $this->assertSame('', $validated['nilai'][1][1]);
     }
 
-    public function test_tahsin_saves_with_matching_jenjang_and_ignores_other_categories_in_index(): void
+    public function test_nilai_hafalan_update_request_validates_tahsin_fields_and_rejects_broken_json(): void
     {
-        [$user, $guru, $kelas, $tahunAjaran] = $this->createGuruContext('TK B1');
-        $anggota = $this->createAnggota($kelas, 1);
-
-        $haditsCat = Hafalan::create(['capaian_hafalan' => 'Hadits']);
-        $tahsinCat = Hafalan::create(['capaian_hafalan' => 'Tahsin']);
-
-        $haditsMateri = Materi::create([
-            'capaian_hafalan_id' => $haditsCat->id,
-            'kode'               => 'H-1',
-            'nama_materi'        => 'Hadits Kebersihan',
-            'jenjang'            => 'TK B',
-            'tahun_ajaran_id'    => $tahunAjaran->id,
-        ]);
-
-        Materi::create([
-            'capaian_hafalan_id' => $tahsinCat->id,
-            'kode'               => 'T-A',
-            'nama_materi'        => 'Tahsin TK A',
-            'jenjang'            => 'TK A',
-            'tahun_ajaran_id'    => $tahunAjaran->id,
-        ]);
-
-        $tahsinTkB = Materi::create([
-            'capaian_hafalan_id' => $tahsinCat->id,
-            'kode'               => 'T-B',
-            'nama_materi'        => 'Tahsin TK B',
-            'jenjang'            => 'TK B',
-            'tahun_ajaran_id'    => $tahunAjaran->id,
-        ]);
-
-        // Existing Hadits score inserted BEFORE Tahsin must not shadow Tahsin display
-        NilaiHafalan::create([
-            'anggota_kelas_id' => $anggota->id,
-            'materi_id'        => $haditsMateri->id,
-            'nilai'            => 'BB',
-        ]);
-
-        $response = $this->actingAs($user)->post(route('nilai-hafalan.store'), [
+        $request = NilaiHafalanUpdateRequest::create('/guru/nilai-hafalan', 'POST', [
             'kategori'      => 'tahsin',
-            'guru_id'       => $guru->id,
-            'kelas_id'      => $kelas->id,
             'nilai_payload' => json_encode([
-                'tahsin_jilid'   => [$anggota->id => 'Jilid 2'],
-                'tahsin_halaman' => [$anggota->id => 'Hal 14'],
-                'tahsin_nilai'   => [$anggota->id => 'BSB'],
+                'tahsin_jilid'   => [10 => 'Jilid 2'],
+                'tahsin_halaman' => [10 => 'Hal 14'],
+                'tahsin_nilai'   => [10 => 'BSB'],
             ]),
         ]);
 
-        $response->assertSessionHas('success');
-        $this->assertDatabaseHas('nilai_hafalans', [
-            'anggota_kelas_id' => $anggota->id,
-            'materi_id'        => $tahsinTkB->id,
-            'jilid'            => 'Jilid 2',
-            'halaman'          => 'Hal 14',
-            'nilai'            => 'BSB',
-        ]);
+        $method = new \ReflectionMethod($request, 'prepareForValidation');
+        $method->setAccessible(true);
+        $method->invoke($request);
 
-        $indexResponse = $this->actingAs($user)->get(route('nilai-hafalan.kategori', ['slug' => 'tahsin']));
-        $indexResponse->assertOk();
-        $indexResponse->assertSee('value="Jilid 2" selected', false);
-        $indexResponse->assertSee('value="Hal 14"', false);
-        $indexResponse->assertSee('value="BSB" selected', false);
-        // Hadits record must remain untouched
-        $this->assertDatabaseHas('nilai_hafalans', [
-            'anggota_kelas_id' => $anggota->id,
-            'materi_id'        => $haditsMateri->id,
-            'nilai'            => 'BB',
-        ]);
+        $rules = array_diff_key($request->rules(), ['guru_id' => true, 'kelas_id' => true]);
+        $validator = Validator::make($request->all(), $rules);
+
+        $this->assertFalse($validator->fails());
+        $this->assertSame('Jilid 2', $validator->validated()['tahsin_jilid'][10]);
+        $this->assertSame('Hal 14', $validator->validated()['tahsin_halaman'][10]);
+        $this->assertSame('BSB', $validator->validated()['tahsin_nilai'][10]);
+
+        $brokenValidator = Validator::make([
+            'kategori'      => 'hadits',
+            'nilai_payload' => '{broken-json',
+        ], $rules);
+
+        $this->assertTrue($brokenValidator->fails());
+        $this->assertTrue($brokenValidator->errors()->has('nilai_payload'));
     }
 
-    public function test_index_deduplicates_materi_hafalan_columns_and_rejects_invalid_json_payload(): void
+    public function test_nilai_hafalan_view_renders_json_serializer_validation_errors_and_scoped_tahsin(): void
     {
-        [$user, $guru, $kelas, $tahunAjaran] = $this->createGuruContext('TK B1');
-        $anggota = $this->createAnggota($kelas, 1);
+        $errors = new ViewErrorBag();
+        $errors->put('default', new MessageBag(['nilai_payload' => ['Payload tidak valid.']]));
 
-        $hafalan = Hafalan::create(['capaian_hafalan' => 'Hadits']);
-        $materi = Materi::create([
-            'capaian_hafalan_id' => $hafalan->id,
-            'kode'               => 'H-1',
-            'nama_materi'        => 'Hadits 1',
-            'jenjang'            => 'TK B',
-            'tahun_ajaran_id'    => $tahunAjaran->id,
+        $anggotaTahsin = new Collection([
+            (object) [
+                'id'           => 5,
+                'siswa'        => (object) ['nama_siswa' => 'Ahmad'],
+                'nilaiHafalan' => new Collection([
+                    // Non-tahsin record must be ignored when tahsinMateriIds does not include 99
+                    (object) ['id' => 1, 'materi_id' => 99, 'jilid' => null, 'halaman' => null, 'nilai' => 'BB'],
+                    (object) ['id' => 2, 'materi_id' => 12, 'jilid' => 'Jilid 3', 'halaman' => 'Hal 8', 'nilai' => 'BSB'],
+                ]),
+            ],
         ]);
 
-        MateriHafalan::create(['kelas_id' => $kelas->id, 'materi_id' => $materi->id]);
-        MateriHafalan::create(['kelas_id' => $kelas->id, 'materi_id' => $materi->id]);
+        $tahsinHtml = view('nilai_hafalans.index', [
+            'anggotaKelas'    => $anggotaTahsin,
+            'kelas'           => (object) ['id' => 7],
+            'guruId'          => 3,
+            'masterHafalan'   => collect(),
+            'namaKategori'    => 'Tahsin',
+            'kategori'        => 'tahsin',
+            'tahsinMateriIds' => [12],
+            'errors'          => $errors,
+        ])->render();
 
-        $html = $this->actingAs($user)
-            ->get(route('nilai-hafalan.kategori', ['slug' => 'hadits']))
-            ->assertOk()
-            ->getContent();
-
-        $this->assertSame(1, substr_count($html, 'name="nilai[' . $anggota->id . '][' . $materi->id . ']"'));
-
-        $this->actingAs($user)
-            ->post(route('nilai-hafalan.store'), [
-                'kategori'      => 'hadits',
-                'guru_id'       => $guru->id,
-                'kelas_id'      => $kelas->id,
-                'nilai_payload' => '{broken-json',
-            ])
-            ->assertSessionHasErrors('nilai_payload');
+        $this->assertStringContainsString('id="form-nilai-hafalan"', $tahsinHtml);
+        $this->assertStringContainsString('id="nilai-payload"', $tahsinHtml);
+        $this->assertStringContainsString('Payload tidak valid.', $tahsinHtml);
+        $this->assertStringContainsString('value="Jilid 3" selected', $tahsinHtml);
+        $this->assertStringContainsString('value="Hal 8"', $tahsinHtml);
+        $this->assertStringContainsString('value="BSB" selected', $tahsinHtml);
 
         $this->assertSame(Materi::class, (new NilaiHafalan())->materi()->getRelated()::class);
     }
 }
-

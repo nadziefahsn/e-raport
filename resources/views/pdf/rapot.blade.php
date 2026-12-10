@@ -193,36 +193,36 @@
 @endphp
 
 {{-- ===================== COVER ===================== --}}
-<div style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; right: 0; bottom: 0; margin: 0; padding: 0; font-family: 'Times New Roman', Times, serif; text-align: center;">
+<div style="position: relative; width: 100%; height: 910px; margin: 0 0 0 -2.5mm; padding: 0; font-family: 'DejaVu Sans', sans-serif; text-align: center; color: #000;">
+    <div style="padding-top: 26px;">
+        <img src="{{ public_path('asset/logo_tk.png') }}" alt="Logo Prima Insani" style="width: 185px; height: auto;">
+    </div>
 
-    @if ($jenjangTujuan == 'PG')
-        <img src="{{ public_path('asset/cover_pg.jpg') }}" alt="Cover PG" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; object-fit: cover;">
-    @else
-        <img src="{{ public_path('asset/cover_tk.png') }}" alt="Cover TK" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; object-fit: cover;">
-    @endif
-
-    <div style="position: absolute; top: 12%; left: 10%; right: 10%; text-align: center; z-index: 1;">
-        <h3 style="line-height: 1.3; font-size: 15px; font-weight: bold; margin: 0; letter-spacing: 0.5px; text-transform: uppercase; color: #000;">
-            LAPORAN PERKEMBANGAN ANAK DIDIK<br>
-            USIA {{ $usia ?? '5-6' }} TAHUN<br>
+    <div style="margin-top: 38px;">
+        <h3 style="line-height: 1.95; font-size: 16pt; font-weight: bold; margin: 0; letter-spacing: 0.3px; text-transform: uppercase; color: #000;">
+            LAPORAN PERKEMBANGAN SISWA<br>
             TAHUN AJARAN {{ str_replace('/', '-', $tahunAjaranAktif->tahun_ajaran ?? '2026-2027') }}
         </h3>
     </div>
 
-    <div style="position: absolute; top: 62%; left: 15%; right: 15%; text-align: center; z-index: 1;">
-        <div style="font-size: 11px; font-weight: bold; color: #000; margin-bottom: 2px; font-family: Tahoma, sans-serif;">
-            Nama Anak Didik
+    <div style="position: absolute; top: 545px; left: 10%; right: 10%; text-align: center;">
+        <div style="font-size: 11.5pt; font-weight: normal; color: #000; margin-bottom: 2px;">
+            Nama Peserta Didik
         </div>
-        <div style="font-size: 14px; font-weight: bold; color: #000; max-width: 280px; margin: 0 auto 10px auto; word-wrap: break-word; line-height: 1.3;">
+        <div style="font-size: 12pt; font-weight: bold; color: #000; max-width: 380px; margin: 0 auto 8px auto; word-wrap: break-word; line-height: 1.3;">
             {{ $anggotaKelas->siswa->nama_siswa ?? '-' }}
         </div>
 
-        <div style="font-size: 11px; font-weight: bold; color: #000; margin-bottom: 2px; font-family: Tahoma, sans-serif;">
-            Nomor Induk / NIS
+        <div style="font-size: 11.5pt; font-weight: normal; color: #000; margin-bottom: 2px;">
+            Nomor Induk
         </div>
-        <div style="font-size: 13px; font-weight: bold; color: #000;">
+        <div style="font-size: 12pt; font-weight: bold; color: #000;">
             {{ $anggotaKelas->siswa->nis ?? '-' }}
         </div>
+    </div>
+
+    <div style="position: absolute; bottom: 45px; left: 0; right: 0; text-align: center;">
+        <img src="{{ public_path('asset/footer.png') }}" alt="Play Group & Taman Kanak-Kanak Islam Plus Prima Insani" style="width: 375px; height: auto;">
     </div>
 </div>
 
@@ -824,7 +824,7 @@
                         <td></td>
                         <td class="col-left" style="padding-left: 12px;">
                             @if($isTahsin)
-                                <div>{!! e($materi->nama_materi ?? '-') !!} {{ $itemHafalan->jilid ?? '' }} {{ $itemHafalan->halaman ?? '' }}</div>
+                                <div>{!! e($materi->nama_materi ?? '-') !!} {{ $itemHafalan->jilid ?? '' }} Halaman {{ $itemHafalan->halaman ?? '' }}</div>
                             @else
                                 <table class="table-nested">
                                     <tr>
