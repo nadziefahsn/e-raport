@@ -23,6 +23,6 @@ class NilaiHafalan extends Model
 
     public function materi()
     {
-        return $this->belongsTo(Indikator::class, 'materi_id');
+        return $this->belongsTo(Materi::class, 'materi_id');
     }
 }

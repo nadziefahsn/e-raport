@@ -56,6 +56,85 @@ class NilaiHafalanController extends Controller
         ];
     }
 
+    private function resolveJenjang(Kelas $kelas): string
+    {
+        $rombelUpper = strtoupper($kelas->rombel . ' ' . $kelas->nama_kelas);
+        if (str_contains($rombelUpper, 'B')) {
+            return 'TK B';
+        }
+        if (str_contains($rombelUpper, 'A')) {
+            return 'TK A';
+        }
+
+        return 'PG';
+    }
+
+    /**
+     * @param array{slug: string, ids: array<int, int|string>, name: string} $catInfo
+     * @return array<int, int>
+     */
+    private function getTahsinMateriIds(array $catInfo): array
+    {
+        return Materi::where(function ($query) use ($catInfo) {
+            if (!empty($catInfo['ids'])) {
+                $query->whereIn('capaian_hafalan_id', $catInfo['ids'])
+                    ->orWhere('nama_materi', 'like', '%' . $catInfo['name'] . '%');
+            } else {
+                $query->where('nama_materi', 'like', '%' . $catInfo['name'] . '%');
+            }
+        })
+            ->pluck('id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+    }
+
+    /**
+     * @param array{slug: string, ids: array<int, int|string>, name: string} $catInfo
+     */
+    private function resolveTahsinMateriId(array $catInfo, ?Kelas $kelas, ?TahunAjaran $tahunAjaranAktif): ?int
+    {
+        $baseQuery = fn () => Materi::where(function ($query) use ($catInfo) {
+            if (!empty($catInfo['ids'])) {
+                $query->whereIn('capaian_hafalan_id', $catInfo['ids'])
+                    ->orWhere('nama_materi', 'like', '%' . $catInfo['name'] . '%');
+            } else {
+                $query->where('nama_materi', 'like', '%' . $catInfo['name'] . '%');
+            }
+        });
+
+        if ($kelas && $tahunAjaranAktif) {
+            $match = $baseQuery()
+                ->where('jenjang', $this->resolveJenjang($kelas))
+                ->where('tahun_ajaran_id', $tahunAjaranAktif->id)
+                ->first();
+            if ($match) {
+                return (int) $match->id;
+            }
+        }
+
+        if ($tahunAjaranAktif) {
+            $match = $baseQuery()->where('tahun_ajaran_id', $tahunAjaranAktif->id)->first();
+            if ($match) {
+                return (int) $match->id;
+            }
+        }
+
+        $fallback = $baseQuery()->first();
+
+        return $fallback ? (int) $fallback->id : null;
+    }
+
+    private function normalizeNullableString(mixed $value): ?string
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        $trimmed = trim((string) $value);
+
+        return $trimmed === '' ? null : $trimmed;
+    }
+
     public function index(Request $request, $slug = null)
     {
         $tahunAjaranAktif = TahunAjaran::latest()->first();
@@ -90,12 +169,13 @@ class NilaiHafalanController extends Controller
 
         if (!$kelas) {
             return view('nilai_hafalans.index', [
-                'kelas'         => null,
-                'guruId'        => $guruId,
-                'masterHafalan' => collect(),
-                'anggotaKelas'  => collect(),
-                'namaKategori'  => $namaKategori,
-                'kategori'      => $kategori,
+                'kelas'           => null,
+                'guruId'          => $guruId,
+                'masterHafalan'   => collect(),
+                'anggotaKelas'    => collect(),
+                'namaKategori'    => $namaKategori,
+                'kategori'        => $kategori,
+                'tahsinMateriIds' => [],
             ]);
         }
 
@@ -103,14 +183,7 @@ class NilaiHafalanController extends Controller
             ->with(['siswa', 'nilaiHafalan'])
             ->get();
 
-        $rombelUpper = strtoupper($kelas->rombel . ' ' . $kelas->nama_kelas);
-        if (str_contains($rombelUpper, 'B')) {
-            $jenjangTujuan = 'TK B';
-        } elseif (str_contains($rombelUpper, 'A')) {
-            $jenjangTujuan = 'TK A';
-        } else {
-            $jenjangTujuan = 'PG';
-        }
+        $jenjangTujuan = $this->resolveJenjang($kelas);
 
         $masterMateri = Materi::where('jenjang', $jenjangTujuan)
             ->whereTahunAjaranId($tahunAjaranAktif->id)
@@ -145,15 +218,22 @@ class NilaiHafalanController extends Controller
                     });
             })
             ->with('materi.capaianHafalan')
-            ->get();
+            ->get()
+            ->unique('materi_id')
+            ->values();
+
+        $tahsinMateriIds = $kategori === 'tahsin'
+            ? $this->getTahsinMateriIds($catInfo)
+            : [];
 
         return view('nilai_hafalans.index', [
-            'anggotaKelas'  => $anggotaKelas,
-            'kelas'         => $kelas,
-            'guruId'        => $guruId,
-            'masterHafalan' => $masterHafalan,
-            'namaKategori'  => $namaKategori,
-            'kategori'      => $kategori,
+            'anggotaKelas'    => $anggotaKelas,
+            'kelas'           => $kelas,
+            'guruId'          => $guruId,
+            'masterHafalan'   => $masterHafalan,
+            'namaKategori'    => $namaKategori,
+            'kategori'        => $kategori,
+            'tahsinMateriIds' => $tahsinMateriIds,
         ]);
     }
     
@@ -166,63 +246,169 @@ class NilaiHafalanController extends Controller
         $data = $request->validated();
 
         $guruId = $data['guru_id'] ?? null;
+        $kelasId = $data['kelas_id'] ?? null;
         $kategori = $data['kategori'] ?? null;
-        $nilaiData = $data['nilai'] ?? null;
-        
-        $tahsinJilid = $request->input('tahsin_jilid', []);
-        $tahsinHalaman = $request->input('tahsin_halaman', []);
-        $tahsinNilai = $request->input('tahsin_nilai', []);
+        $nilaiData = $data['nilai'] ?? [];
 
-        if ($kategori !== 'tahsin' && $nilaiData) {
-            foreach ($nilaiData as $anggotaKelasId => $materiArray) {
-                foreach ($materiArray as $materiId => $nilaiValue) {
-                    if (empty($nilaiValue)) {
+        $tahsinJilid = $data['tahsin_jilid'] ?? [];
+        $tahsinHalaman = $data['tahsin_halaman'] ?? [];
+        $tahsinNilai = $data['tahsin_nilai'] ?? [];
+
+        DB::transaction(function () use ($kategori, $kelasId, $nilaiData, $tahsinJilid, $tahsinHalaman, $tahsinNilai) {
+            $now = now();
+
+            if ($kategori !== 'tahsin' && !empty($nilaiData)) {
+                $anggotaIds = array_map('intval', array_keys($nilaiData));
+                $materiIds = [];
+                foreach ($nilaiData as $materiArray) {
+                    if (is_array($materiArray)) {
+                        foreach (array_keys($materiArray) as $materiId) {
+                            $materiIds[(int) $materiId] = true;
+                        }
+                    }
+                }
+                $materiIds = array_keys($materiIds);
+
+                if (empty($anggotaIds) || empty($materiIds)) {
+                    return;
+                }
+
+                $existingMap = NilaiHafalan::whereIn('anggota_kelas_id', $anggotaIds)
+                    ->whereIn('materi_id', $materiIds)
+                    ->orderBy('id')
+                    ->get()
+                    ->groupBy(fn (NilaiHafalan $row) => $row->anggota_kelas_id . ':' . $row->materi_id);
+
+                $toInsert = [];
+
+                foreach ($nilaiData as $anggotaKelasId => $materiArray) {
+                    if (!is_array($materiArray)) {
                         continue;
                     }
-                    NilaiHafalan::updateOrCreate(
-                        [
-                            'anggota_kelas_id' => $anggotaKelasId,
-                            'materi_id'        => $materiId,
-                        ],
-                        [
-                            'nilai'            => $nilaiValue,
-                        ]
-                    );
+
+                    $anggotaIdInt = (int) $anggotaKelasId;
+
+                    foreach ($materiArray as $materiId => $nilaiValue) {
+                        $materiIdInt = (int) $materiId;
+                        $nilaiClean = $this->normalizeNullableString($nilaiValue);
+                        $key = $anggotaIdInt . ':' . $materiIdInt;
+                        $existingRows = $existingMap->get($key);
+
+                        if ($nilaiClean === null) {
+                            if ($existingRows && $existingRows->isNotEmpty()) {
+                                NilaiHafalan::whereIn('id', $existingRows->pluck('id'))->delete();
+                            }
+                            continue;
+                        }
+
+                        if ($existingRows && $existingRows->isNotEmpty()) {
+                            $needsUpdate = $existingRows->contains(fn (NilaiHafalan $row) => $row->nilai !== $nilaiClean);
+                            if ($needsUpdate) {
+                                NilaiHafalan::whereIn('id', $existingRows->pluck('id'))->update([
+                                    'nilai'      => $nilaiClean,
+                                    'updated_at' => $now,
+                                ]);
+                            }
+                            continue;
+                        }
+
+                        $toInsert[] = [
+                            'anggota_kelas_id' => $anggotaIdInt,
+                            'materi_id'        => $materiIdInt,
+                            'nilai'            => $nilaiClean,
+                            'created_at'       => $now,
+                            'updated_at'       => $now,
+                        ];
+                    }
+                }
+
+                foreach (array_chunk($toInsert, 200) as $chunk) {
+                    NilaiHafalan::insert($chunk);
                 }
             }
-        }
 
-        if ($kategori === 'tahsin') {
-            $catInfo = $this->getCategoryDetails($kategori);
-            $firstMateri = Materi::whereIn('capaian_hafalan_id', $catInfo['ids'])->first();
-            $tahsinMateriId = $firstMateri ? $firstMateri->id : 1;
+            if ($kategori === 'tahsin') {
+                $allSiswaIds = array_values(array_unique(array_map('intval', array_merge(
+                    array_keys($tahsinJilid),
+                    array_keys($tahsinHalaman),
+                    array_keys($tahsinNilai)
+                ))));
 
-            $allSiswaIds = array_unique(array_merge(
-                array_keys($tahsinJilid), 
-                array_keys($tahsinHalaman), 
-                array_keys($tahsinNilai)
-            ));
-            
-            foreach ($allSiswaIds as $anggotaKelasId) {
-                $jilidVal = $tahsinJilid[$anggotaKelasId] ?? null;
-                $halamanVal = $tahsinHalaman[$anggotaKelasId] ?? null;
-                $nilaiVal = $tahsinNilai[$anggotaKelasId] ?? null;
+                if (empty($allSiswaIds)) {
+                    return;
+                }
 
-                if (!empty($jilidVal) || !empty($halamanVal) || !empty($nilaiVal)) {
-                    NilaiHafalan::updateOrCreate(
-                        [
-                            'anggota_kelas_id' => $anggotaKelasId,
-                            'materi_id'        => $tahsinMateriId,
-                        ],
-                        [
-                            'jilid'            => $jilidVal,
-                            'halaman'          => $halamanVal,
-                            'nilai'            => $nilaiVal,
-                        ]
-                    );
+                $catInfo = $this->getCategoryDetails($kategori);
+                $tahunAjaranAktif = TahunAjaran::latest()->first();
+                $kelas = $kelasId
+                    ? Kelas::find($kelasId)
+                    : AnggotaKelas::with('kelas')->find($allSiswaIds[0])?->kelas;
+
+                $allTahsinMateriIds = $this->getTahsinMateriIds($catInfo);
+                $tahsinMateriId = $this->resolveTahsinMateriId($catInfo, $kelas, $tahunAjaranAktif);
+
+                $existingBySiswa = NilaiHafalan::whereIn('anggota_kelas_id', $allSiswaIds)
+                    ->where(function ($query) use ($allTahsinMateriIds) {
+                        $query->where(function ($q) {
+                            $q->whereNotNull('jilid')->where('jilid', '!=', '');
+                        })->orWhere(function ($q) {
+                            $q->whereNotNull('halaman')->where('halaman', '!=', '');
+                        })->orWhereNull('materi_id');
+                        if (!empty($allTahsinMateriIds)) {
+                            $query->orWhereIn('materi_id', $allTahsinMateriIds);
+                        }
+                    })
+                    ->orderBy('id')
+                    ->get()
+                    ->groupBy('anggota_kelas_id');
+
+                $toInsert = [];
+
+                foreach ($allSiswaIds as $anggotaKelasId) {
+                    $jilidVal = $this->normalizeNullableString($tahsinJilid[$anggotaKelasId] ?? null);
+                    $halamanVal = $this->normalizeNullableString($tahsinHalaman[$anggotaKelasId] ?? null);
+                    $nilaiVal = $this->normalizeNullableString($tahsinNilai[$anggotaKelasId] ?? null);
+                    $existingRows = $existingBySiswa->get($anggotaKelasId);
+
+                    if ($jilidVal === null && $halamanVal === null && $nilaiVal === null) {
+                        if ($existingRows && $existingRows->isNotEmpty()) {
+                            NilaiHafalan::whereIn('id', $existingRows->pluck('id'))->delete();
+                        }
+                        continue;
+                    }
+
+                    if ($existingRows && $existingRows->isNotEmpty()) {
+                        $targetRow = $existingRows->last();
+                        $targetRow->update([
+                            'materi_id' => $tahsinMateriId,
+                            'jilid'     => $jilidVal,
+                            'halaman'   => $halamanVal,
+                            'nilai'     => $nilaiVal,
+                        ]);
+
+                        $duplicateIds = $existingRows->pluck('id')->reject(fn ($id) => $id === $targetRow->id);
+                        if ($duplicateIds->isNotEmpty()) {
+                            NilaiHafalan::whereIn('id', $duplicateIds)->delete();
+                        }
+                        continue;
+                    }
+
+                    $toInsert[] = [
+                        'anggota_kelas_id' => $anggotaKelasId,
+                        'materi_id'        => $tahsinMateriId,
+                        'jilid'            => $jilidVal,
+                        'halaman'          => $halamanVal,
+                        'nilai'            => $nilaiVal,
+                        'created_at'       => $now,
+                        'updated_at'       => $now,
+                    ];
+                }
+
+                foreach (array_chunk($toInsert, 200) as $chunk) {
+                    NilaiHafalan::insert($chunk);
                 }
             }
-        }
+        });
 
         return redirect()
             ->route('nilai-hafalan.kategori', ['slug' => $kategori, 'guru_id' => $guruId])

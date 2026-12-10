@@ -90,11 +90,30 @@
         </div>
     @endif
 
+    @if(session('error'))
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="icon fas fa-exclamation-triangle mr-1 me-1"></i> {{ session('error') }}
+        </div>
+    @endif
+
+    @if($errors->any())
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="icon fas fa-exclamation-triangle mr-1 me-1"></i> Gagal menyimpan data nilai hafalan:
+            <ul class="mb-0 mt-1 pl-3">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
 <div>
-    <form action="{{ route('nilai-hafalan.store') }}" method="POST">
+    <form id="form-nilai-hafalan" action="{{ route('nilai-hafalan.store') }}" method="POST">
     @csrf
         <input type="hidden" name="kategori" value="{{ $kategori }}">
         <input type="hidden" name="guru_id" value="{{ $guruId }}">
+        <input type="hidden" name="kelas_id" value="{{ $kelas->id ?? '' }}">
+        <input type="hidden" name="nilai_payload" id="nilai-payload" value="">
 
         <div class="card shadow-sm border-0 mb-5">
             <div class="card-header bg-white py-3 px-4">
@@ -142,9 +161,15 @@
 
                                 @if($kategori === 'tahsin')
                                     @php
-                                        $nilaiTahsinExist = $item->nilaiHafalan->first(function($nh) {
-                                            return !empty($nh->jilid) || !empty($nh->halaman) || !empty($nh->materi_id);
-                                        });
+                                        $tahsinIds = array_map('intval', $tahsinMateriIds ?? []);
+                                        $nilaiTahsinExist = $item->nilaiHafalan
+                                            ->sortByDesc('id')
+                                            ->first(function($nh) use ($tahsinIds) {
+                                                return !empty($nh->jilid)
+                                                    || !empty($nh->halaman)
+                                                    || $nh->materi_id === null
+                                                    || in_array((int) $nh->materi_id, $tahsinIds, true);
+                                            });
                                         $selectedJilid = old('tahsin_jilid.' . $item->id, $nilaiTahsinExist->jilid ?? '');
                                         $selectedHalaman = old('tahsin_halaman.' . $item->id, $nilaiTahsinExist->halaman ?? '');
                                         $selectedNilaiTahsin = old('tahsin_nilai.' . $item->id, $nilaiTahsinExist->nilai ?? '');
@@ -177,9 +202,11 @@
                                     @foreach($masterHafalan as $materi)
                                         @php
                                             $materiId = $materi->materi_id;
-                                            $nilaiExist = $item->nilaiHafalan->first(function ($nh) use ($materiId) {
-                                                return $nh->materi_id == $materiId;
-                                            });
+                                            $nilaiExist = $item->nilaiHafalan
+                                                ->sortByDesc('id')
+                                                ->first(function ($nh) use ($materiId) {
+                                                    return $nh->materi_id == $materiId;
+                                                });
                                             $selectedValue = old('nilai.' . $item->id . '.' . $materiId, $nilaiExist ? $nilaiExist->nilai : '');
                                         @endphp
                                         <td class="text-center col-materi">
@@ -247,7 +274,62 @@
 @section('js')
 <script>
     $(function () {
-        $('[data-toggle="tooltip"]').tooltip()
-    })
+        $('[data-toggle="tooltip"]').tooltip();
+
+        var $form = $('#form-nilai-hafalan');
+        var $submitBtn = $form.find('button[type="submit"]');
+        var defaultBtnHtml = $submitBtn.html();
+        var isSubmitting = false;
+
+        function getBulkFields() {
+            return $form.find('select[name^="nilai["], [name^="tahsin_jilid["], [name^="tahsin_halaman["], [name^="tahsin_nilai["]');
+        }
+
+        $form.on('submit', function (e) {
+            if (isSubmitting) {
+                e.preventDefault();
+                return false;
+            }
+
+            var kategori = $form.find('input[name="kategori"]').val();
+            var $fields = getBulkFields();
+            var payload = kategori === 'tahsin'
+                ? { tahsin_jilid: {}, tahsin_halaman: {}, tahsin_nilai: {} }
+                : { nilai: {} };
+
+            $fields.each(function () {
+                if (kategori === 'tahsin') {
+                    var tahsinMatch = this.name.match(/^(tahsin_jilid|tahsin_halaman|tahsin_nilai)\[([^\]]+)\]$/);
+                    if (tahsinMatch) {
+                        payload[tahsinMatch[1]][tahsinMatch[2]] = $(this).val();
+                    }
+                } else {
+                    var nilaiMatch = this.name.match(/^nilai\[([^\]]+)\]\[([^\]]+)\]$/);
+                    if (nilaiMatch) {
+                        if (!payload.nilai[nilaiMatch[1]]) {
+                            payload.nilai[nilaiMatch[1]] = {};
+                        }
+                        payload.nilai[nilaiMatch[1]][nilaiMatch[2]] = $(this).val();
+                    }
+                }
+            });
+
+            // Kirim seluruh isian dalam satu field JSON agar tidak terpotong batas max_input_vars PHP.
+            $('#nilai-payload').val(JSON.stringify(payload));
+            $fields.prop('disabled', true);
+
+            isSubmitting = true;
+            $submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-1"></i> Menyimpan...');
+        });
+
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) {
+                isSubmitting = false;
+                $('#nilai-payload').val('');
+                getBulkFields().prop('disabled', false);
+                $submitBtn.prop('disabled', false).html(defaultBtnHtml);
+            }
+        });
+    });
 </script>
 @stop
