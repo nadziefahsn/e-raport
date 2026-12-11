@@ -193,44 +193,49 @@
 @endphp
 
 {{-- ===================== COVER ===================== --}}
-<div style="position: relative; width: 100%; height: 910px; margin: 0 0 0 -2.5mm; padding: 0; font-family: 'DejaVu Sans', sans-serif; text-align: center; color: #000;">
-    <div style="padding-top: 26px;">
-        <img src="{{ public_path('asset/logo_tk.png') }}" alt="Logo Prima Insani" style="width: 185px; height: auto;">
+<div style="position: relative; width: 100%; height: 24.5cm; margin: 0 0 0 -2.5mm; padding: 0; font-family: 'DejaVu Sans', sans-serif; text-align: center; color: #000;">
+    {{-- Zona atas (di atas 10,5 cm dari tepi atas kertas) --}}
+    <div style="padding-top: 0.2cm;">
+        <img src="{{ public_path('asset/logo_tk.png') }}" alt="Logo Prima Insani" style="width: 4.8cm; height: auto;">
     </div>
 
-    <div style="margin-top: 38px;">
-        <h3 style="line-height: 1.95; font-size: 16pt; font-weight: bold; margin: 0; letter-spacing: 0.3px; text-transform: uppercase; color: #000;">
+    <div style="margin-top: 0.5cm;">
+        <h3 style="line-height: 1.55; font-size: 15pt; font-weight: bold; margin: 0; letter-spacing: 0.3px; text-transform: uppercase; color: #000;">
             LAPORAN PERKEMBANGAN SISWA<br>
             TAHUN AJARAN {{ str_replace('/', '-', $tahunAjaranAktif->tahun_ajaran ?? '2026-2027') }}
         </h3>
     </div>
 
-    <div style="position: absolute; top: 545px; left: 10%; right: 10%; text-align: center;">
-        <div style="font-size: 11.5pt; font-weight: normal; color: #000; margin-bottom: 2px;">
+    {{-- Zona tengah 10,5 cm dari atas s/d 10,2 cm dari bawah dikosongkan untuk logo kertas --}}
+
+    {{-- Zona bawah (mulai > 19,5 cm dari atas / dalam 10,2 cm dari bawah) --}}
+    <div style="position: absolute; top: 17.0cm; left: 8%; right: 8%; text-align: center;">
+        <div style="font-size: 11pt; font-weight: normal; color: #000; margin-bottom: 2px;">
             Nama Peserta Didik
         </div>
-        <div style="font-size: 12pt; font-weight: bold; color: #000; max-width: 380px; margin: 0 auto 8px auto; word-wrap: break-word; line-height: 1.3;">
+        <div style="font-size: 11.5pt; font-weight: bold; color: #000; max-width: 11cm; margin: 0 auto 0.25cm auto; word-wrap: break-word; line-height: 1.3;">
             {{ $anggotaKelas->siswa->nama_siswa ?? '-' }}
         </div>
 
-        <div style="font-size: 11.5pt; font-weight: normal; color: #000; margin-bottom: 2px;">
+        <div style="font-size: 11pt; font-weight: normal; color: #000; margin-bottom: 2px;">
             Nomor Induk
         </div>
-        <div style="font-size: 12pt; font-weight: bold; color: #000;">
+        <div style="font-size: 11.5pt; font-weight: bold; color: #000; margin-bottom: 0.45cm;">
             {{ $anggotaKelas->siswa->nis ?? '-' }}
         </div>
-    </div>
 
-    <div style="position: absolute; bottom: 45px; left: 0; right: 0; text-align: center;">
-        <img src="{{ public_path('asset/footer.png') }}" alt="Play Group & Taman Kanak-Kanak Islam Plus Prima Insani" style="width: 375px; height: auto;">
+        <div>
+            <img src="{{ public_path('asset/footer.png') }}" alt="Play Group & Taman Kanak-Kanak Islam Plus Prima Insani" style="width: 9.2cm; height: auto;">
+        </div>
     </div>
 </div>
 
 <div class="page-break"></div>
 
 {{-- ===================== IDENTITAS SEKOLAH ===================== --}}
-<div style="font-family: 'Times New Roman', Times, serif; text-align: center; padding: 10px 0;">
-    <div style="width: 100%; margin: 0 auto;">
+<div style="position: relative; width: 100%; height: 24.5cm; margin: 0; padding: 0; font-family: 'Times New Roman', Times, serif; text-align: center;">
+    {{-- Zona atas (di atas 10,5 cm dari tepi atas kertas) --}}
+    <div style="padding-top: 0.4cm;">
         <h3 style="line-height: 1.5; font-size: 20px; font-weight: bold; margin: 0; letter-spacing: 0.5px; text-transform: uppercase;">
             LAPORAN PERKEMBANGAN SISWA<br>
             USIA {{ $usia }} TAHUN<br>
@@ -238,51 +243,52 @@
         </h3>
     </div>
 
-    <div style="margin: 60px 0 80px 0;">
-        <img src="{{ public_path('asset/bw_logo_tk.png') }}" alt="Logo Sekolah" style="width: 280px; height: auto;">
-    </div>
+    {{-- Zona tengah 10,5 cm dari atas s/d 10,2 cm dari bawah dikosongkan untuk logo kertas --}}
 
-    <table class="table-cover" style="width: 340px !important; margin: 0 auto !important; border-collapse: collapse; font-size: 13px; line-height: 1.6; text-align: left;">
-        <tr>
-            <td style="width: 120px; padding-bottom: 3px; vertical-align: top;">Nama PAUD</td>
-            <td style="width: 10px; padding-bottom: 3px; vertical-align: top;">:</td>
-            <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->nama_sekolah ?? '-' }}</td>
-        </tr>
-        <tr>
-            <td style="padding-bottom: 3px; vertical-align: top;">NPSN</td>
-            <td style="padding-bottom: 3px; vertical-align: top;">:</td>
-            <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->npsn ?? '-' }}</td>
-        </tr>
-        <tr>
-            <td style="vertical-align: top; padding-bottom: 3px;">Alamat</td>
-            <td style="vertical-align: top; padding-bottom: 3px;">:</td>
-            <td style="padding-bottom: 3px; vertical-align: top;">
-                {{ $sekolah->alamat ?? '-' }}<br>
-                Kode Pos {{ $sekolah->kode_pos ?? '44112' }}<br>
-                Telp. {{ $sekolah->telepon ?? '-' }}
-            </td>
-        </tr>
-        <tr>
-            <td style="padding-bottom: 3px; vertical-align: top;">Desa / Kelurahan</td>
-            <td style="padding-bottom: 3px; vertical-align: top;">:</td>
-            <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->desa ?? '-' }}</td>
-        </tr>
-        <tr>
-            <td style="padding-bottom: 3px; vertical-align: top;">Kecamatan</td>
-            <td style="padding-bottom: 3px; vertical-align: top;">:</td>
-            <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->kecamatan ?? '-' }}</td>
-        </tr>
-        <tr>
-            <td style="padding-bottom: 3px; vertical-align: top;">Kabupaten</td>
-            <td style="padding-bottom: 3px; vertical-align: top;">:</td>
-            <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->kabupaten ?? '-' }}</td>
-        </tr>
-        <tr>
-            <td style="padding-bottom: 3px; vertical-align: top;">Provinsi</td>
-            <td style="padding-bottom: 3px; vertical-align: top;">:</td>
-            <td style="padding-bottom: 3px; vertical-align: top;">{{ $sekolah->provinsi ?? '-' }}</td>
-        </tr>
-    </table>
+    {{-- Zona bawah (mulai > 19,5 cm dari atas / dalam 10,2 cm dari bawah) --}}
+    <div style="position: absolute; top: 17.0cm; left: 0; right: 0;">
+        <table class="table-cover" style="width: 410px !important; margin: 0 auto !important; border-collapse: collapse; font-family: 'Times New Roman', Times, serif; font-size: 11.5pt; line-height: 1.4; text-align: left;">
+            <tr>
+                <td style="width: 140px; padding-bottom: 2px; vertical-align: top;">Nama PAUD</td>
+                <td style="width: 12px; padding-bottom: 2px; vertical-align: top;">:</td>
+                <td style="padding-bottom: 2px; vertical-align: top;">{{ $sekolah->nama_sekolah ?? '-' }}</td>
+            </tr>
+            <tr>
+                <td style="padding-bottom: 2px; vertical-align: top;">NPSN</td>
+                <td style="padding-bottom: 2px; vertical-align: top;">:</td>
+                <td style="padding-bottom: 2px; vertical-align: top;">{{ $sekolah->npsn ?? '-' }}</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top; padding-bottom: 2px;">Alamat</td>
+                <td style="vertical-align: top; padding-bottom: 2px;">:</td>
+                <td style="padding-bottom: 2px; vertical-align: top;">
+                    {{ $sekolah->alamat ?? '-' }}<br>
+                    Kode Pos {{ $sekolah->kode_pos ?? '44112' }}<br>
+                    Telp. {{ $sekolah->telepon ?? '-' }}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding-bottom: 2px; vertical-align: top;">Desa / Kelurahan</td>
+                <td style="padding-bottom: 2px; vertical-align: top;">:</td>
+                <td style="padding-bottom: 2px; vertical-align: top;">{{ $sekolah->desa ?? '-' }}</td>
+            </tr>
+            <tr>
+                <td style="padding-bottom: 2px; vertical-align: top;">Kecamatan</td>
+                <td style="padding-bottom: 2px; vertical-align: top;">:</td>
+                <td style="padding-bottom: 2px; vertical-align: top;">{{ $sekolah->kecamatan ?? '-' }}</td>
+            </tr>
+            <tr>
+                <td style="padding-bottom: 2px; vertical-align: top;">Kabupaten</td>
+                <td style="padding-bottom: 2px; vertical-align: top;">:</td>
+                <td style="padding-bottom: 2px; vertical-align: top;">{{ $sekolah->kabupaten ?? '-' }}</td>
+            </tr>
+            <tr>
+                <td style="padding-bottom: 2px; vertical-align: top;">Provinsi</td>
+                <td style="padding-bottom: 2px; vertical-align: top;">:</td>
+                <td style="padding-bottom: 2px; vertical-align: top;">{{ $sekolah->provinsi ?? '-' }}</td>
+            </tr>
+        </table>
+    </div>
 </div>
 
 <div class="page-break"></div>
@@ -403,24 +409,22 @@
 <div class="page-break"></div>
 
 {{-- ===================== KRITERIA PENILAIAN ===================== --}}
-<div style="text-align: center; margin-bottom: 40px;">
-    <h3 style="font-size: 14px; font-weight: bold; margin: 0; letter-spacing: 0.3px; color: #000;">
-        KRITERIA PENILAIAN PENCAPAIAN PERKEMBANGAN SISWA
-    </h3>
+<div class="title" style="margin-bottom: 35px;">
+    <h3>KRITERIA PENILAIAN PENCAPAIAN PERKEMBANGAN SISWA</h3>
 </div>
 
-<div style="width: 75%; margin: 0 auto;">
-    <table style="width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; color: #000;">
+<div style="width: 84%; margin: 0 auto;">
+    <table style="width: 100%; border-collapse: collapse; font-family: 'Times New Roman', Times, serif; font-size: 11.5pt; line-height: 1.45; color: #000;">
         @forelse ($kriterias as $kriteria)
             <tr>
-                <td style="width: 10px; vertical-align: top; padding: 0 0 10px 0; font-weight: bold;">
+                <td style="width: 22px; vertical-align: top; padding: 0 0 12px 0; font-weight: bold;">
                     {{ $loop->iteration }}.
                 </td>
-                <td style="width: 55px; vertical-align: top; padding: 0 0 10px 0; text-align: center; font-weight: bold;">
+                <td style="width: 55px; vertical-align: top; padding: 0 0 12px 0; text-align: center; font-weight: bold;">
                     {{ $kriteria->kriteria }}
                 </td>
-                <td style="width: 15px; vertical-align: top; padding: 0 0 10px 0;">:</td>
-                <td style="vertical-align: top; padding: 0 0 10px 10px; text-align: justify;">
+                <td style="width: 14px; vertical-align: top; padding: 0 0 12px 0;">:</td>
+                <td style="vertical-align: top; padding: 0 0 12px 8px; text-align: justify;">
                     {{ $kriteria->deskripsi }}
                 </td>
             </tr>
